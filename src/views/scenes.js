@@ -1,4 +1,4 @@
-import { CATEGORIES } from '../../data/index.js';
+import { CATEGORIES, getPatternById } from '../../data/index.js';
 import { esc } from '../jp.js';
 import { isSceneCompleted } from '../state.js';
 import { catClass } from './components.js';
@@ -6,15 +6,23 @@ import { catClass } from './components.js';
 export function renderScenes(scenes, ui) {
   const cat = ui.categoryFilter || 'all';
   const mode = ui.modeFilter || 'all';
+  const patId = ui.patternFilter || null;
+  const activePattern = patId ? getPatternById(patId) : null;
 
   const filtered = scenes.filter(s => {
     if (cat !== 'all' && s.category !== cat) return false;
     if (mode !== 'all' && s.mode !== mode) return false;
+    if (patId && !(s.patterns || []).includes(patId)) return false;
     return true;
   });
 
-  // Vibes scenes available for continuous background radio under the current category filter
-  const radioScenes = scenes.filter(s => s.mode === 'vibes' && (cat === 'all' || s.category === cat));
+  // Vibes scenes available for continuous background radio under the current filter
+  const radioScenes = scenes.filter(
+    s =>
+      s.mode === 'vibes' &&
+      (cat === 'all' || s.category === cat) &&
+      (!patId || (s.patterns || []).includes(patId))
+  );
   const radioMins = radioScenes.reduce((sum, s) => sum + (Number(s.minutes) || 2), 0);
   const catLabel = CATEGORIES.find(c => c.id === cat)?.label || 'All Vibes';
 
@@ -48,6 +56,11 @@ export function renderScenes(scenes, ui) {
         `
           )
           .join('')}
+        ${
+          activePattern
+            ? `<button type="button" class="chip sm is-on" data-act="clearPatternFilter">Pattern: <span lang="ja">${esc(activePattern.label)}</span> ✕</button>`
+            : ''
+        }
       </div>
     </div>
 
@@ -98,6 +111,8 @@ export function renderScenes(scenes, ui) {
                   <article class="scene-card ${catClass(s.category)}">
                     <div class="scene-card-top">
                       <span class="pill ${catClass(s.category)}">${esc(s.vibeTag)}</span>
+                      ${s.level ? `<span class="level-pill">${esc(s.level)}</span>` : ''}
+                      ${s.status === 'draft' ? `<span class="level-pill">Draft</span>` : ''}
                       <span class="scene-mode-tag">${s.mode === 'vibes' ? '🎧 Vibes → Decode' : '🎙 Speak in Japan'}</span>
                       <span class="muted small">${s.minutes} min</span>
                       ${played ? '<span class="played-badge">✓ Played</span>' : ''}

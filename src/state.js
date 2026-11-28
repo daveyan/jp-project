@@ -12,7 +12,8 @@ const DEFAULT_STATE = {
     rate: 1.0,
     voiceURI: '',
     vibesAudioFirst: true,
-    theme: 'auto' // 'auto' | 'light' | 'dark'
+    theme: 'auto', // 'auto' | 'light' | 'dark'
+    level: 'N4'    // 'N5' | 'N4' | 'N3'
   }
 };
 
@@ -74,6 +75,9 @@ export function normalize(raw) {
     }
     if (['auto', 'light', 'dark'].includes(raw.settings.theme)) {
       base.settings.theme = raw.settings.theme;
+    }
+    if (['N5', 'N4', 'N3'].includes(raw.settings.level)) {
+      base.settings.level = raw.settings.level;
     }
   }
 
@@ -226,11 +230,27 @@ export function removeVaultItem(id) {
   saveState();
 }
 
+const LEVEL_NUM = { N5: 1, N4: 2, N3: 3, N2: 4 };
+
+function levelDistanceRank(sceneLevel, targetLevel) {
+  const s = LEVEL_NUM[sceneLevel] ?? 2;
+  const t = LEVEL_NUM[targetLevel] ?? 2;
+  const diff = s - t;
+  if (diff === 0) return 0;   // exact match
+  if (diff === -1) return 1;  // one level easier (keeps N5 coming back)
+  if (diff === 1) return 2;   // one level harder
+  return 3;
+}
+
 export function pickTodaysScene(scenes) {
   if (!scenes.length) return null;
-  // Prioritize everyday Japan Talk and Watch Talk scenes first, then VTuber scenes.
+  const targetLevel = state.settings.level || 'N4';
   const catRank = { japan: 0, watches: 1, vtuber: 2 };
+
   const sorted = [...scenes].sort((a, b) => {
+    const la = levelDistanceRank(a.level, targetLevel);
+    const lb = levelDistanceRank(b.level, targetLevel);
+    if (la !== lb) return la - lb;
     const ca = catRank[a.category] ?? 3;
     const cb = catRank[b.category] ?? 3;
     if (ca !== cb) return ca - cb;

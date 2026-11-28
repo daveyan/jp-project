@@ -18,13 +18,15 @@
             "surface": "ていうか",
             "reading": "ていうか",
             "meaning": "By the way / Speaking of which",
-            "nuance": "Natural topic-shifter you hear constantly in everyday chats and streams."
+            "nuance": "Natural topic-shifter you hear constantly in everyday chats and streams.",
+            "pattern": "tte-iuka"
           },
           {
             "surface": "まだなら",
             "reading": "まだなら",
             "meaning": "if you haven’t yet",
-            "nuance": "Short, effortless conditional (\"if still not...\")."
+            "nuance": "Short, effortless conditional (\"if still not...\").",
+            "pattern": "nara"
           },
           {
             "surface": "めっちゃいい店",
@@ -43,7 +45,8 @@
             "surface": "決めてない",
             "reading": "きめてない",
             "meaning": "haven’t decided",
-            "nuance": "Natural spoken contraction of 決めていない."
+            "nuance": "Natural spoken contraction of 決めていない.",
+            "pattern": "teru"
           },
           {
             "surface": "どんな感じ",
@@ -68,13 +71,15 @@
             "surface": "なんだけど",
             "reading": "なんだけど",
             "meaning": "it is [X], and...",
-            "nuance": "Connects background context smoothly before the main point."
+            "nuance": "Connects background context smoothly before the main point.",
+            "pattern": "kedo"
           },
           {
             "surface": "濃厚なんだよね",
             "reading": "のうこうなんだよね",
             "meaning": "it’s rich/thick, you know",
-            "nuance": "濃厚 is the go-to foodie word for rich ramen broth, matcha, or desserts."
+            "nuance": "濃厚 is the go-to foodie word for rich ramen broth, matcha, or desserts.",
+            "pattern": "n-desu"
           }
         ]
       },
@@ -87,7 +92,8 @@
             "surface": "聞いただけで",
             "reading": "きいただけで",
             "meaning": "just from hearing about it",
-            "nuance": "〜ただけで = \"just by doing X...\""
+            "nuance": "〜ただけで = \"just by doing X...\"",
+            "pattern": "dake"
           },
           {
             "surface": "お腹すいてきた",
@@ -99,7 +105,8 @@
             "surface": "並ぶかな",
             "reading": "ならぶかな",
             "meaning": "I wonder if there’s a wait/line",
-            "nuance": "並ぶ (\"line up\") is used everywhere for busy restaurants in Japan."
+            "nuance": "並ぶ (\"line up\") is used everywhere for busy restaurants in Japan.",
+            "pattern": "kana"
           }
         ]
       },
@@ -112,16 +119,27 @@
             "surface": "すんなり入れるはず",
             "reading": "すんなりはいれるはず",
             "meaning": "should be able to get in smoothly/easily",
-            "nuance": "すんなり (\"smoothly / without a hitch\") + はず (\"should be\") sounds super native."
+            "nuance": "すんなり (\"smoothly / without a hitch\") + はず (\"should be\") sounds super native.",
+            "pattern": "hazu"
           },
           {
             "surface": "そろそろ行っちゃおうか",
             "reading": "そろそろいっちゃおうか",
             "meaning": "shall we head out soon?",
-            "nuance": "そろそろ (\"about time to...\") is the ultimate casual transition phrase."
+            "nuance": "そろそろ (\"about time to...\") is the ultimate casual transition phrase.",
+            "pattern": "chau"
           }
         ]
       }
+    ],
+    "level": "N3",
+    "status": "live",
+    "patterns": [
+      "kedo",
+      "dake",
+      "nara",
+      "hazu",
+      "tte-iuka"
     ]
   },
   {
@@ -149,13 +167,15 @@
             "surface": "全然怖くないんだけど",
             "reading": "ぜんぜんこわくないんだけど",
             "meaning": "not scary at all, though",
-            "nuance": "〜んだけど at the end softens a statement or leaves room for chat to react."
+            "nuance": "〜んだけど at the end softens a statement or leaves room for chat to react.",
+            "pattern": "kedo"
           },
           {
             "surface": "余裕っしょ",
             "reading": "よゆうっしょ",
             "meaning": "totally easy / piece of cake, right?",
-            "nuance": "っしょ is a very casual contraction of でしょう (\"right?\")."
+            "nuance": "っしょ is a very casual contraction of でしょう (\"right?\").",
+            "pattern": "ssho"
           }
         ]
       },
@@ -168,13 +188,15 @@
             "surface": "待って待って",
             "reading": "まってまって",
             "meaning": "Wait, hold on!",
-            "nuance": "Doubling て-form is instant panic/excitement energy in spoken Japanese."
+            "nuance": "Doubling て-form is instant panic/excitement energy in spoken Japanese.",
+            "pattern": "chotto-matte"
           },
           {
             "surface": "なんか",
             "reading": "なんか",
             "meaning": "like / something / somehow",
-            "nuance": "Contraction of なにか; also the #1 casual filler word (\"like...\")."
+            "nuance": "Contraction of なにか; also the #1 casual filler word (\"like...\").",
+            "pattern": "nanka"
           },
           {
             "surface": "音しなかった",
@@ -205,7 +227,8 @@
             "surface": "いるじゃん",
             "reading": "いるじゃん",
             "meaning": "it’s right there, isn’t it!",
-            "nuance": "〜じゃん (contraction of じゃないか) calls out something obvious (\"see?!\")."
+            "nuance": "〜じゃん (contraction of じゃないか) calls out something obvious (\"see?!\").",
+            "pattern": "jan"
           }
         ]
       },
@@ -224,7 +247,8 @@
             "surface": "早すぎない",
             "reading": "はやすぎない",
             "meaning": "isn’t it too fast?",
-            "nuance": "Stem + すぎない？ = \"isn’t that way too ___?\" (rhetorical exclamation)."
+            "nuance": "Stem + すぎない？ = \"isn’t that way too ___?\" (rhetorical exclamation).",
+            "pattern": "sugiru"
           }
         ]
       },
@@ -237,7 +261,8 @@
             "surface": "笑ってる場合じゃないって",
             "reading": "わらってるばあいじゃないって",
             "meaning": "it’s no time to be laughing, I’m telling you!",
-            "nuance": "笑っている contracts to 笑ってる; trailing って adds \"seriously / come on!\" to chat."
+            "nuance": "笑っている contracts to 笑ってる; trailing って adds \"seriously / come on!\" to chat.",
+            "pattern": "tte-quote"
           },
           {
             "surface": "止まるかと思ったわ",
@@ -247,6 +272,15 @@
           }
         ]
       }
+    ],
+    "level": "N4",
+    "status": "live",
+    "patterns": [
+      "kedo",
+      "ssho",
+      "nanka",
+      "jan",
+      "sugiru"
     ]
   },
   {
@@ -268,19 +302,22 @@
             "surface": "ていうか",
             "reading": "ていうか",
             "meaning": "Speaking of which / Actually / Wait",
-            "nuance": "Classic tangent-switcher in spoken Japanese (from というか)."
+            "nuance": "Classic tangent-switcher in spoken Japanese (from というか).",
+            "pattern": "tte-iuka"
           },
           {
             "surface": "ヤバい",
             "reading": "やばい",
             "meaning": "insane / crazy good / wild",
-            "nuance": "Context decides if it’s awesome or terrible—here it means \"dangerously good.\""
+            "nuance": "Context decides if it’s awesome or terrible—here it means \"dangerously good.\"",
+            "pattern": "yabai"
           },
           {
             "surface": "見つけちゃってさ",
             "reading": "みつけちゃってさ",
             "meaning": "ended up finding, you know...",
-            "nuance": "〜ちゃう (〜てしまう) + さ sets up a story casually for the listener."
+            "nuance": "〜ちゃう (〜てしまう) + さ sets up a story casually for the listener.",
+            "pattern": "chau"
           }
         ]
       },
@@ -299,13 +336,15 @@
             "surface": "気づいたら",
             "reading": "きづいたら",
             "meaning": "before I realized it / next thing I knew",
-            "nuance": "Super natural storytelling phrase for losing track of time."
+            "nuance": "Super natural storytelling phrase for losing track of time.",
+            "pattern": "tara"
           },
           {
             "surface": "だったんだよね",
             "reading": "だったんだよね",
             "meaning": "it turned out to be..., you know",
-            "nuance": "んだよね invites empathy—very warm, conversational stream cadence."
+            "nuance": "んだよね invites empathy—very warm, conversational stream cadence.",
+            "pattern": "n-desu"
           }
         ]
       },
@@ -349,7 +388,8 @@
             "surface": "出るんだっけ",
             "reading": "でるんだっけ",
             "meaning": "does it come out again?",
-            "nuance": "〜だっけ is for recalling something you feel like you should remember."
+            "nuance": "〜だっけ is for recalling something you feel like you should remember.",
+            "pattern": "kke"
           }
         ]
       },
@@ -362,7 +402,8 @@
             "surface": "待てないんだけど",
             "reading": "まてないんだけど",
             "meaning": "I can’t wait, seriously!",
-            "nuance": "Trailing んだけど expresses exasperated excitement."
+            "nuance": "Trailing んだけど expresses exasperated excitement.",
+            "pattern": "kedo"
           },
           {
             "surface": "助けて",
@@ -372,6 +413,15 @@
           }
         ]
       }
+    ],
+    "level": "N3",
+    "status": "live",
+    "patterns": [
+      "tte-iuka",
+      "yabai",
+      "chau",
+      "tara",
+      "kke"
     ]
   },
   {
@@ -393,7 +443,8 @@
             "surface": "めっちゃかっこいいね",
             "reading": "めっちゃかっこいいね",
             "meaning": "super cool / sharp-looking",
-            "nuance": "Casual, genuine compliment—the easiest way to start watch talk."
+            "nuance": "Casual, genuine compliment—the easiest way to start watch talk.",
+            "pattern": "ne-yo"
           },
           {
             "surface": "どこのブランド",
@@ -424,7 +475,8 @@
             "surface": "一目惚れしちゃって",
             "reading": "ひとめぼれしちゃって",
             "meaning": "fell in love at first sight (couldn’t help it)",
-            "nuance": "一目惚れ + ちゃう = \"totally fell for it immediately.\""
+            "nuance": "一目惚れ + ちゃう = \"totally fell for it immediately.\"",
+            "pattern": "chau"
           }
         ]
       },
@@ -468,7 +520,8 @@
             "surface": "コスパえぐくない",
             "reading": "こすぱえぐくない",
             "meaning": "isn’t the value-for-money insane?",
-            "nuance": "えぐい is casual slang for \"wild / crazy good.\""
+            "nuance": "えぐい is casual slang for \"wild / crazy good.\"",
+            "pattern": "nai"
           }
         ]
       },
@@ -491,6 +544,13 @@
           }
         ]
       }
+    ],
+    "level": "N4",
+    "status": "live",
+    "patterns": [
+      "ne-yo",
+      "chau",
+      "nai"
     ]
   },
   {
@@ -556,7 +616,8 @@
             "surface": "どんどん値上がりしてる",
             "reading": "どんどんねあがりしてる",
             "meaning": "steadily going up in price",
-            "nuance": "どんどん adds the feeling of steady, unstoppable momentum."
+            "nuance": "どんどん adds the feeling of steady, unstoppable momentum.",
+            "pattern": "teru"
           }
         ]
       },
@@ -575,7 +636,8 @@
             "surface": "見せてもらうだけ",
             "reading": "みせてもらうだけ",
             "meaning": "just ask to have a look",
-            "nuance": "Zero-pressure way to suggest browsing up close."
+            "nuance": "Zero-pressure way to suggest browsing up close.",
+            "pattern": "ageru-kureru-morau"
           }
         ]
       },
@@ -588,16 +650,26 @@
             "surface": "試着したら",
             "reading": "しちゃくしたら",
             "meaning": "once you try it on",
-            "nuance": "試着 applies to watches just like clothes!"
+            "nuance": "試着 applies to watches just like clothes!",
+            "pattern": "tara"
           },
           {
             "surface": "買っちゃうパターン",
             "reading": "かっちゃうぱたーん",
             "meaning": "the classic \"end up buying it\" pattern",
-            "nuance": "〜パターン is fun casual Japanese for a predictable outcome."
+            "nuance": "〜パターン is fun casual Japanese for a predictable outcome.",
+            "pattern": "chau"
           }
         ]
       }
+    ],
+    "level": "N4",
+    "status": "live",
+    "patterns": [
+      "teru",
+      "ageru-kureru-morau",
+      "tara",
+      "chau"
     ]
   },
   {
@@ -689,7 +761,8 @@
             "surface": "ヤバすぎる",
             "reading": "やばすぎる",
             "meaning": "way too crazy / insanely good",
-            "nuance": "Casual emphasis you hear in every Japanese YouTube review."
+            "nuance": "Casual emphasis you hear in every Japanese YouTube review.",
+            "pattern": "sugiru"
           }
         ]
       },
@@ -708,7 +781,8 @@
             "surface": "侮れない",
             "reading": "あなどれない",
             "meaning": "can’t be underestimated / surprisingly legit",
-            "nuance": "Great expressive verb for something that punches above its weight."
+            "nuance": "Great expressive verb for something that punches above its weight.",
+            "pattern": "nai"
           }
         ]
       },
@@ -816,7 +890,8 @@
             "surface": "一生見てられる",
             "reading": "いっしょうみてられる",
             "meaning": "could stare at it forever",
-            "nuance": "Hyperbolic casual praise ('I could watch this my whole life!')."
+            "nuance": "Hyperbolic casual praise ('I could watch this my whole life!').",
+            "pattern": "potential"
           }
         ]
       },
@@ -944,7 +1019,8 @@
             "surface": "使い回せて",
             "reading": "つかいまわせて",
             "meaning": "can reuse / swap across items",
-            "nuance": "Great practical verb for versatile gear."
+            "nuance": "Great practical verb for versatile gear.",
+            "pattern": "potential"
           }
         ]
       },
@@ -969,7 +1045,8 @@
             "surface": "ニヤけられる",
             "reading": "にやけられる",
             "meaning": "can grin to yourself",
-            "nuance": "Playful, authentic collector feeling!"
+            "nuance": "Playful, authentic collector feeling!",
+            "pattern": "potential"
           }
         ]
       },
@@ -1018,6 +1095,13 @@
           }
         ]
       }
+    ],
+    "level": "N4",
+    "status": "live",
+    "patterns": [
+      "nai",
+      "sugiru",
+      "potential"
     ]
   },
   {
@@ -1083,7 +1167,8 @@
             "surface": "起きちゃったもん",
             "reading": "おきちゃったもん",
             "meaning": "ended up waking up, you know...",
-            "nuance": "Trailing もん adds a playful, slightly sheepish tone."
+            "nuance": "Trailing もん adds a playful, slightly sheepish tone.",
+            "pattern": "chau"
           }
         ]
       },
@@ -1109,7 +1194,8 @@
             "surface": "見ちゃってて",
             "reading": "みちゃってて",
             "meaning": "had ended up watching...",
-            "nuance": "Double casual contraction (見てしまっていて → 見ちゃってて)—pure spoken fluency."
+            "nuance": "Double casual contraction (見てしまっていて → 見ちゃってて)—pure spoken fluency.",
+            "pattern": "chau"
           }
         ]
       },
@@ -1167,7 +1253,8 @@
             "surface": "勇気いらない",
             "reading": "ゆうきいらない",
             "meaning": "doesn’t it take courage?",
-            "nuance": "いる (要る) = 'to need'."
+            "nuance": "いる (要る) = 'to need'.",
+            "pattern": "nai"
           },
           {
             "surface": "常連さん",
@@ -1205,7 +1292,8 @@
             "surface": "なるほどね",
             "reading": "なるほどね",
             "meaning": "Oh, I see! / Makes sense!",
-            "nuance": "Essential aizuchi (active listening) response."
+            "nuance": "Essential aizuchi (active listening) response.",
+            "pattern": "ne-yo"
           }
         ]
       },
@@ -1237,7 +1325,8 @@
             "surface": "居座っちゃう",
             "reading": "いすわっちゃう",
             "meaning": "end up staying way longer than planned",
-            "nuance": "Playful verb for getting glued to a cozy spot."
+            "nuance": "Playful verb for getting glued to a cozy spot.",
+            "pattern": "chau"
           }
         ]
       },
@@ -1282,7 +1371,8 @@
             "surface": "熱弁されて",
             "reading": "ねつべんされて",
             "meaning": "getting pitched passionately",
-            "nuance": "熱弁 = enthusiastic speech/rant about something you love."
+            "nuance": "熱弁 = enthusiastic speech/rant about something you love.",
+            "pattern": "passive"
           }
         ]
       },
@@ -1301,7 +1391,8 @@
             "surface": "分かりすぎる",
             "reading": "わかりすぎる",
             "meaning": "relate WAY too hard",
-            "nuance": "Casual stream/SNS intensifier."
+            "nuance": "Casual stream/SNS intensifier.",
+            "pattern": "sugiru"
           }
         ]
       },
@@ -1346,7 +1437,8 @@
             "surface": "照れるじゃん",
             "reading": "てれるじゃん",
             "meaning": "that’s embarrassing / makes me blush!",
-            "nuance": "Warm, playful reaction to a compliment."
+            "nuance": "Warm, playful reaction to a compliment.",
+            "pattern": "jan"
           }
         ]
       },
@@ -1389,6 +1481,15 @@
           }
         ]
       }
+    ],
+    "level": "N4",
+    "status": "live",
+    "patterns": [
+      "ne-yo",
+      "chau",
+      "passive",
+      "sugiru",
+      "jan"
     ]
   }
 ]

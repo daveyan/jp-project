@@ -527,6 +527,13 @@ const ACTIONS = {
     updateSettings({ rate: Number(el.dataset.val) || 1.0 });
     render();
   },
+  setLevel: el => {
+    const val = el.dataset.val;
+    if (!['N5', 'N4', 'N3'].includes(val)) return;
+    updateSettings({ level: val });
+    ui.todayOverrideId = null;
+    render();
+  },
   toggleTheme: () => {
     const darkNow = isDarkEffective(getState().settings.theme || 'auto');
     updateSettings({ theme: darkNow ? 'light' : 'dark' });
@@ -538,6 +545,16 @@ const ACTIONS = {
   },
   filterMode: el => {
     ui.modeFilter = el.dataset.val || 'all';
+    render();
+  },
+  filterPattern: el => {
+    ui.patternFilter = el.dataset.val || null;
+    ui.categoryFilter = 'all';
+    ui.modeFilter = 'all';
+    router.navigate('scenes');
+  },
+  clearPatternFilter: () => {
+    ui.patternFilter = null;
     render();
   },
 
@@ -672,7 +689,13 @@ const ACTIONS = {
   },
   playRadio: () => {
     const cat = ui.categoryFilter || 'all';
-    const radioScenes = SCENES.filter(s => s.mode === 'vibes' && (cat === 'all' || s.category === cat));
+    const patId = ui.patternFilter || null;
+    const radioScenes = SCENES.filter(
+      s =>
+        s.mode === 'vibes' &&
+        (cat === 'all' || s.category === cat) &&
+        (!patId || (s.patterns || []).includes(patId))
+    );
     if (!radioScenes.length) return;
 
     const queue = [];

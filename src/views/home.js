@@ -41,7 +41,11 @@ export function renderHome(scenes, ui) {
     <section class="hero-card ${today ? catClass(today.category) : ''}">
       <div class="hero-top">
         <span class="eyebrow">Today’s 2-min scene</span>
-        ${today ? `<span class="pill ${catClass(today.category)}">${esc(today.vibeTag)} · ${today.minutes} min</span>` : ''}
+        ${
+          today
+            ? `<div class="hero-pills"><span class="pill ${catClass(today.category)}">${esc(today.vibeTag)} · ${today.minutes} min</span>${today.level ? `<span class="level-pill">${esc(today.level)}</span>` : ''}${today.status === 'draft' ? `<span class="level-pill">Draft</span>` : ''}</div>`
+            : ''
+        }
       </div>
       ${
         today
@@ -81,6 +85,7 @@ export function renderHome(scenes, ui) {
           <button type="button" class="mood-card ${catClass(s.category)}" data-act="openScene" data-id="${esc(s.id)}">
             <div class="mood-meta">
               <span class="pill sm ${catClass(s.category)}">${esc(s.vibeTag)}</span>
+              ${s.level ? `<span class="level-pill">${esc(s.level)}</span>` : ''}
               ${isSceneCompleted(s.id) ? '<span class="played-dot" title="Played">✓</span>' : ''}
             </div>
             <strong>${esc(s.title)}</strong>
@@ -131,6 +136,22 @@ export function renderHome(scenes, ui) {
     <details class="prefs-card" id="prefs-card" ${ui.prefsOpen ? 'open' : ''}>
       <summary>Audio, Offline &amp; Data</summary>
       <div class="prefs-body">
+        <div class="pref-row">
+          <div>
+            <strong>Your level</strong>
+            <p class="muted small">Today’s scene prefers your comfort band</p>
+          </div>
+          <div class="seg three" role="group" aria-label="Your level">
+            ${['N5', 'N4', 'N3']
+              .map(
+                lv => `
+              <button type="button" data-act="setLevel" data-val="${lv}" aria-pressed="${(state.settings.level || 'N4') === lv}">${lv}</button>
+            `
+              )
+              .join('')}
+          </div>
+        </div>
+
         <div class="pref-row">
           <div>
             <strong>Furigana</strong>

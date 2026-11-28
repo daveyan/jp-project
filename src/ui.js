@@ -11,6 +11,7 @@ export const ui = {
   todayOverrideId: null,
   categoryFilter: 'all',
   modeFilter: 'all',
+  patternFilter: null,
   prefsOpen: false,
   activeTokenKey: null,
   isPlayingFull: false,

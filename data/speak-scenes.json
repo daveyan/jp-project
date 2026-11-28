@@ -24,7 +24,8 @@
             "surface": "マジでうまいよ",
             "reading": "まじでうまいよ",
             "meaning": "seriously delicious!",
-            "nuance": "うまい is casual/hearty \"delicious\" (very natural at an izakaya)."
+            "nuance": "うまい is casual/hearty \"delicious\" (very natural at an izakaya).",
+            "pattern": "maji"
           }
         ],
         "replies": [
@@ -40,13 +41,15 @@
                 "surface": "そうなんですか",
                 "reading": "そうなんですか",
                 "meaning": "Oh really? / Is that right?",
-                "nuance": "Huge conversation-keeper—shows genuine interest."
+                "nuance": "Huge conversation-keeper—shows genuine interest.",
+                "pattern": "n-desu"
               },
               {
                 "surface": "頼んでみます",
                 "reading": "たのんでみます",
                 "meaning": "I’ll try ordering it",
-                "nuance": "〜てみる (\"try doing\") sounds relaxed and appreciative of a recommendation."
+                "nuance": "〜てみる (\"try doing\") sounds relaxed and appreciative of a recommendation.",
+                "pattern": "te-miru"
               }
             ]
           },
@@ -62,7 +65,8 @@
                 "surface": "マジですか",
                 "reading": "まじですか",
                 "meaning": "Seriously?!",
-                "nuance": "Fun, casual reaction that instantly lowers the formality wall."
+                "nuance": "Fun, casual reaction that instantly lowers the formality wall.",
+                "pattern": "maji"
               },
               {
                 "surface": "気になります",
@@ -83,13 +87,15 @@
             "surface": "めっちゃ自然だね",
             "reading": "めっちゃしぜんだね",
             "meaning": "super natural, huh",
-            "nuance": "ね invites warm agreement."
+            "nuance": "ね invites warm agreement.",
+            "pattern": "ne-yo"
           },
           {
             "surface": "よく来るの",
             "reading": "よくくるの",
             "meaning": "do you come often?",
-            "nuance": "Soft rising の？ is the everyday spoken question marker."
+            "nuance": "Soft rising の？ is the everyday spoken question marker.",
+            "pattern": "no-question"
           }
         ],
         "replies": [
@@ -105,7 +111,8 @@
                 "surface": "遊びに来てるんです",
                 "reading": "あそびにきてるんです",
                 "meaning": "I come to hang out / visit",
-                "nuance": "んです explains context warmly; 来ている contracts naturally to 来てる."
+                "nuance": "んです explains context warmly; 来ている contracts naturally to 来てる.",
+                "pattern": "teru"
               }
             ]
           },
@@ -148,7 +155,8 @@
             "surface": "乾杯しようよ",
             "reading": "かんぱいしようよ",
             "meaning": "let’s cheers!",
-            "nuance": "Volitional しよう + よ = warm invitation."
+            "nuance": "Volitional しよう + よ = warm invitation.",
+            "pattern": "volitional"
           }
         ],
         "replies": [
@@ -186,6 +194,15 @@
           }
         ]
       }
+    ],
+    "level": "N4",
+    "status": "live",
+    "patterns": [
+      "ne-yo",
+      "te-miru",
+      "teru",
+      "no-question",
+      "volitional"
     ]
   },
   {
@@ -235,7 +252,8 @@
                 "surface": "試着してもいいですか",
                 "reading": "しちゃくしてもいいですか",
                 "meaning": "may I try it on?",
-                "nuance": "Works at every boutique from Seiko to Rolex to Nakano Broadway!"
+                "nuance": "Works at every boutique from Seiko to Rolex to Nakano Broadway!",
+                "pattern": "te-mo-ii"
               }
             ]
           },
@@ -316,7 +334,8 @@
                 "surface": "しっくりきますね",
                 "reading": "しっくりきますね",
                 "meaning": "it fits / feels just right",
-                "nuance": "Nuanced native expression for when something feels meant for your wrist."
+                "nuance": "Nuanced native expression for when something feels meant for your wrist.",
+                "pattern": "ne-yo"
               },
               {
                 "surface": "革ベルト",
@@ -353,7 +372,8 @@
                 "surface": "ちょっと考えてみますね",
                 "reading": "ちょっとかんがえてみますね",
                 "meaning": "I’ll think it over a bit",
-                "nuance": "Soft, respectful way to browse without pressure to buy on the spot."
+                "nuance": "Soft, respectful way to browse without pressure to buy on the spot.",
+                "pattern": "te-miru"
               }
             ]
           },
@@ -381,6 +401,13 @@
           }
         ]
       }
+    ],
+    "level": "N4",
+    "status": "live",
+    "patterns": [
+      "te-mo-ii",
+      "ne-yo",
+      "te-miru"
     ]
   },
   {
@@ -430,7 +457,8 @@
                 "surface": "幅広く見てます",
                 "reading": "はばひろくみてます",
                 "meaning": "I follow/look at a wide range",
-                "nuance": "Signals genuine curiosity rather than brand snobbery."
+                "nuance": "Signals genuine curiosity rather than brand snobbery.",
+                "pattern": "teru"
               }
             ]
           },
@@ -461,7 +489,8 @@
             "surface": "話合いそう",
             "reading": "はなしあいそう",
             "meaning": "looks like we’ll click / have lots to talk about",
-            "nuance": "話が合う = to be on the same wavelength."
+            "nuance": "話が合う = to be on the same wavelength.",
+            "pattern": "sou-looks"
           }
         ],
         "replies": [
@@ -483,7 +512,8 @@
                 "surface": "おすすめあったら教えてください",
                 "reading": "おすすめあったらおしえてください",
                 "meaning": "if you have any recs, let me know!",
-                "nuance": "Keep this phrase in your pocket—works for watches, bars, ramen, everything."
+                "nuance": "Keep this phrase in your pocket—works for watches, bars, ramen, everything.",
+                "pattern": "te-request"
               }
             ]
           },
@@ -499,7 +529,8 @@
                 "surface": "実物を見てみたい",
                 "reading": "じつぶつをみてみたい",
                 "meaning": "want to see it in person / in the metal",
-                "nuance": "実物 = the real physical object (vs. photos online)."
+                "nuance": "実物 = the real physical object (vs. photos online).",
+                "pattern": "tai"
               },
               {
                 "surface": "日本限定",
@@ -511,6 +542,14 @@
           }
         ]
       }
+    ],
+    "level": "N4",
+    "status": "live",
+    "patterns": [
+      "te-request",
+      "tai",
+      "teru",
+      "sou-looks"
     ]
   },
   {
@@ -532,7 +571,8 @@
             "surface": "雨すごいですね",
             "reading": "あめすごいですね",
             "meaning": "the rain is intense today, huh",
-            "nuance": "Weather small talk is the easiest entry point for real chats in Japan."
+            "nuance": "Weather small talk is the easiest entry point for real chats in Japan.",
+            "pattern": "ne-yo"
           },
           {
             "surface": "お決まりですか",
@@ -554,7 +594,8 @@
                 "surface": "ほんとですね",
                 "reading": "ほんとですね",
                 "meaning": "It really is! / Seriously!",
-                "nuance": "Instant warm agreement—keeps the human vibe alive."
+                "nuance": "Instant warm agreement—keeps the human vibe alive.",
+                "pattern": "e-uso"
               },
               {
                 "surface": "あったかい",
@@ -576,7 +617,8 @@
                 "surface": "びしょびしょになっちゃいました",
                 "reading": "びしょびしょになっちゃいました",
                 "meaning": "ended up getting soaking wet",
-                "nuance": "Onomatopoeia + ちゃいました sounds vivid and native-like."
+                "nuance": "Onomatopoeia + ちゃいました sounds vivid and native-like.",
+                "pattern": "chau"
               }
             ]
           }
@@ -613,7 +655,8 @@
                 "surface": "ふらっと来てみました",
                 "reading": "ふらっときてみました",
                 "meaning": "just wandered in on a whim",
-                "nuance": "Makes you sound like a relaxed traveler, not a checklist tourist."
+                "nuance": "Makes you sound like a relaxed traveler, not a checklist tourist.",
+                "pattern": "te-miru"
               }
             ]
           },
@@ -629,12 +672,21 @@
                 "surface": "来てみたかったんです",
                 "reading": "きてみたかったんです",
                 "meaning": "I’ve been wanting to try coming here",
-                "nuance": "Baristas and shop owners genuinely light up when they hear this."
+                "nuance": "Baristas and shop owners genuinely light up when they hear this.",
+                "pattern": "tai"
               }
             ]
           }
         ]
       }
+    ],
+    "level": "N4",
+    "status": "live",
+    "patterns": [
+      "ne-yo",
+      "tai",
+      "chau",
+      "te-miru"
     ]
   },
   {
@@ -700,7 +752,8 @@
                 "surface": "ハマっちゃって",
                 "reading": "はまっちゃって",
                 "meaning": "ended up getting totally hooked",
-                "nuance": "Expressive and warm."
+                "nuance": "Expressive and warm.",
+                "pattern": "chau"
               }
             ]
           }
@@ -744,6 +797,13 @@
                 "reading": "あーかいぶ",
                 "meaning": "stream VOD / archive",
                 "nuance": "Used constantly in Japanese streaming culture."
+              },
+              {
+                "surface": "見ようと思ってます",
+                "reading": "みようとおもってます",
+                "meaning": "I'm thinking of watching",
+                "nuance": "Volitional + と思ってる expresses a casual plan.",
+                "pattern": "volitional"
               }
             ]
           },
@@ -760,11 +820,25 @@
                 "reading": "ねたばれなし",
                 "meaning": "no spoilers",
                 "nuance": "Works for manga, anime, games, and streams!"
+              },
+              {
+                "surface": "見れてないんですよ",
+                "reading": "みれてないんですよ",
+                "meaning": "I haven't been able to watch it",
+                "nuance": "Spoken potential (見られる → 見れる) + てない + んですよ.",
+                "pattern": "potential"
               }
             ]
           }
         ]
       }
+    ],
+    "level": "N4",
+    "status": "live",
+    "patterns": [
+      "chau",
+      "volitional",
+      "potential"
     ]
   }
 ]

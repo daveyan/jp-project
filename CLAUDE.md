@@ -18,7 +18,8 @@ Zero-build static ES modules (`index.html`, `style.css`, `src/`, `data/*.json`).
 - `sw.js` — Service worker with atomic versioned shell cache (`perapera-shell-${VERSION}`), content-hashed audio cache (`perapera-audio`) with `206 Partial Content` Range handling, and manual `SKIP_WAITING` update flow.
 - `data/vibes-scenes.json` — Mode 1 (`vibes`) scenes (pure JSON).
 - `data/speak-scenes.json` — Mode 2 (`speak`) scenes (pure JSON).
-- `data/index.js` — Loads both JSON packs via top-level `await fetch(...)` with graceful `LOAD_ERROR` fallback; exports `SCENES`, `LOAD_ERROR`, `CATEGORIES`, `getSceneById`.
+- `data/patterns.json` — Behind-the-scenes curriculum spine (~69 N5/N4 + casual spoken patterns with `base` textbook links).
+- `data/index.js` — Loads both scene packs + `patterns.json` via top-level `await fetch(...)` with graceful `LOAD_ERROR` fallback; drops `status: "draft"` scenes unless `?drafts=1`; exports `SCENES`, `PATTERNS`, `LOAD_ERROR`, `CATEGORIES`, `getSceneById`, `getPatternById`.
 - `src/state.js` — `localStorage` persistence (`perapera.state.v1`), `normalize()`, backup export/merge, cross-tab `reloadState()`, completed scenes, Vault CRUD, settings.
 - `src/ui.js` — Transient UI state, `clearPlaybackState`, `initSceneState`, toast notifications (including persistent action toasts).
 - `src/router.js` — Hash router (`#home`, `#scenes`, `#scene/<id>`, `#vault`) using `history.replaceState` for tab switches and pushState for opening scenes.
@@ -32,6 +33,15 @@ Zero-build static ES modules (`index.html`, `style.css`, `src/`, `data/*.json`).
 - `tools/gen_audio.py` — Generates content-hashed multi-speaker Japanese neural MP3s via `edge-tts` (atomic `.part` writes), writes `audio/manifest.json`, and prunes orphaned MP3s.
 - `tools/stamp_sw.py` — Zero-dependency script that stamps `sw.js` with `VERSION` (SHA-1 of shell files) and `SHELL`.
 - `tools/gen_icons.swift` — Generates `icons/icon.svg` (CoreText `ぺら` paths) and raster PNG icons.
+- `tools/coverage.py` — Behind-the-scenes coverage report & `--suggest N` gap-filling scene brief generator (plus optional `--vocab` check using `tools/vocab_allow.txt`).
+
+## Writing a New Scene
+- **Length:** `vibes` = 5 lines (or 20–25 lines for a 5-min podcast episode). `speak` = 2–3 turns with 2+ replies each.
+- **Recipe:** Run `python3 tools/coverage.py --suggest 3` to get bundles of `1 ★ N5 review + 2 N4 target + 1 casual-layer`. Every id in `scene.patterns` (2–5 ids) must appear on at least one breakdown's `pattern` field ("Teach what you tag").
+- **Honest level:** No tagged pattern's level may exceed `scene.level` (`N5 < N4 < N3 < N2`).
+- **Register:** Friends, streamers, and collectors use casual Japanese. Shop staff use polite Japanese, and replies to staff should be polite/neutral. Keep each speaker consistent throughout.
+- **Breakdowns:** 2–3 per line (4 max). `reading` in hiragana, `nuance` in one concise sentence. For contractions, the nuance must name the textbook form (e.g., `casual 〜てしまう`).
+- **Draft workflow:** New scenes start with `"status": "draft"` (previewable at `?drafts=1` with real neural MP3 audio). The other agent runs the cross-agent check (naturalness, register, furigana, breakdowns, honest tags, English) before flipping to `"status": "live"`.
 
 ## Scene JSON Schema
 Allowed categories: `"japan"`, `"watches"`, `"vtuber"`.

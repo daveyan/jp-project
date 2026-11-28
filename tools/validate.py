@@ -1,15 +1,18 @@
 #!/usr/bin/env python3
-"""Zero-dependency validator for PeraPera JSON scene packs and audio manifest.
+"""Zero-dependency validator for PeraPera JSON scene packs, patterns, audio manifest, and sw.js.
 
 Checks:
-- Valid JSON in data/vibes-scenes.json and data/speak-scenes.json
-- Unique scene IDs, allowed categories, required fields
-- Unique reply IDs within each speak scene, at least 2 replies per turn
+- Valid JSON in data/patterns.json, data/vibes-scenes.json, data/speak-scenes.json
+- patterns.json: unique ids, valid base references, valid level/register/kind/priority,
+  valid {漢字|よみ} markup on example, non-empty match list
+- Scenes: unique ids, allowed categories, required fields, valid level/status, 2-5 known patterns
+- Teach what you tag: every id in scene.patterns must appear on at least one breakdown `pattern`
+- Honest level: no tagged pattern's level may exceed scene.level (N5 < N4 < N3 < N2)
+- Breakdown `pattern` ids must exist in patterns.json
+- Speak scenes: unique reply ids per scene, at least 2 replies per turn
 - Balanced {漢字|よみ} ruby markup with zero bare kanji outside ruby braces
-- Every breakdown surface matches plain text AND gets an interactive tap target
-  (no silent drops from overlapping breakdown spans)
-- audio/manifest.json freshness: every expected key exists, file exists & non-empty,
-  and filename hash matches current text + voice + pitch
+- Non-overlapping breakdown surfaces matching plain text
+- audio/manifest.json freshness and sw.js stamp freshness
 """
 
 import json
@@ -29,6 +32,11 @@ from stamp_sw import compute_sw_stamp  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 TOKEN_RE = re.compile(r'\{([^|{}]+)\|([^|{}]+)\}|.')
+
+LEVEL_ORDER = {'N5': 1, 'N4': 2, 'N3': 3, 'N2': 4}
+ALLOWED_REGISTERS = {'polite', 'neutral', 'casual'}
+ALLOWED_KINDS = {'grammar', 'contraction', 'sentence-ending', 'filler', 'reaction'}
+ALLOWED_STATUSES = {'live', 'draft'}
 
 
 def parse_atoms(jp: str) -> tuple[list[dict], str]:
@@ -78,7 +86,52 @@ def check_jp_markup(text: str, where: str, errors: list[str]) -> str:
     return strip_ruby(text)
 
 
-def check_breakdowns(breakdowns: list, jp: str, plain: str, where: str, errors: list[str]) -> None:
+def check_patterns(patterns: list, errors: list[str]) -> dict[str, dict]:
+    by_id: dict[str, dict] = {}
+    for idx, p in enumerate(patterns):
+        pid = p.get('id', '')
+        where = f'patterns[{idx}]({pid})'
+        if not pid or not re.match(r'^[a-z0-9]+(?:-[a-z0-9]+)*$', pid):
+            errors.append(f'{where}: id must be kebab-case')
+        elif pid in by_id:
+            errors.append(f'{where}: duplicate pattern id "{pid}"')
+        else:
+            by_id[pid] = p
+
+        for req in ('label', 'level', 'register', 'kind', 'meaning', 'example'):
+            if not p.get(req):
+                errors.append(f'{where}: missing "{req}"')
+        if p.get('level') not in LEVEL_ORDER:
+            errors.append(f'{where}: invalid level "{p.get("level")}"')
+        if p.get('register') not in ALLOWED_REGISTERS:
+            errors.append(f'{where}: invalid register "{p.get("register")}"')
+        if p.get('kind') not in ALLOWED_KINDS:
+            errors.append(f'{where}: invalid kind "{p.get("kind")}"')
+        if p.get('priority') not in (1, 2, 3):
+            errors.append(f'{where}: priority must be 1, 2, or 3')
+        matches = p.get('match')
+        if not isinstance(matches, list) or not matches or not all(isinstance(x, str) and x for x in matches):
+            errors.append(f'{where}: match must be a non-empty list of strings')
+        if p.get('example'):
+            check_jp_markup(p['example'], f'{where}.example', errors)
+
+    for pid, p in by_id.items():
+        base = p.get('base')
+        if base is not None and base not in by_id:
+            errors.append(f'patterns({pid}): base "{base}" does not exist in patterns.json')
+
+    return by_id
+
+
+def check_breakdowns(
+    breakdowns: list,
+    jp: str,
+    plain: str,
+    where: str,
+    pattern_map: dict[str, dict],
+    used_patterns: set[str],
+    errors: list[str],
+) -> None:
     if not isinstance(breakdowns, list):
         errors.append(f'{where}: breakdown must be a list')
         return
@@ -92,6 +145,12 @@ def check_breakdowns(breakdowns: list, jp: str, plain: str, where: str, errors: 
             errors.append(
                 f'{where}.breakdown[{idx}]: surface "{surface}" not found in plain text "{plain}"'
             )
+        pat = item.get('pattern')
+        if pat is not None:
+            if pat not in pattern_map:
+                errors.append(f'{where}.breakdown[{idx}]: unknown pattern "{pat}"')
+            else:
+                used_patterns.add(pat)
 
     # Mirror src/jp.js longest-first non-overlapping placement to ensure no breakdown is silently dropped.
     atoms, atom_plain = parse_atoms(jp)
@@ -179,14 +238,20 @@ def check_sw_stamp(errors: list[str]) -> None:
 
 def main() -> int:
     skip_audio = '--no-audio' in sys.argv
+    skip_sw = '--no-sw' in sys.argv
     errors: list[str] = []
     seen_ids: set[str] = set()
+
+    patterns = json.loads((ROOT / 'data' / 'patterns.json').read_text(encoding='utf-8'))
+    pattern_map = check_patterns(patterns, errors)
 
     vibes = json.loads((ROOT / 'data' / 'vibes-scenes.json').read_text(encoding='utf-8'))
     speak = json.loads((ROOT / 'data' / 'speak-scenes.json').read_text(encoding='utf-8'))
 
     total_lines = 0
     total_breakdowns = 0
+    live_count = 0
+    draft_count = 0
 
     for scene in vibes + speak:
         sid = scene.get('id', '<missing>')
@@ -194,13 +259,33 @@ def main() -> int:
             errors.append(f'Duplicate scene id: {sid}')
         seen_ids.add(sid)
 
-        for req in ('id', 'mode', 'category', 'vibeTag', 'title', 'subtitle', 'minutes', 'context'):
+        for req in ('id', 'mode', 'category', 'vibeTag', 'title', 'subtitle', 'minutes', 'context', 'level', 'status', 'patterns'):
             if not scene.get(req):
                 errors.append(f'{sid}: missing required field "{req}"')
 
         cat = scene.get('category')
         if cat not in ALLOWED_CATEGORIES:
             errors.append(f'{sid}: invalid category "{cat}" (expected one of {sorted(ALLOWED_CATEGORIES)})')
+
+        level = scene.get('level')
+        if level not in LEVEL_ORDER:
+            errors.append(f'{sid}: invalid level "{level}"')
+
+        status = scene.get('status')
+        if status not in ALLOWED_STATUSES:
+            errors.append(f'{sid}: invalid status "{status}"')
+        elif status == 'live':
+            live_count += 1
+        else:
+            draft_count += 1
+
+        scene_pats = scene.get('patterns', [])
+        if not isinstance(scene_pats, list) or not (2 <= len(scene_pats) <= 5):
+            errors.append(f'{sid}: patterns must be a list of 2-5 pattern ids')
+        elif len(set(scene_pats)) != len(scene_pats):
+            errors.append(f'{sid}: duplicate entries in scene.patterns')
+
+        used_patterns: set[str] = set()
 
         if scene.get('mode') == 'vibes':
             lines = scene.get('lines', [])
@@ -215,7 +300,7 @@ def main() -> int:
                 if not line.get('en'):
                     errors.append(f'{where}: missing English translation')
                 bd = line.get('breakdown', [])
-                check_breakdowns(bd, jp, plain, where, errors)
+                check_breakdowns(bd, jp, plain, where, pattern_map, used_patterns, errors)
                 total_lines += 1
                 total_breakdowns += len(bd)
 
@@ -233,7 +318,7 @@ def main() -> int:
                 if not turn.get('promptEn'):
                     errors.append(f'{where}: missing promptEn')
                 pbd = turn.get('promptBreakdown', [])
-                check_breakdowns(pbd, pjp, plain, f'{where}.prompt', errors)
+                check_breakdowns(pbd, pjp, plain, f'{where}.prompt', pattern_map, used_patterns, errors)
                 total_lines += 1
                 total_breakdowns += len(pbd)
 
@@ -252,16 +337,30 @@ def main() -> int:
                         if not rep.get(req):
                             errors.append(f'{rwhere}: missing "{req}"')
                     rbd = rep.get('breakdown', [])
-                    check_breakdowns(rbd, rjp, rplain, rwhere, errors)
+                    check_breakdowns(rbd, rjp, rplain, rwhere, pattern_map, used_patterns, errors)
                     total_lines += 1
                     total_breakdowns += len(rbd)
         else:
             errors.append(f'{sid}: unknown mode "{scene.get("mode")}"')
 
+        # Teach what you tag + Honest level checks
+        if isinstance(scene_pats, list):
+            for pid in scene_pats:
+                if pid not in pattern_map:
+                    errors.append(f'{sid}: unknown pattern id "{pid}" in scene.patterns')
+                    continue
+                if pid not in used_patterns:
+                    errors.append(f'{sid}: tagged pattern "{pid}" is not referenced by any breakdown in this scene')
+                if level in LEVEL_ORDER and LEVEL_ORDER[pattern_map[pid]['level']] > LEVEL_ORDER[level]:
+                    errors.append(
+                        f'{sid}: pattern "{pid}" is {pattern_map[pid]["level"]}, which exceeds scene level {level}'
+                    )
+
     if not skip_audio:
         check_audio_manifest(vibes, speak, errors)
 
-    check_sw_stamp(errors)
+    if not skip_sw:
+        check_sw_stamp(errors)
 
     if errors:
         print(f'FAIL: {len(errors)} issue(s) found:')
@@ -270,9 +369,9 @@ def main() -> int:
         return 1
 
     print(
-        f'OK: {len(vibes)} vibes scenes, {len(speak)} speak scenes, '
-        f'{total_lines} Japanese lines, {total_breakdowns} tappable breakdowns'
-        + ('' if skip_audio else ', audio manifest & sw.js stamp fresh.')
+        f'OK: {len(pattern_map)} patterns, {len(vibes)} vibes + {len(speak)} speak scenes '
+        f'({live_count} live, {draft_count} draft), {total_lines} lines, {total_breakdowns} breakdowns'
+        + ('' if (skip_audio or skip_sw) else ', audio manifest & sw.js stamp fresh.')
     )
     return 0
 

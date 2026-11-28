@@ -1,5 +1,6 @@
 // Shared view helpers so Vibes, Speak, Home, and Scenes never drift.
 
+import { getPatternById } from '../../data/index.js';
 import { esc } from '../jp.js';
 import { isInVault } from '../state.js';
 
@@ -29,6 +30,19 @@ export function renderPlayerTop({ furiOn, rate }) {
       </div>
     </div>
   `;
+}
+
+function renderPatternLink(patternId) {
+  if (!patternId) return '';
+  const pat = getPatternById(patternId);
+  if (!pat) return '';
+  const base = pat.base ? getPatternById(pat.base) : null;
+  const parts = [pat.label];
+  if (base) {
+    parts.push(`${pat.register} ${base.label}`);
+  }
+  parts.push(pat.level);
+  return `<p class="bd-pattern" lang="ja">${parts.map(esc).join(' · ')}</p>`;
 }
 
 export function renderBreakdownDrawer(item, scene) {
@@ -61,6 +75,7 @@ export function renderBreakdownDrawer(item, scene) {
       </div>
       <p class="bd-meaning">${esc(item.meaning)}</p>
       <p class="bd-nuance">${esc(item.nuance)}</p>
+      ${renderPatternLink(item.pattern)}
     </div>
   `;
 }
