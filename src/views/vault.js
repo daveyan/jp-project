@@ -1,10 +1,10 @@
-import { SCENES, getPatternById } from '../../data/index.js';
+import { SCENES, getSceneById, getPatternById } from '../../data/index.js';
 import { esc } from '../jp.js';
 import { getState, isSceneCompleted } from '../state.js';
 
-function getMetPatterns(allScenes) {
+function getMetPatterns() {
   const counts = new Map();
-  for (const scene of allScenes) {
+  for (const scene of SCENES) {
     if (!isSceneCompleted(scene.id)) continue;
     for (const pid of scene.patterns || []) {
       counts.set(pid, (counts.get(pid) || 0) + 1);
@@ -16,11 +16,10 @@ function getMetPatterns(allScenes) {
     .sort((a, b) => b.count - a.count);
 }
 
-export function renderVault(ui, allScenes = SCENES) {
+export function renderVault(ui) {
   const state = getState();
   const items = state.vault;
-  const metPatterns = getMetPatterns(allScenes);
-  const sceneIdSet = new Set(allScenes.map(s => s.id));
+  const metPatterns = getMetPatterns();
 
   return `
     <section class="page-head">
@@ -64,7 +63,7 @@ export function renderVault(ui, allScenes = SCENES) {
                 <p class="bd-meaning">${esc(item.meaning)}</p>
                 ${item.nuance ? `<p class="bd-nuance">${esc(item.nuance)}</p>` : ''}
                 ${
-                  item.sceneId && sceneIdSet.has(item.sceneId)
+                  item.sceneId && getSceneById(item.sceneId)
                     ? `<button type="button" class="link-btn tiny" data-act="openScene" data-id="${esc(item.sceneId)}">From: ${esc(item.sceneTitle || item.sceneId)} →</button>`
                     : item.sceneTitle
                     ? `<span class="muted tiny">From: ${esc(item.sceneTitle)}</span>`

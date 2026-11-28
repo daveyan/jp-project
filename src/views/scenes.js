@@ -1,18 +1,13 @@
 import { CATEGORIES, getPatternById } from '../../data/index.js';
 import { esc } from '../jp.js';
-import { getState, isSceneCompleted } from '../state.js';
-import { getGeminiKey, getGeminiModel, DEFAULT_MODEL } from '../generator.js';
+import { isSceneCompleted } from '../state.js';
 import { catClass } from './components.js';
 
 export function renderScenes(scenes, ui) {
-  const state = getState();
   const cat = ui.categoryFilter || 'all';
   const mode = ui.modeFilter || 'all';
   const patId = ui.patternFilter || null;
   const activePattern = patId ? getPatternById(patId) : null;
-  const genLevel = ui.genLevel || state.settings.level || 'N4';
-  const geminiKey = getGeminiKey();
-  const geminiModel = getGeminiModel();
 
   const filtered = scenes.filter(s => {
     if (cat !== 'all' && s.category !== cat) return false;
@@ -69,64 +64,6 @@ export function renderScenes(scenes, ui) {
       </div>
     </div>
 
-    <details class="gen-card" id="gen-card" ${ui.genOpen ? 'open' : ''}>
-      <summary>✨ Generate custom scene (Gemini)</summary>
-      <div class="gen-body">
-        <p class="muted small">Create an instant 2-minute listening or roleplay scene on any topic using your own Gemini API key. Saved locally on this device.</p>
-
-        <label class="gen-field">
-          <span class="gen-label">Topic or scenario</span>
-          <input type="text" class="input" data-input="genTopic" value="${esc(ui.genTopic || '')}" placeholder="e.g., Comparing Grand Seiko vs Tudor at Nakano Broadway" ${ui.genLoading ? 'disabled' : ''}>
-        </label>
-
-        <div class="gen-grid">
-          <label class="gen-field">
-            <span class="gen-label">Mode</span>
-            <select class="select" data-change="genMode" ${ui.genLoading ? 'disabled' : ''}>
-              <option value="vibes" ${ui.genMode !== 'speak' ? 'selected' : ''}>🎧 Listen &amp; Decode</option>
-              <option value="speak" ${ui.genMode === 'speak' ? 'selected' : ''}>🎙 Speak Roleplay</option>
-            </select>
-          </label>
-          <label class="gen-field">
-            <span class="gen-label">Theme</span>
-            <select class="select" data-change="genCategory" ${ui.genLoading ? 'disabled' : ''}>
-              <option value="japan" ${ui.genCategory === 'japan' ? 'selected' : ''}>Japan Talk</option>
-              <option value="watches" ${ui.genCategory === 'watches' ? 'selected' : ''}>Watch Talk</option>
-              <option value="vtuber" ${ui.genCategory === 'vtuber' ? 'selected' : ''}>VTuber Talk</option>
-            </select>
-          </label>
-          <label class="gen-field">
-            <span class="gen-label">Level</span>
-            <select class="select" data-change="genLevel" ${ui.genLoading ? 'disabled' : ''}>
-              <option value="N5" ${genLevel === 'N5' ? 'selected' : ''}>N5</option>
-              <option value="N4" ${genLevel === 'N4' ? 'selected' : ''}>N4</option>
-              <option value="N3" ${genLevel === 'N3' ? 'selected' : ''}>N3</option>
-            </select>
-          </label>
-        </div>
-
-        <div class="gen-key-grid">
-          <label class="gen-field">
-            <span class="gen-label">Gemini API key <span class="muted tiny">(device-only, never exported)</span></span>
-            <input type="password" class="input" data-input="geminiKey" value="${esc(geminiKey)}" placeholder="AIza..." autocomplete="off" ${ui.genLoading ? 'disabled' : ''}>
-          </label>
-          <label class="gen-field">
-            <span class="gen-label">Model</span>
-            <input type="text" class="input" data-input="geminiModel" value="${esc(geminiModel)}" placeholder="${esc(DEFAULT_MODEL)}" ${ui.genLoading ? 'disabled' : ''}>
-          </label>
-        </div>
-
-        ${ui.genError ? `<p class="gen-error" role="alert">${esc(ui.genError)}</p>` : ''}
-
-        <div class="gen-actions">
-          <button type="button" class="btn primary sm" data-act="generateScene" ${ui.genLoading ? 'disabled' : ''}>
-            ${ui.genLoading ? 'Generating scene…' : '✨ Generate & Open Scene'}
-          </button>
-          <span class="muted tiny">Custom scenes use your browser’s Japanese voice for audio.</span>
-        </div>
-      </div>
-    </details>
-
     ${
       radioScenes.length && mode !== 'speak'
         ? `
@@ -175,7 +112,6 @@ export function renderScenes(scenes, ui) {
                     <div class="scene-card-top">
                       <span class="pill ${catClass(s.category)}">${esc(s.vibeTag)}</span>
                       ${s.level ? `<span class="level-pill">${esc(s.level)}</span>` : ''}
-                      ${s.isCustom ? `<span class="level-pill">Custom</span>` : ''}
                       ${s.status === 'draft' ? `<span class="level-pill">Draft</span>` : ''}
                       <span class="scene-mode-tag">${s.mode === 'vibes' ? '🎧 Vibes → Decode' : '🎙 Speak in Japan'}</span>
                       <span class="muted small">${s.minutes} min</span>
@@ -187,11 +123,6 @@ export function renderScenes(scenes, ui) {
                       <button type="button" class="btn primary sm" data-act="openScene" data-id="${esc(s.id)}">
                         ${played ? 'Replay' : 'Open scene'} →
                       </button>
-                      ${
-                        s.isCustom
-                          ? `<button type="button" class="btn ghost xs" data-act="deleteCustomScene" data-id="${esc(s.id)}">Delete</button>`
-                          : ''
-                      }
                     </div>
                   </article>
                 `;

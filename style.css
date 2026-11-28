@@ -810,107 +810,6 @@ h1, h2, h3, p {
 
 .scene-card-foot {
   margin-top: 4px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-/* ---------- Phase 3: Custom Scene Generator ---------- */
-.gen-card {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 14px 18px;
-  box-shadow: var(--shadow);
-}
-
-.gen-card summary {
-  font-weight: 700;
-  font-size: 14.5px;
-  cursor: pointer;
-  list-style: none;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.gen-card summary::-webkit-details-marker {
-  display: none;
-}
-
-.gen-card summary::after {
-  content: '▾';
-  color: var(--muted);
-  transition: transform 0.16s;
-}
-
-.gen-card[open] summary::after {
-  transform: rotate(180deg);
-}
-
-.gen-body {
-  margin-top: 14px;
-  padding-top: 14px;
-  border-top: 1px solid var(--line);
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.gen-field {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-
-.gen-label {
-  font-size: 12.5px;
-  font-weight: 600;
-  color: var(--ink);
-}
-
-.gen-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
-}
-
-.gen-key-grid {
-  display: grid;
-  grid-template-columns: 2fr 1fr;
-  gap: 10px;
-}
-
-.input {
-  width: 100%;
-  padding: 8px 12px;
-  border-radius: 10px;
-  border: 1px solid var(--line-strong);
-  background: var(--surface-soft);
-  color: var(--ink);
-  font-size: 14px;
-}
-
-.input:focus {
-  outline: 2px solid var(--accent-ring);
-  border-color: var(--accent);
-}
-
-.gen-error {
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--danger);
-  background: var(--danger-soft, rgba(196, 54, 44, 0.1));
-  padding: 8px 12px;
-  border-radius: 10px;
-}
-
-.gen-actions {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
 }
 
 /* ---------- Phase 2: Local Mic Check & Shortcut Hint ---------- */
@@ -1566,11 +1465,6 @@ rt {
 
   .brand-tag {
     display: none;
-  }
-
-  .gen-grid,
-  .gen-key-grid {
-    grid-template-columns: 1fr;
   }
 }
 

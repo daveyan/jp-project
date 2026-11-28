@@ -1,4 +1,4 @@
-import { SCENES, PATTERNS, LOAD_ERROR, getSceneById } from '../data/index.js';
+import { SCENES, LOAD_ERROR, getSceneById } from '../data/index.js';
 import {
   STORAGE_KEY,
   getState,
@@ -8,8 +8,6 @@ import {
   markExported,
   buildBackupPayload,
   mergeBackupData,
-  addCustomScene,
-  deleteCustomScene,
   toggleVaultItem,
   removeVaultItem,
   pickTodaysScene
@@ -27,7 +25,6 @@ import {
   runShadowOnce
 } from './audio.js';
 import { startRecording, stopRecording, playRecording, hasRecording } from './mic.js';
-import { generateCustomScene, setGeminiKey, setGeminiModel } from './generator.js';
 import { esc, toPlain } from './jp.js';
 import { ui, clearPlaybackState, initSceneState, showToast } from './ui.js';
 import { createRouter } from './router.js';
@@ -218,12 +215,10 @@ async function handleImportFile(inputEl) {
     return;
   }
 
-  const { totalPhrases, newPhrases, scenesMerged, customMerged } = mergeBackupData(parsed.data);
+  const { totalPhrases, newPhrases, scenesMerged } = mergeBackupData(parsed.data);
   requestPersistentStorageOnce();
   if (totalPhrases > 0) {
     showToast(`Imported ${totalPhrases} ${totalPhrases === 1 ? 'phrase' : 'phrases'} (${newPhrases} new)`);
-  } else if (customMerged > 0) {
-    showToast(`Imported ${customMerged} custom ${customMerged === 1 ? 'scene' : 'scenes'}`);
   } else if (scenesMerged > 0) {
     showToast(`Imported progress for ${scenesMerged} ${scenesMerged === 1 ? 'scene' : 'scenes'}`);
   } else {
@@ -368,19 +363,8 @@ function restoreFocus(desc) {
 
 /* ---------- Render & Routing ---------- */
 
-function getAllScenes() {
-  const custom = getState().customScenes || [];
-  return custom.length ? [...custom, ...SCENES] : SCENES;
-}
-
-function findSceneById(id) {
-  if (!id) return null;
-  const custom = (getState().customScenes || []).find(s => s.id === id);
-  return custom || getSceneById(id);
-}
-
 function pickNextScene(currentId) {
-  const others = getAllScenes().filter(s => s.id !== currentId);
+  const others = SCENES.filter(s => s.id !== currentId);
   return pickTodaysScene(others) || others[0] || null;
 }
 
@@ -423,10 +407,8 @@ function render() {
     return;
   }
 
-  const allScenes = getAllScenes();
-
   if (ui.view === 'home') {
-    mainEl.innerHTML = renderHome(allScenes, ui);
+    mainEl.innerHTML = renderHome(SCENES, ui);
     const prefsEl = mainEl.querySelector('#prefs-card');
     if (prefsEl) {
       prefsEl.addEventListener('toggle', () => {
@@ -435,19 +417,13 @@ function render() {
       });
     }
   } else if (ui.view === 'scenes') {
-    mainEl.innerHTML = renderScenes(allScenes, ui);
-    const genEl = mainEl.querySelector('#gen-card');
-    if (genEl) {
-      genEl.addEventListener('toggle', () => {
-        ui.genOpen = genEl.open;
-      });
-    }
+    mainEl.innerHTML = renderScenes(SCENES, ui);
   } else if (ui.view === 'vault') {
-    mainEl.innerHTML = renderVault(ui, allScenes);
+    mainEl.innerHTML = renderVault(ui);
   } else if (ui.view === 'scene') {
-    const scene = findSceneById(ui.sceneId);
+    const scene = getSceneById(ui.sceneId);
     if (!scene) {
-      mainEl.innerHTML = renderHome(allScenes, ui);
+      mainEl.innerHTML = renderHome(SCENES, ui);
     } else {
       const nextScene = pickNextScene(scene.id);
       mainEl.innerHTML =
@@ -460,7 +436,7 @@ function render() {
   if (savedFocus) restoreFocus(savedFocus);
 }
 
-const router = createRouter(render, { onOpenScene: prefetchSceneAudio, getScene: findSceneById });
+const router = createRouter(render, { onOpenScene: prefetchSceneAudio });
 
 /* ---------- Shadowing ---------- */
 
@@ -509,7 +485,7 @@ function startShadow(targetKey, plainText, audioKey = '') {
 }
 
 function getCurrentScene() {
-  return ui.sceneId ? findSceneById(ui.sceneId) : null;
+  return ui.sceneId ? getSceneById(ui.sceneId) : null;
 }
 
 /* ---------- Local Mic Check & Compare (Phase 2) ---------- */
@@ -592,9 +568,8 @@ const ACTIONS = {
   reloadPage: () => window.location.reload(),
 
   shuffleToday: () => {
-    const all = getAllScenes();
-    const current = ui.todayOverrideId || pickTodaysScene(all)?.id;
-    const pool = all.filter(s => s.id !== current);
+    const current = ui.todayOverrideId || pickTodaysScene(SCENES)?.id;
+    const pool = SCENES.filter(s => s.id !== current);
     if (pool.length) {
       ui.todayOverrideId = pool[Math.floor(Math.random() * pool.length)].id;
       render();
@@ -781,7 +756,7 @@ const ACTIONS = {
   playRadio: () => {
     const cat = ui.categoryFilter || 'all';
     const patId = ui.patternFilter || null;
-    const radioScenes = getAllScenes().filter(
+    const radioScenes = SCENES.filter(
       s =>
         s.mode === 'vibes' &&
         (cat === 'all' || s.category === cat) &&
@@ -1079,43 +1054,6 @@ const ACTIONS = {
     runCompareNativeThenMe(toPlain(line.jp), audioKeys.lineKey(scene.id, idx), `v:${idx}`, {
       vibesIdx: idx
     });
-  },
-
-  /* ---- On-Demand AI Scene Generator (Phase 3) ---- */
-  generateScene: async () => {
-    if (ui.genLoading) return;
-    const level = ui.genLevel || getState().settings.level || 'N4';
-    ui.genLoading = true;
-    ui.genError = '';
-    render();
-    try {
-      const scene = await generateCustomScene({
-        topic: ui.genTopic,
-        mode: ui.genMode,
-        category: ui.genCategory,
-        level,
-        patterns: PATTERNS
-      });
-      addCustomScene(scene);
-      requestPersistentStorageOnce();
-      ui.genLoading = false;
-      ui.genTopic = '';
-      ui.genOpen = false;
-      showToast('Scene created! Saved on this device.');
-      router.openScene(scene.id);
-    } catch (err) {
-      ui.genLoading = false;
-      ui.genError = err?.message || 'Could not generate scene.';
-      render();
-    }
-  },
-  deleteCustomScene: el => {
-    const id = el.dataset.id;
-    if (!id) return;
-    deleteCustomScene(id);
-    if (ui.todayOverrideId === id) ui.todayOverrideId = null;
-    showToast('Custom scene deleted');
-    render();
   }
 };
 
@@ -1135,35 +1073,13 @@ document.addEventListener('click', event => {
   }
 });
 
-document.addEventListener('input', event => {
-  const target = event.target.closest('[data-input]');
-  if (!target) return;
-  const kind = target.dataset.input;
-  if (kind === 'genTopic') {
-    ui.genTopic = target.value;
-    ui.genError = '';
-  } else if (kind === 'geminiKey') {
-    setGeminiKey(target.value);
-    ui.genError = '';
-  } else if (kind === 'geminiModel') {
-    setGeminiModel(target.value);
-  }
-});
-
 document.addEventListener('change', event => {
   const target = event.target.closest('[data-change]');
   if (!target) return;
-  const kind = target.dataset.change;
-  if (kind === 'setVoice') {
+  if (target.dataset.change === 'setVoice') {
     updateSettings({ voiceURI: target.value });
-  } else if (kind === 'importBackup') {
+  } else if (target.dataset.change === 'importBackup') {
     handleImportFile(target);
-  } else if (kind === 'genMode') {
-    ui.genMode = target.value;
-  } else if (kind === 'genCategory') {
-    ui.genCategory = target.value;
-  } else if (kind === 'genLevel') {
-    ui.genLevel = target.value;
   }
 });
 

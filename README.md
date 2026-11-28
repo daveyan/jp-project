@@ -6,7 +6,6 @@ A calm, motivation-first Japanese listening & speaking web app — built to go f
 - **Vibes → Decode & Background Radio:** 32 curated scenes across Japan Talk, Watch Talk (microbrands to vintage/luxury), and VTuber stream clips—including 5-minute podcast episodes and continuous Background Radio looping for headphones.
 - **Speak in Japan:** Real conversational mini-scenarios (izakaya counter small talk, trying on a watch in Ginza, geeking out with a collector, neighborhood café, VTuber pop-up event, onsen, konbini, and more). Compare natural reply styles and practice speaking with a timed shadowing bar.
 - **Local Mic Check & Compare:** Record yourself speaking any line right in the browser (`MediaRecorder`), play it back, or run **Compare (Native → Me)** — stays 100% in browser memory, never uploaded.
-- **On-Demand AI Scene Generator (BYOK Gemini):** Generate custom 2-minute listening or roleplay scenes on any topic directly on the Scenes tab using your own Gemini API key (stored locally on your device and never exported in backups).
 - **My Phrase Vault:** Zero forced vocab lists — only phrases you ★ save from scenes, with pocket-ready Audio Shuffle and a calm *"Patterns you've met"* explorer.
 - **Neural Multi-Speaker Audio & Offline PWA:** Pre-generated MP3s via `edge-tts` (`ja-JP-KeitaNeural` & `ja-JP-NanamiNeural`) with one-tap offline caching, automatic fallback to browser `speechSynthesis`, keyboard shortcuts (`Space`, `S`, `L`, `←/→`, `F`, `Esc`), and mobile swipe turn navigation.
 

@@ -5,7 +5,7 @@
 import { getSceneById } from '../data/index.js';
 import { ui, clearPlaybackState, initSceneState } from './ui.js';
 
-export function createRouter(onRender, { onOpenScene = null, getScene = getSceneById } = {}) {
+export function createRouter(onRender, { onOpenScene = null } = {}) {
   let suppressNextHashChange = false;
 
   function setHash(nextHash, { replace = false } = {}) {
@@ -33,7 +33,7 @@ export function createRouter(onRender, { onOpenScene = null, getScene = getScene
   }
 
   function openScene(id, { pushHash = true } = {}) {
-    const scene = getScene(id);
+    const scene = getSceneById(id);
     if (!scene) {
       navigate('home', { pushHash });
       return;

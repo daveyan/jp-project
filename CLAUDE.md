@@ -26,7 +26,6 @@ Zero-build static ES modules (`index.html`, `style.css`, `src/`, `data/*.json`).
 - `src/jp.js` — `{漢字|よみ}` ruby parser and non-overlapping longest-first breakdown aligner (`renderJp`, `toPlain`).
 - `src/audio.js` — Hybrid audio engine: single reusable `HTMLAudioElement` for Neural TTS MP3s + `speechSynthesis` fallback + `MediaSession` artwork & prev/next/pause handlers + offline audio prefetching (`perapera-audio`) + `audioKeys`.
 - `src/mic.js` — Local Mic Check (`MediaRecorder`) for recording yourself, playing back, and comparing Native → Me (100% in browser memory, never uploaded).
-- `src/generator.js` — Phase 3 BYOK Gemini (`gemini-3.8-flash`) on-demand custom scene generator + strict schema/breakdown sanitizer (API key stored strictly in `perapera.geminiKey` and never exported in backups).
 - `src/views/components.js` — Shared view helpers (`catClass`, `renderPlayerTop`, `renderBreakdownDrawer`, `shadowLabel`, `renderShadowBar`).
 - `src/views/*.js` — View render functions (`home`, `scenes`, `vibes`, `speak`, `vault`) that read `getState()` directly.
 - `src/main.js` — Entry point, SW registration & calm reload prompt, backup/import, quiet install button, focus preservation, delegated `ACTIONS` map, keyboard shortcuts (`Space`, `S`, `L`, `←/→`, `F`, `Esc`), and Speak mobile swipe navigation.
