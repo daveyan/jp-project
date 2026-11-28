@@ -1393,6 +1393,38 @@ rt {
   margin-right: 8px;
 }
 
+/* ---------- Update Banner & Inline Radio Bar ---------- */
+.update-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--accent);
+  box-shadow: var(--shadow);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.update-banner[hidden] {
+  display: none;
+}
+
+.radio-mini-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--accent);
+  box-shadow: var(--shadow);
+}
+
 /* ---------- Toast ---------- */
 .toast {
   position: fixed;

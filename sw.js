@@ -1,10 +1,11 @@
 // PeraPera Service Worker — atomic versioned shell + content-hashed audio cache with Range (206) support.
 
 // BEGIN GENERATED (tools/stamp_sw.py — do not edit)
-const VERSION = '7a9c78dfde';
+const VERSION = '7d76783c5d';
 const SHELL = [
   "./",
   "./audio/manifest.json",
+  "./audio/sizes.json",
   "./data/index.js",
   "./data/patterns.json",
   "./data/speak-scenes.json",
@@ -17,10 +18,13 @@ const SHELL = [
   "./icons/icon.svg",
   "./index.html",
   "./manifest.json",
+  "./src/actions.js",
   "./src/audio.js",
+  "./src/backup.js",
   "./src/jp.js",
   "./src/main.js",
   "./src/mic.js",
+  "./src/platform.js",
   "./src/router.js",
   "./src/state.js",
   "./src/ui.js",
@@ -158,7 +162,12 @@ async function handleAudioFetch(req) {
 
   if (!cached) {
     // Fetch full file without Range header so cache.put never sees 206 Partial Content
-    const netRes = await fetch(new Request(cleanUrl, { mode: 'same-origin' }));
+    let netRes;
+    try {
+      netRes = await fetch(new Request(cleanUrl, { mode: 'same-origin' }));
+    } catch {
+      return Response.error();
+    }
     if (netRes.status === 200) {
       await audioCache.put(cleanUrl, netRes.clone());
       cached = netRes;

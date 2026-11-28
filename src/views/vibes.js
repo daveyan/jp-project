@@ -29,6 +29,20 @@ export function renderVibes(scene, ui, nextScene) {
   return `
     ${renderPlayerTop({ furiOn, rate: state.settings.rate })}
 
+    ${
+      ui.isPlayingRadio
+        ? `
+          <div class="radio-mini-bar">
+            <span class="small">📻 Radio ${ui.radioPaused ? 'paused' : 'playing'}: <strong>${esc(ui.radioSceneTitle)}</strong> (${ui.radioLineNum}/${ui.radioLineTotal})</span>
+            <div class="radio-actions">
+              <button type="button" class="btn xs" data-act="toggleRadioPause">${ui.radioPaused ? '▶ Resume' : '⏸ Pause'}</button>
+              <button type="button" class="btn danger xs" data-act="stopAudio">■ Stop</button>
+            </div>
+          </div>
+        `
+        : ''
+    }
+
     <header class="scene-banner ${catClass(scene.category)}">
       <span class="pill ${catClass(scene.category)}">${esc(scene.vibeTag)} · Vibes → Decode</span>
       <h1>${esc(scene.title)}</h1>
@@ -53,7 +67,9 @@ export function renderVibes(scene, ui, nextScene) {
         .map((line, idx) => {
           const jpShown = vs.revealedJp.has(idx);
           const enShown = vs.revealedEn.has(idx);
-          const isPlayingThis = ui.playingLineIdx === idx;
+          const isPlayingThis =
+            ui.playingLineIdx === idx ||
+            (ui.isPlayingRadio && ui.radioSceneId === scene.id && ui.radioLineNum === idx + 1);
           const shadowKey = `v:${idx}`;
           const showShadowBar = ui.shadow && ui.shadow.targetKey === shadowKey;
           const isShadowActive = showShadowBar && ui.shadow.phase !== 'done';

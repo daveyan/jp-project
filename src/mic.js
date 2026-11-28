@@ -5,6 +5,7 @@ const recordings = new Map(); // targetKey -> { url, durationSec }
 let activeRecorder = null;
 let activeStream = null;
 let activeKey = null;
+let startToken = 0;
 let autoStopTimer = null;
 let micAudioEl = null;
 let micPlayResolve = null;
@@ -78,6 +79,7 @@ export function stopMicPlayback() {
 }
 
 export function stopRecording() {
+  startToken++;
   clearTimeout(autoStopTimer);
   autoStopTimer = null;
   if (activeRecorder && activeRecorder.state !== 'inactive') {
@@ -106,13 +108,26 @@ export async function startRecording(targetKey, { maxMs = 15000, onStart = null,
     stopRecording();
   }
 
+  const myToken = ++startToken;
+
   let stream;
   try {
     stream = await navigator.mediaDevices.getUserMedia({ audio: true });
   } catch (err) {
+    if (myToken !== startToken) return false;
     const denied = err && (err.name === 'NotAllowedError' || err.name === 'PermissionDeniedError');
     if (onError) {
       onError(denied ? 'Mic permission denied — allow mic access to record.' : 'Could not access microphone.');
+    }
+    return false;
+  }
+
+  // If user stopped, navigated away, or started another recording while permission prompt was open:
+  if (myToken !== startToken) {
+    try {
+      stream.getTracks().forEach(t => t.stop());
+    } catch {
+      // Ignore
     }
     return false;
   }

@@ -112,6 +112,8 @@ def check_patterns(patterns: list, errors: list[str]) -> dict[str, dict]:
             errors.append(f'{where}: invalid kind "{p.get("kind")}"')
         if p.get('priority') not in (1, 2, 3):
             errors.append(f'{where}: priority must be 1, 2, or 3')
+        if 'star' in p and not isinstance(p['star'], bool):
+            errors.append(f'{where}: star must be a boolean')
         matches = p.get('match')
         if not isinstance(matches, list) or not matches or not all(isinstance(x, str) and x for x in matches):
             errors.append(f'{where}: match must be a non-empty list of strings')
@@ -219,6 +221,18 @@ def check_audio_manifest(vibes: list, speak: list, errors: list[str]) -> None:
     extra_keys = set(manifest.keys()) - expected_keys
     if extra_keys:
         errors.append(f'audio/manifest.json has {len(extra_keys)} stale key(s); rerun tools/gen_audio.py')
+
+    sizes_path = ROOT / 'audio' / 'sizes.json'
+    if not sizes_path.exists():
+        errors.append('audio/sizes.json missing — run .venv/bin/python tools/gen_audio.py')
+    else:
+        try:
+            sizes = json.loads(sizes_path.read_text(encoding='utf-8'))
+            expected_urls = set(manifest.values())
+            if not isinstance(sizes, dict) or set(sizes.keys()) != expected_urls:
+                errors.append('audio/sizes.json out of sync with audio/manifest.json — rerun tools/gen_audio.py')
+        except json.JSONDecodeError as exc:
+            errors.append(f'audio/sizes.json invalid JSON: {exc}')
 
 
 def check_sw_stamp(errors: list[str]) -> None:
@@ -346,7 +360,7 @@ def main() -> int:
         else:
             errors.append(f'{sid}: unknown mode "{scene.get("mode")}"')
 
-        # Teach what you tag + Honest level checks
+        # Teach what you tag + Honest level checks (applies to every breakdown pattern too)
         if isinstance(scene_pats, list):
             for pid in scene_pats:
                 if pid not in pattern_map:
@@ -354,7 +368,11 @@ def main() -> int:
                     continue
                 if pid not in used_patterns:
                     errors.append(f'{sid}: tagged pattern "{pid}" is not referenced by any breakdown in this scene')
-                if level in LEVEL_ORDER and LEVEL_ORDER[pattern_map[pid]['level']] > LEVEL_ORDER[level]:
+
+        if level in LEVEL_ORDER:
+            all_scene_pats = set(scene_pats if isinstance(scene_pats, list) else []) | used_patterns
+            for pid in sorted(all_scene_pats):
+                if pid in pattern_map and LEVEL_ORDER[pattern_map[pid]['level']] > LEVEL_ORDER[level]:
                     errors.append(
                         f'{sid}: pattern "{pid}" is {pattern_map[pid]["level"]}, which exceeds scene level {level}'
                     )

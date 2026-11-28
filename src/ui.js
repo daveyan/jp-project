@@ -19,6 +19,7 @@ export const ui = {
   playingLineIdx: -1,
   vibesLoop: false,
   isPlayingRadio: false,
+  radioPaused: false,
   radioSceneId: null,
   radioSceneTitle: '',
   radioLineNum: 0,
@@ -89,17 +90,40 @@ export function hideToast() {
   toastEl.classList.remove('is-shown', 'has-action');
 }
 
-export function clearPlaybackState() {
-  stopAudio();
+export function showUpdateBanner(msg, onReload) {
+  const banner = document.getElementById('update-banner');
+  const textEl = document.getElementById('update-banner-text');
+  const btnEl = document.getElementById('update-banner-btn');
+  if (!banner) return;
+  if (textEl) textEl.textContent = msg;
+  if (btnEl) {
+    btnEl.onclick = () => {
+      if (onReload) onReload();
+    };
+  }
+  banner.hidden = false;
+}
+
+export function hideUpdateBanner() {
+  const banner = document.getElementById('update-banner');
+  if (banner) banner.hidden = true;
+}
+
+export function clearPlaybackState({ preserveRadio = false } = {}) {
+  const keepRadio = preserveRadio && ui.isPlayingRadio;
+  if (!keepRadio) {
+    stopAudio();
+    ui.isPlayingRadio = false;
+    ui.radioPaused = false;
+    ui.radioSceneId = null;
+    ui.radioSceneTitle = '';
+    ui.radioLineNum = 0;
+    ui.radioLineTotal = 0;
+  }
   stopRecording();
   stopMicPlayback();
   ui.isPlayingFull = false;
   ui.playingLineIdx = -1;
-  ui.isPlayingRadio = false;
-  ui.radioSceneId = null;
-  ui.radioSceneTitle = '';
-  ui.radioLineNum = 0;
-  ui.radioLineTotal = 0;
   ui.isShufflingVault = false;
   ui.playingVaultIdx = -1;
   ui.shadow = null;
@@ -108,9 +132,9 @@ export function clearPlaybackState() {
   ui.isComparingMic = false;
 }
 
-export function initSceneState(scene) {
+export function initSceneState(scene, { preserveRadio = false } = {}) {
   clearAllRecordings();
-  clearPlaybackState();
+  clearPlaybackState({ preserveRadio });
   ui.activeTokenKey = null;
   const state = getState();
 

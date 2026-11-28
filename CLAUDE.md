@@ -24,11 +24,14 @@ Zero-build static ES modules (`index.html`, `style.css`, `src/`, `data/*.json`).
 - `src/ui.js` — Transient UI state, `clearPlaybackState`, `initSceneState`, toast notifications (including persistent action toasts).
 - `src/router.js` — Hash router (`#home`, `#scenes`, `#scene/<id>`, `#vault`) using `history.replaceState` for tab switches and pushState for opening scenes.
 - `src/jp.js` — `{漢字|よみ}` ruby parser and non-overlapping longest-first breakdown aligner (`renderJp`, `toPlain`).
-- `src/audio.js` — Hybrid audio engine: single reusable `HTMLAudioElement` for Neural TTS MP3s + `speechSynthesis` fallback + `MediaSession` artwork & prev/next/pause handlers + offline audio prefetching (`perapera-audio`) + `audioKeys`.
+- `src/audio.js` — Hybrid audio engine: single reusable `HTMLAudioElement` for Neural TTS MP3s + `speechSynthesis` fallback + `MediaSession` artwork & pause/resume/scene-skip handlers + live-only offline audio prefetching (`perapera-audio`, exact sizes from `audio/sizes.json`) + `audioKeys`.
 - `src/mic.js` — Local Mic Check (`MediaRecorder`) for recording yourself, playing back, and comparing Native → Me (100% in browser memory, never uploaded).
+- `src/platform.js` — Theme application, PWA platform detection, persistent storage, idle scene prefetch, quiet install prompt, and per-tab safe Service Worker update banner.
+- `src/backup.js` — JSON backup export, native Share Sheet handoff, and safe merge import.
+- `src/actions.js` — Delegated UI action handlers (`createActions`) for navigation, preferences, Vault, Vibes/Radio, Speak, and Mic Check/Compare.
 - `src/views/components.js` — Shared view helpers (`catClass`, `renderPlayerTop`, `renderBreakdownDrawer`, `shadowLabel`, `renderShadowBar`).
 - `src/views/*.js` — View render functions (`home`, `scenes`, `vibes`, `speak`, `vault`) that read `getState()` directly.
-- `src/main.js` — Entry point, SW registration & calm reload prompt, backup/import, quiet install button, focus preservation, delegated `ACTIONS` map, keyboard shortcuts (`Space`, `S`, `L`, `←/→`, `F`, `Esc`), and Speak mobile swipe navigation.
+- `src/main.js` — Lean entry point: focus preservation, rendering, event delegation, interactive-safe keyboard shortcuts (`Space`, `S`, `L`, `←/→`, `F`, `Esc`), and Speak mobile swipe navigation.
 - `tools/common.py` — Shared audio-key contract, speaker voice table, and SHA-1 content hashing.
 - `tools/validate.py` — Zero-dependency validator for scene JSON schema, `{漢字|よみ}` markup, breakdown overlap detection, audio manifest freshness, and `sw.js` stamp freshness.
 - `tools/gen_audio.py` — Generates content-hashed multi-speaker Japanese neural MP3s via `edge-tts` (atomic `.part` writes), writes `audio/manifest.json`, and prunes orphaned MP3s.

@@ -99,7 +99,20 @@ async def main() -> int:
     AUDIO_DIR.mkdir(parents=True, exist_ok=True)
     manifest_path = AUDIO_DIR / 'manifest.json'
     manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
-    print(f'Wrote {manifest_path.relative_to(ROOT)} ({len(manifest)} entries, pruned {removed} orphan/part files).')
+
+    sizes: dict[str, int] = {}
+    for rel_url in sorted(set(manifest.values())):
+        mp3_file = ROOT / rel_url.removeprefix('./')
+        if mp3_file.is_file():
+            sizes[rel_url] = mp3_file.stat().st_size
+    sizes_path = AUDIO_DIR / 'sizes.json'
+    sizes_path.write_text(json.dumps(sizes, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+
+    print(
+        f'Wrote {manifest_path.relative_to(ROOT)} ({len(manifest)} entries) and '
+        f'{sizes_path.relative_to(ROOT)} ({len(sizes)} files, {sum(sizes.values()) / (1024 * 1024):.1f} MB total; '
+        f'pruned {removed} orphan/part files).'
+    )
     return 0
 
 

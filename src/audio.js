@@ -31,7 +31,9 @@ let sharedAudio = null;
 const cancelWaiters = new Set();
 
 let audioManifest = {};
+let audioSizes = {};
 let manifestLoaded = false;
+let seqPauseState = null;
 
 function registerWaiter(fn) {
   cancelWaiters.add(fn);
@@ -50,11 +52,20 @@ export async function loadAudioManifest() {
   if (manifestLoaded || typeof fetch === 'undefined') return audioManifest;
   manifestLoaded = true;
   try {
-    const res = await fetch('./audio/manifest.json', { cache: 'no-cache' });
-    if (res.ok) {
-      const data = await res.json();
+    const [mRes, sRes] = await Promise.all([
+      fetch('./audio/manifest.json', { cache: 'no-cache' }),
+      fetch('./audio/sizes.json', { cache: 'no-cache' }).catch(() => null)
+    ]);
+    if (mRes && mRes.ok) {
+      const data = await mRes.json();
       if (data && typeof data === 'object') {
         audioManifest = data;
+      }
+    }
+    if (sRes && sRes.ok) {
+      const sizes = await sRes.json();
+      if (sizes && typeof sizes === 'object') {
+        audioSizes = sizes;
       }
     }
   } catch {
@@ -118,6 +129,9 @@ function mediaArtwork() {
 export function setMediaSession({
   title = 'PeraPera',
   artist = 'Japanese Listening',
+  playbackState = 'playing',
+  onPlay = null,
+  onPause = null,
   onStop = null,
   onPrev = null,
   onNext = null
@@ -132,12 +146,13 @@ export function setMediaSession({
         artwork: mediaArtwork()
       });
     }
-    navigator.mediaSession.playbackState = 'playing';
+    navigator.mediaSession.playbackState = playbackState;
     const handleStop = () => {
       if (onStop) onStop();
       else stopAudio();
     };
-    navigator.mediaSession.setActionHandler('pause', handleStop);
+    navigator.mediaSession.setActionHandler('play', onPlay || null);
+    navigator.mediaSession.setActionHandler('pause', onPause || handleStop);
     navigator.mediaSession.setActionHandler('stop', handleStop);
     navigator.mediaSession.setActionHandler('previoustrack', onPrev || null);
     navigator.mediaSession.setActionHandler('nexttrack', onNext || null);
@@ -150,6 +165,7 @@ export function clearMediaSession() {
   if (typeof navigator === 'undefined' || !('mediaSession' in navigator)) return;
   try {
     navigator.mediaSession.playbackState = 'none';
+    navigator.mediaSession.setActionHandler('play', null);
     navigator.mediaSession.setActionHandler('pause', null);
     navigator.mediaSession.setActionHandler('stop', null);
     navigator.mediaSession.setActionHandler('previoustrack', null);
@@ -204,8 +220,75 @@ function flushWaiters() {
 
 export function stopAudio() {
   activeToken++;
+  seqPauseState = null;
   flushWaiters();
   clearMediaSession();
+}
+
+export function pauseSequence() {
+  if (!seqPauseState || seqPauseState.token !== activeToken || seqPauseState.paused) return false;
+  seqPauseState.paused = true;
+  if (sharedAudio && !sharedAudio.paused && !sharedAudio.ended) {
+    try {
+      sharedAudio.pause();
+    } catch {
+      // Ignore
+    }
+  }
+  if (typeof navigator !== 'undefined' && 'mediaSession' in navigator) {
+    try {
+      navigator.mediaSession.playbackState = 'paused';
+    } catch {
+      // Ignore
+    }
+  }
+  seqPauseState.onPauseChange?.(true);
+  return true;
+}
+
+export function resumeSequence() {
+  if (!seqPauseState || seqPauseState.token !== activeToken || !seqPauseState.paused) return false;
+  seqPauseState.paused = false;
+  if (typeof navigator !== 'undefined' && 'mediaSession' in navigator) {
+    try {
+      navigator.mediaSession.playbackState = 'playing';
+    } catch {
+      // Ignore
+    }
+  }
+  if (sharedAudio && sharedAudio.src && sharedAudio.paused && !sharedAudio.ended && sharedAudio.onended) {
+    try {
+      const p = sharedAudio.play();
+      if (p && typeof p.catch === 'function') p.catch(() => {});
+    } catch {
+      // Ignore
+    }
+  }
+  const waiters = [...seqPauseState.resumeWaiters];
+  seqPauseState.resumeWaiters.clear();
+  for (const fn of waiters) fn();
+  seqPauseState.onPauseChange?.(false);
+  return true;
+}
+
+function waitWhilePaused(token) {
+  if (!seqPauseState || seqPauseState.token !== token || !seqPauseState.paused) {
+    return Promise.resolve(token === activeToken);
+  }
+  return new Promise(resolve => {
+    let settled = false;
+    const stateRef = seqPauseState;
+    const done = ok => {
+      if (settled) return;
+      settled = true;
+      unregister();
+      stateRef.resumeWaiters.delete(onResume);
+      resolve(ok && token === activeToken);
+    };
+    const onResume = () => done(true);
+    const unregister = registerWaiter(() => done(false));
+    stateRef.resumeWaiters.add(onResume);
+  });
 }
 
 function pickVoice(preferredURI) {
@@ -412,6 +495,9 @@ export async function playSequence(
     pauseMs = 420,
     loopPauseMs = 1300,
     shouldLoop = false,
+    pauseable = false,
+    jumpByGroup = false,
+    onPauseChange = null,
     media = null,
     onIndex = null,
     onDone = null
@@ -424,14 +510,44 @@ export async function playSequence(
     return;
   }
 
+  if (pauseable) {
+    seqPauseState = { token: myToken, paused: false, resumeWaiters: new Set(), onPauseChange };
+  }
+
   const isLooping = () => (typeof shouldLoop === 'function' ? Boolean(shouldLoop()) : Boolean(shouldLoop));
+
+  // Build scene/group start indices for scene-level Next/Prev skipping (used by Radio).
+  const groupStarts = [];
+  if (jumpByGroup) {
+    let lastGroup = null;
+    items.forEach((entry, idx) => {
+      const gid = entry?.sceneId ?? idx;
+      if (gid !== lastGroup) {
+        groupStarts.push(idx);
+        lastGroup = gid;
+      }
+    });
+  }
 
   let i = 0;
   let pendingJump = null;
 
   const jumpTo = delta => {
     if (myToken !== activeToken) return;
-    if (isLooping()) {
+    if (seqPauseState && seqPauseState.token === myToken && seqPauseState.paused) {
+      seqPauseState.paused = false;
+      seqPauseState.onPauseChange?.(false);
+    }
+    if (jumpByGroup && groupStarts.length > 1) {
+      let gIdx = 0;
+      for (let g = 0; g < groupStarts.length; g++) {
+        if (groupStarts[g] <= i) gIdx = g;
+      }
+      const nextGroup = isLooping()
+        ? (gIdx + delta + groupStarts.length) % groupStarts.length
+        : Math.max(0, Math.min(groupStarts.length - 1, gIdx + delta));
+      pendingJump = groupStarts[nextGroup];
+    } else if (isLooping()) {
       pendingJump = (i + delta + items.length) % items.length;
     } else {
       pendingJump = Math.max(0, Math.min(items.length - 1, i + delta));
@@ -439,14 +555,19 @@ export async function playSequence(
     flushWaiters();
   };
 
+  const canSkip = jumpByGroup ? groupStarts.length > 1 : items.length > 1;
+
   const applyMediaFor = entry => {
     if (!media) return;
     setMediaSession({
       ...media,
       title: entry?.mediaTitle || media.title,
       artist: entry?.mediaArtist || media.artist,
-      onPrev: items.length > 1 ? () => jumpTo(-1) : null,
-      onNext: items.length > 1 ? () => jumpTo(1) : null
+      playbackState: seqPauseState?.paused ? 'paused' : 'playing',
+      onPlay: pauseable ? () => resumeSequence() : null,
+      onPause: pauseable ? () => pauseSequence() : null,
+      onPrev: canSkip ? () => jumpTo(-1) : null,
+      onNext: canSkip ? () => jumpTo(1) : null
     });
   };
 
@@ -455,6 +576,16 @@ export async function playSequence(
 
   while (i < items.length) {
     if (myToken !== activeToken) return;
+    if (pauseable && seqPauseState?.paused) {
+      const resumed = await waitWhilePaused(myToken);
+      if (myToken !== activeToken) return;
+      if (pendingJump !== null) {
+        i = pendingJump;
+        pendingJump = null;
+        continue;
+      }
+      if (!resumed) return;
+    }
     pendingJump = null;
     if (onIndex) onIndex(i);
     const entry = typeof items[i] === 'string' ? { text: items[i], audioKey: '' } : items[i];
@@ -488,6 +619,16 @@ export async function playSequence(
         continue;
       }
       if (!ok) return;
+      if (pauseable && seqPauseState?.paused) {
+        const resumed = await waitWhilePaused(myToken);
+        if (myToken !== activeToken) return;
+        if (pendingJump !== null) {
+          i = pendingJump;
+          pendingJump = null;
+          continue;
+        }
+        if (!resumed) return;
+      }
     }
 
     if (atEnd && isLooping()) {
@@ -498,6 +639,7 @@ export async function playSequence(
   }
 
   if (myToken === activeToken) {
+    seqPauseState = null;
     clearMediaSession();
     if (onDone) onDone({ cancelled: false, error: hadError });
   }
@@ -596,6 +738,26 @@ export function getAllAudioUrls() {
   return [...new Set(Object.values(audioManifest))];
 }
 
+export function getOfflineAudioUrls(scenes, vault = []) {
+  const urls = new Set();
+  for (const scene of scenes || []) {
+    for (const u of getSceneAudioUrls(scene)) urls.add(u);
+  }
+  for (const item of vault || []) {
+    const key = item?.surface ? audioKeys.textKey(item.surface) : '';
+    if (key && audioManifest[key]) urls.add(audioManifest[key]);
+  }
+  return [...urls];
+}
+
+export function getAudioUrlsBytes(urls) {
+  let bytes = 0;
+  for (const u of urls || []) {
+    bytes += Number(audioSizes[u]) || 0;
+  }
+  return bytes;
+}
+
 function absoluteUrl(rel) {
   try {
     return new URL(rel, window.location.href).href;
@@ -604,10 +766,9 @@ function absoluteUrl(rel) {
   }
 }
 
-export async function isAllAudioCached() {
+export async function isAllAudioCached(urls = getAllAudioUrls()) {
   if (typeof caches === 'undefined') return false;
-  const urls = getAllAudioUrls();
-  if (!urls.length) return false;
+  if (!urls || !urls.length) return false;
   try {
     const cache = await caches.open(AUDIO_CACHE_NAME);
     const keys = await cache.keys();

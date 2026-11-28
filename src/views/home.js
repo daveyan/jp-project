@@ -239,7 +239,7 @@ export function renderHome(scenes, ui) {
                 ? `<button type="button" class="btn sm" data-act="shareBackup">Share…</button>`
                 : ''
             }
-            <label class="btn sm" for="import-backup-file">Import backup</label>
+            <button type="button" class="btn sm" data-act="triggerImportBackup">Import backup</button>
             <input type="file" id="import-backup-file" data-change="importBackup" accept="application/json,.json" hidden>
           </div>
           ${

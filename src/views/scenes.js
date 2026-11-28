@@ -73,7 +73,7 @@ export function renderScenes(scenes, ui) {
               ${
                 ui.isPlayingRadio
                   ? `
-                    <strong>Now playing: ${esc(ui.radioSceneTitle)}</strong>
+                    <strong>${ui.radioPaused ? 'Paused' : 'Now playing'}: ${esc(ui.radioSceneTitle)}</strong>
                     <span class="muted small">Line ${ui.radioLineNum} of ${ui.radioLineTotal} · Keeps playing with screen off</span>
                   `
                   : `
@@ -86,10 +86,11 @@ export function renderScenes(scenes, ui) {
               ${
                 ui.isPlayingRadio
                   ? `
-                    <button type="button" class="btn danger sm" data-act="stopAudio">■ Stop Radio</button>
+                    <button type="button" class="btn sm" data-act="toggleRadioPause">${ui.radioPaused ? '▶ Resume' : '⏸ Pause'}</button>
+                    <button type="button" class="btn danger sm" data-act="stopAudio">■ Stop</button>
                     ${
                       ui.radioSceneId
-                        ? `<button type="button" class="btn ghost sm" data-act="openScene" data-id="${esc(ui.radioSceneId)}">Open text →</button>`
+                        ? `<button type="button" class="btn ghost sm" data-act="openRadioScene" data-id="${esc(ui.radioSceneId)}">Open text →</button>`
                         : ''
                     }
                   `

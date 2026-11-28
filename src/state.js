@@ -244,10 +244,13 @@ function levelDistanceRank(sceneLevel, targetLevel) {
 
 export function pickTodaysScene(scenes) {
   if (!scenes.length) return null;
+  // Keep "Today's 2-min scene" short; longer 5-min podcasts live in Scenes & Radio.
+  const shortPool = scenes.filter(s => (Number(s.minutes) || 2) <= 3);
+  const candidates = shortPool.length ? shortPool : scenes;
   const targetLevel = state.settings.level || 'N4';
   const catRank = { japan: 0, watches: 1, vtuber: 2 };
 
-  const sorted = [...scenes].sort((a, b) => {
+  const sorted = [...candidates].sort((a, b) => {
     const la = levelDistanceRank(a.level, targetLevel);
     const lb = levelDistanceRank(b.level, targetLevel);
     if (la !== lb) return la - lb;

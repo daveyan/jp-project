@@ -22,8 +22,8 @@ export function createRouter(onRender, { onOpenScene = null } = {}) {
     window.location.hash = nextHash;
   }
 
-  function navigate(view, { pushHash = true } = {}) {
-    clearPlaybackState();
+  function navigate(view, { pushHash = true, preserveRadio = true } = {}) {
+    clearPlaybackState({ preserveRadio });
     ui.view = view;
     ui.sceneId = null;
     ui.activeTokenKey = null;
@@ -32,7 +32,7 @@ export function createRouter(onRender, { onOpenScene = null } = {}) {
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
 
-  function openScene(id, { pushHash = true } = {}) {
+  function openScene(id, { pushHash = true, preserveRadio = false } = {}) {
     const scene = getSceneById(id);
     if (!scene) {
       navigate('home', { pushHash });
@@ -43,7 +43,7 @@ export function createRouter(onRender, { onOpenScene = null } = {}) {
     }
     ui.view = 'scene';
     ui.sceneId = scene.id;
-    initSceneState(scene);
+    initSceneState(scene, { preserveRadio });
     if (pushHash) setHash(`#scene/${scene.id}`, { replace: false });
     onRender();
     window.scrollTo({ top: 0, behavior: 'instant' });

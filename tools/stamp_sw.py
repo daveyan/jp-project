@@ -21,7 +21,7 @@ def collect_shell_files() -> list[str]:
     """Return sorted relative paths (without leading ./) to include in SHELL."""
     paths: set[str] = set()
 
-    for top in ('index.html', 'style.css', 'manifest.json', 'audio/manifest.json'):
+    for top in ('index.html', 'style.css', 'manifest.json', 'audio/manifest.json', 'audio/sizes.json'):
         if (ROOT / top).is_file():
             paths.add(top)
 
