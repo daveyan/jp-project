@@ -1,10 +1,10 @@
 {
   "name": "PeraPera — Vibes to Fluency",
   "short_name": "PeraPera",
-  "description": "2-minute spoken Japanese scenes for manga, VTuber comprehension, and talking in Japan.",
+  "description": "2-minute spoken Japanese scenes for Japan travel, watches, and VTuber comprehension.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#f6f4ef",
-  "theme_color": "#c84b31"
+  "theme_color": "#f6f4ef"
 }

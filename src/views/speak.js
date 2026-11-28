@@ -139,7 +139,7 @@ export function renderSpeak(scene, ui, nextScene) {
                 activeRepItem = rep.breakdown?.[idx] || null;
               }
               return `
-                <div class="reply-card${selected ? ' is-selected' : ''}" data-act="pickReply" data-reply-id="${esc(rep.id)}">
+                <div class="reply-card${selected ? ' is-selected' : ''}" data-reply-card>
                   <div class="reply-head">
                     <button type="button" class="reply-radio" role="radio" aria-checked="${selected}" data-act="pickReply" data-reply-id="${esc(rep.id)}">
                       <span class="radio-dot" aria-hidden="true"></span>

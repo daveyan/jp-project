@@ -228,6 +228,7 @@ function playMp3(url, { rate = 1.0, token }) {
 
     stopCurrentMp3();
     const clampedRate = Math.max(0.6, Math.min(1.5, Number(rate) || 1.0));
+    audio.defaultPlaybackRate = clampedRate;
     audio.src = url;
     audio.playbackRate = clampedRate;
 
@@ -379,13 +380,13 @@ export async function speakJa(text, { audioKey = '', rate = 1.0, voiceURI = '', 
  */
 export async function playSequence(
   items,
-  { rate = 1.0, voiceURI = '', pauseMs = 420, mediaTitle = '', onIndex = null, onDone = null } = {}
+  { rate = 1.0, voiceURI = '', pauseMs = 420, media = null, onIndex = null, onDone = null } = {}
 ) {
   stopAudio();
   const myToken = activeToken;
 
-  if (mediaTitle) {
-    setMediaSession({ title: mediaTitle });
+  if (media) {
+    setMediaSession(media);
   }
 
   let hadError = false;

@@ -13,7 +13,7 @@ export function renderHome(scenes, ui) {
     ? scenes.find(s => s.id === ui.todayOverrideId) || pickTodaysScene(scenes)
     : pickTodaysScene(scenes);
 
-  const completedCount = Object.keys(state.completed).length;
+  const completedCount = scenes.filter(s => Boolean(state.completed[s.id])).length;
   const vaultPreview = state.vault.slice(0, 3);
 
   const picks = ['japan', 'watches', 'vtuber']
@@ -121,26 +121,6 @@ export function renderHome(scenes, ui) {
     <details class="prefs-card" id="prefs-card" ${ui.prefsOpen ? 'open' : ''}>
       <summary>Audio &amp; Reading Preferences</summary>
       <div class="prefs-body">
-        <div class="pref-row">
-          <div>
-            <strong>Appearance</strong>
-            <p class="muted small">Match device or lock Light / Dark mode</p>
-          </div>
-          <div class="seg three" role="group" aria-label="Appearance">
-            ${[
-              ['auto', 'Auto'],
-              ['light', 'Light'],
-              ['dark', 'Dark']
-            ]
-              .map(
-                ([val, label]) => `
-              <button type="button" data-act="setTheme" data-val="${val}" aria-pressed="${(state.settings.theme || 'auto') === val}">${label}</button>
-            `
-              )
-              .join('')}
-          </div>
-        </div>
-
         <div class="pref-row">
           <div>
             <strong>Furigana</strong>

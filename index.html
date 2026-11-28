@@ -10,8 +10,11 @@
   <script>
     try {
       const s = JSON.parse(localStorage.getItem('perapera.state.v1') || '{}');
-      const t = s?.settings?.theme;
-      if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t;
+      const pref = s?.settings?.theme || 'auto';
+      const dark = pref === 'dark' || (pref !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      const meta = document.getElementById('theme-color-meta');
+      if (meta) meta.setAttribute('content', dark ? '#141311' : '#f6f4ef');
     } catch {}
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">

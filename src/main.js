@@ -1,4 +1,4 @@
-import { SCENES, getSceneById } from '../data/index.js';
+import { SCENES, LOAD_ERROR, getSceneById } from '../data/index.js';
 import { getState, updateSettings, markSceneComplete, toggleVaultItem, removeVaultItem, pickTodaysScene } from './state.js';
 import {
   audioKeys,
@@ -6,10 +6,9 @@ import {
   onVoicesReady,
   speakJa,
   playSequence,
-  runShadowOnce,
-  setMediaSession
+  runShadowOnce
 } from './audio.js';
-import { toPlain } from './jp.js';
+import { esc, toPlain } from './jp.js';
 import { ui, clearPlaybackState, initSceneState, showToast } from './ui.js';
 import { createRouter } from './router.js';
 import { shadowLabel } from './views/components.js';
@@ -35,16 +34,11 @@ function isDarkEffective(theme) {
 }
 
 function applyTheme() {
-  const theme = getState().settings.theme || 'auto';
+  const dark = isDarkEffective(getState().settings.theme || 'auto');
   const root = document.documentElement;
   if (root && root.dataset) {
-    if (theme === 'dark' || theme === 'light') {
-      root.dataset.theme = theme;
-    } else {
-      delete root.dataset.theme;
-    }
+    root.dataset.theme = dark ? 'dark' : 'light';
   }
-  const dark = isDarkEffective(theme);
   if (themeToggleEl) {
     themeToggleEl.textContent = dark ? '☀️' : '🌙';
     themeToggleEl.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
@@ -55,39 +49,57 @@ function applyTheme() {
   }
 }
 
-const FOCUS_ATTRS = ['idx', 'id', 'val', 'tokKey', 'replyId', 'view'];
+const FOCUS_ATTR_MAP = {
+  idx: 'data-idx',
+  id: 'data-id',
+  val: 'data-val',
+  tokKey: 'data-tok-key',
+  replyId: 'data-reply-id',
+  view: 'data-view',
+  surface: 'data-surface',
+  text: 'data-text'
+};
+
+function buildFocusSelector(el) {
+  const act = el.dataset?.act;
+  if (!act) return null;
+  const parts = [`[data-act="${CSS.escape(act)}"]`];
+  for (const [k, attr] of Object.entries(FOCUS_ATTR_MAP)) {
+    if (el.dataset[k] !== undefined) {
+      parts.push(`[${attr}="${CSS.escape(el.dataset[k])}"]`);
+    }
+  }
+  return parts.join('');
+}
 
 function captureFocus() {
   const active = document.activeElement;
-  if (!active || !mainEl || !mainEl.contains(active)) return null;
-  const act = active.dataset?.act;
-  if (!act) return null;
-  const descriptor = { act };
-  for (const attr of FOCUS_ATTRS) {
-    if (active.dataset[attr] !== undefined) {
-      descriptor[attr] = active.dataset[attr];
-    }
+  if (!active) return null;
+  let rootKey = null;
+  let rootEl = null;
+  if (navEl && navEl.contains(active)) {
+    rootKey = 'nav';
+    rootEl = navEl;
+  } else if (mainEl && mainEl.contains(active)) {
+    rootKey = 'main';
+    rootEl = mainEl;
   }
-  return descriptor;
+  if (!rootEl) return null;
+
+  const selector = buildFocusSelector(active);
+  if (!selector) return null;
+
+  const matches = typeof rootEl.querySelectorAll === 'function' ? [...rootEl.querySelectorAll(selector)] : [];
+  const matchIdx = Math.max(0, matches.indexOf(active));
+  return { rootKey, selector, matchIdx };
 }
 
 function restoreFocus(desc) {
-  if (!desc || !mainEl) return;
-  const parts = [`[data-act="${CSS.escape(desc.act)}"]`];
-  const attrMap = {
-    idx: 'data-idx',
-    id: 'data-id',
-    val: 'data-val',
-    tokKey: 'data-tok-key',
-    replyId: 'data-reply-id',
-    view: 'data-view'
-  };
-  for (const [k, attr] of Object.entries(attrMap)) {
-    if (desc[k] !== undefined) {
-      parts.push(`[${attr}="${CSS.escape(desc[k])}"]`);
-    }
-  }
-  const el = mainEl.querySelector(parts.join(''));
+  if (!desc) return;
+  const rootEl = desc.rootKey === 'nav' ? navEl : mainEl;
+  if (!rootEl || typeof rootEl.querySelectorAll !== 'function') return;
+  const matches = [...rootEl.querySelectorAll(desc.selector)];
+  const el = matches[desc.matchIdx] || matches[0];
   if (el && typeof el.focus === 'function') {
     el.focus({ preventScroll: true });
   }
@@ -118,9 +130,24 @@ function renderNav() {
     .join('');
 }
 
+function renderLoadError() {
+  return `
+    <section class="empty-soft center">
+      <p><strong>Couldn’t load scenes.</strong></p>
+      <p class="muted small">${esc(LOAD_ERROR)} Check your connection and try again.</p>
+      <button type="button" class="btn primary sm" data-act="reloadPage">Retry</button>
+    </section>
+  `;
+}
+
 function render() {
   const savedFocus = typeof CSS !== 'undefined' && CSS.escape ? captureFocus() : null;
   renderNav();
+
+  if (LOAD_ERROR) {
+    mainEl.innerHTML = renderLoadError();
+    return;
+  }
 
   if (ui.view === 'home') {
     mainEl.innerHTML = renderHome(SCENES, ui);
@@ -157,7 +184,6 @@ function updateShadowDom(phaseInfo) {
   const prevPhase = ui.shadow.phase;
   ui.shadow = { ...ui.shadow, ...phaseInfo };
 
-  // Re-render when transitioning to 'done' so the Shadow button immediately flips back from Stop -> Shadow.
   if (phaseInfo.phase === 'done' && prevPhase !== 'done') {
     render();
     return;
@@ -176,7 +202,6 @@ function updateShadowDom(phaseInfo) {
 }
 
 function startShadow(targetKey, plainText, audioKey = '') {
-  // Toggle off only while actively running; after 'done', one click starts a fresh run.
   if (ui.shadow && ui.shadow.targetKey === targetKey && ui.shadow.phase !== 'done') {
     clearPlaybackState();
     render();
@@ -214,6 +239,7 @@ const ACTIONS = {
   nav: el => router.navigate(el.dataset.view || 'home'),
   openScene: el => router.openScene(el.dataset.id),
   backFromScene: () => router.navigate(ui.prevListView || 'home'),
+  reloadPage: () => window.location.reload(),
 
   shuffleToday: () => {
     const current = ui.todayOverrideId || pickTodaysScene(SCENES)?.id;
@@ -240,18 +266,10 @@ const ACTIONS = {
     updateSettings({ rate: Number(el.dataset.val) || 1.0 });
     render();
   },
-  setTheme: el => {
-    const val = el.dataset.val;
-    if (!['auto', 'light', 'dark'].includes(val)) return;
-    updateSettings({ theme: val });
-    applyTheme();
-    render();
-  },
   toggleTheme: () => {
     const darkNow = isDarkEffective(getState().settings.theme || 'auto');
     updateSettings({ theme: darkNow ? 'light' : 'dark' });
     applyTheme();
-    if (ui.view === 'home' && ui.prefsOpen) render();
   },
   filterCat: el => {
     ui.categoryFilter = el.dataset.val || 'all';
@@ -312,22 +330,20 @@ const ACTIONS = {
     render();
 
     const { rate, voiceURI } = state.settings;
-    setMediaSession({
-      title: 'Phrase Vault — Audio Shuffle',
-      artist: 'PeraPera',
-      onStop: () => {
-        clearPlaybackState();
-        render();
-      }
-    });
-
     playSequence(
       items.map(x => ({ text: x.surface, audioKey: audioKeys.textKey(x.surface) })),
       {
         rate,
         voiceURI,
         pauseMs: 1100,
-        mediaTitle: 'Phrase Vault — Audio Shuffle',
+        media: {
+          title: 'Phrase Vault — Audio Shuffle',
+          artist: 'PeraPera',
+          onStop: () => {
+            clearPlaybackState();
+            render();
+          }
+        },
         onIndex: idx => {
           ui.playingVaultIdx = idx;
           render();
@@ -351,20 +367,18 @@ const ACTIONS = {
     ui.isPlayingFull = true;
     render();
 
-    setMediaSession({
-      title: scene.title,
-      artist: `${scene.vibeTag} · PeraPera`,
-      onStop: () => {
-        clearPlaybackState();
-        render();
-      }
-    });
-
     playSequence(getVibesAudioItems(scene), {
       rate,
       voiceURI,
       pauseMs: 420,
-      mediaTitle: scene.title,
+      media: {
+        title: scene.title,
+        artist: `${scene.vibeTag} · PeraPera`,
+        onStop: () => {
+          clearPlaybackState();
+          render();
+        }
+      },
       onIndex: idx => {
         ui.playingLineIdx = idx;
         render();
@@ -521,9 +535,17 @@ const ACTIONS = {
 
 document.addEventListener('click', event => {
   const target = event.target.closest('[data-act]');
-  if (!target) return;
-  const handler = ACTIONS[target.dataset.act];
-  if (handler) handler(target, event);
+  if (target) {
+    const handler = ACTIONS[target.dataset.act];
+    if (handler) handler(target, event);
+    return;
+  }
+  // Clicking anywhere on a reply card delegates cleanly to its accessible radio button.
+  const card = event.target.closest('[data-reply-card]');
+  if (card && !event.target.closest('button')) {
+    const radio = card.querySelector('[role="radio"][data-act="pickReply"]');
+    if (radio) ACTIONS.pickReply(radio, event);
+  }
 });
 
 document.addEventListener('change', event => {
@@ -554,8 +576,6 @@ document.addEventListener('keydown', event => {
 
 window.addEventListener('hashchange', router.syncFromHash);
 
-// Pocket listening: keep Full Scene & Vault Audio Shuffle playing when screen locks,
-// only stopping visual shadowing (rAF pauses when hidden) and keeping UI in sync on return.
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) {
     if (ui.shadow && ui.shadow.phase !== 'done') {

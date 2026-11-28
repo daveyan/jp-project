@@ -1,18 +1,24 @@
 async function loadJson(relPath) {
   const res = await fetch(new URL(relPath, import.meta.url));
-  if (!res.ok) throw new Error(`Failed to load ${relPath}: ${res.status}`);
+  if (!res.ok) throw new Error(`Failed to load ${relPath} (${res.status})`);
   return res.json();
 }
 
-const [VIBES_SCENES, SPEAK_SCENES] = await Promise.all([
-  loadJson('./vibes-scenes.json'),
-  loadJson('./speak-scenes.json')
-]);
+let scenes = [];
+let loadError = null;
 
-export const SCENES = [
-  ...VIBES_SCENES,
-  ...SPEAK_SCENES
-];
+try {
+  const [vibesScenes, speakScenes] = await Promise.all([
+    loadJson('./vibes-scenes.json'),
+    loadJson('./speak-scenes.json')
+  ]);
+  scenes = [...vibesScenes, ...speakScenes];
+} catch (err) {
+  loadError = err?.message || 'Unable to load scenes.';
+}
+
+export const SCENES = scenes;
+export const LOAD_ERROR = loadError;
 
 export const CATEGORIES = [
   { id: 'all', label: 'All Vibes' },

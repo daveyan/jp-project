@@ -1,3 +1,4 @@
+import { getSceneById } from '../../data/index.js';
 import { esc } from '../jp.js';
 import { getState } from '../state.js';
 
@@ -47,8 +48,10 @@ export function renderVault(ui) {
                 <p class="bd-meaning">${esc(item.meaning)}</p>
                 ${item.nuance ? `<p class="bd-nuance">${esc(item.nuance)}</p>` : ''}
                 ${
-                  item.sceneId
+                  item.sceneId && getSceneById(item.sceneId)
                     ? `<button type="button" class="link-btn tiny" data-act="openScene" data-id="${esc(item.sceneId)}">From: ${esc(item.sceneTitle || item.sceneId)} →</button>`
+                    : item.sceneTitle
+                    ? `<span class="muted tiny">From: ${esc(item.sceneTitle)}</span>`
                     : ''
                 }
               </article>
