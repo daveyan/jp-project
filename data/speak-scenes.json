@@ -840,5 +840,921 @@
       "volitional",
       "potential"
     ]
+  },
+  {
+    "id": "speak-japan-ramen-line",
+    "mode": "speak",
+    "category": "japan",
+    "vibeTag": "Japan Talk",
+    "title": "Chatting in a Ramen Queue",
+    "subtitle": "Trading food tips with the local standing ahead of you outside a famous shop",
+    "minutes": 3,
+    "level": "N4",
+    "status": "draft",
+    "patterns": [
+      "adj-past",
+      "ba",
+      "kamoshirenai",
+      "cha-dame"
+    ],
+    "context": "You’re standing in a short evening queue outside a beloved neighborhood ramen shop in Ikebukuro.",
+    "turns": [
+      {
+        "speaker": "Counter Regular",
+        "promptJp": "ここのラーメン、{前|まえ}に{食|た}べたときめっちゃおいしかったんですよ！{初|はじ}めてですか？",
+        "promptEn": "The ramen here was crazy delicious the last time I had it! Is it your first time?",
+        "promptBreakdown": [
+          {
+            "surface": "おいしかった",
+            "reading": "おいしかった",
+            "meaning": "was delicious",
+            "nuance": "い-adjective past tense (drop い, add かった).",
+            "pattern": "adj-past"
+          }
+        ],
+        "replies": [
+          {
+            "id": "rl-1a",
+            "style": "Curious Foodie",
+            "tone": "Sweet Spot",
+            "jp": "はい、{初|はじ}めてです！{塩|しお}と{醤油|しょうゆ}、どっちを{頼|たの}めばいいですか？",
+            "en": "Yes, first time! Between shio and shoyu, which one should I order?",
+            "nuance": "〜ばいいですか ('what should I do?') is super natural for asking locals for advice.",
+            "breakdown": [
+              {
+                "surface": "頼めばいいですか",
+                "reading": "たのめばいいですか",
+                "meaning": "which should I order?",
+                "nuance": "Conditional 〜ば + いいですか asks for a recommendation.",
+                "pattern": "ba"
+              }
+            ]
+          },
+          {
+            "id": "rl-1b",
+            "style": "Compare Past Visit",
+            "tone": "Polite",
+            "jp": "{前|まえ}に{来|き}たときは{混|こ}んでて{入|はい}れなかったんです。{今日|きょう}は{早|はや}く{入|はい}れるかもしれませんね！",
+            "en": "Last time I came it was packed and I couldn’t get in. Today we might get in quickly!",
+            "nuance": "Polite かもしれません keeps a friendly, respectful tone with a stranger in line.",
+            "breakdown": [
+              {
+                "surface": "入れるかもしれません",
+                "reading": "はいれるかもしれません",
+                "meaning": "might be able to get in",
+                "nuance": "Textbook 〜かもしれない (contracts to かも in casual speech).",
+                "pattern": "kamoshirenai"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "speaker": "Counter Regular",
+        "promptJp": "{初|はじ}めてなら{絶対|ぜったい}{醤油|しょうゆ}ですね！あと、{味玉|あじたま}は{忘|わす}れちゃダメですよ！",
+        "promptEn": "If it’s your first time, definitely go with shoyu! Also, you must not forget the seasoned egg!",
+        "promptBreakdown": [
+          {
+            "surface": "忘れちゃダメ",
+            "reading": "わすれちゃだめ",
+            "meaning": "must not forget it!",
+            "nuance": "Casual 〜てはいけない; playful, emphatic food advice.",
+            "pattern": "cha-dame"
+          }
+        ],
+        "replies": [
+          {
+            "id": "rl-2a",
+            "style": "All-In Recommendation",
+            "tone": "Sweet Spot",
+            "jp": "わかりました！じゃあ{醤油|しょうゆ}と{味玉|あじたま}にします。{聞|き}いて{良|よ}かったです！",
+            "en": "Got it! Then I’ll go with shoyu and the seasoned egg. So glad I asked!",
+            "nuance": "〜て良かったです ('I’m so glad I did X') is one of the warmest phrases in Japan.",
+            "breakdown": [
+              {
+                "surface": "良かったです",
+                "reading": "よかったです",
+                "meaning": "I’m glad / that was good",
+                "nuance": "Past tense of いい is よかった (irregularい-adjective).",
+                "pattern": "adj-past"
+              }
+            ]
+          },
+          {
+            "id": "rl-2b",
+            "style": "Playful Caution",
+            "tone": "Casual-Polite",
+            "jp": "それは{絶対|ぜったい}{逃|のが}しちゃダメですね！{食券|しょっけん}、{今|いま}{買|か}っておきます！",
+            "en": "Definitely can’t miss that! I’ll grab my meal ticket right now!",
+            "nuance": "Mirroring their 〜ちゃダメ makes you sound warm and responsive.",
+            "breakdown": [
+              {
+                "surface": "逃しちゃダメ",
+                "reading": "のがしちゃだめ",
+                "meaning": "must not miss it",
+                "nuance": "Casual 〜てはいけない used playfully for must-try food.",
+                "pattern": "cha-dame"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "speak-japan-konbini-picnic",
+    "mode": "speak",
+    "category": "japan",
+    "vibeTag": "Japan Talk",
+    "title": "Park Picnic Run with a Friend",
+    "subtitle": "Grabbing konbini snacks and drinks before heading to Yoyogi Park",
+    "minutes": 3,
+    "level": "N4",
+    "status": "draft",
+    "patterns": [
+      "da-desu",
+      "koto-ni-suru",
+      "mitai",
+      "chotto-matte"
+    ],
+    "context": "You and a Japanese friend stop by a 7-Eleven near Harajuku to load up on snacks for an evening hang at Yoyogi Park.",
+    "turns": [
+      {
+        "speaker": "Kenji",
+        "promptJp": "あ、ちょっと{待|ま}って！この{限定|げんてい}レモンサワー、めっちゃおいしそうだよ！",
+        "promptEn": "Oh, wait a sec! This limited-edition lemon sour looks crazy good!",
+        "promptBreakdown": [
+          {
+            "surface": "ちょっと待って",
+            "reading": "ちょっとまって",
+            "meaning": "wait a sec!",
+            "nuance": "Everyday casual reaction when something catches your eye.",
+            "pattern": "chotto-matte"
+          },
+          {
+            "surface": "おいしそうだよ",
+            "reading": "おいしそうだよ",
+            "meaning": "looks delicious, you know!",
+            "nuance": "だ + よ gives casual friendly emphasis.",
+            "pattern": "da-desu"
+          }
+        ],
+        "replies": [
+          {
+            "id": "kp-1a",
+            "style": "Grab One Too",
+            "tone": "Casual",
+            "jp": "ほんとだ！じゃあ{俺|おれ}もそれにする{事|こと}にした！",
+            "en": "You’re right! Then I’ve decided I’m getting that one too!",
+            "nuance": "ことにした expresses a fresh decision made right on the spot.",
+            "breakdown": [
+              {
+                "surface": "ほんとだ",
+                "reading": "ほんとだ",
+                "meaning": "oh true! / you’re right!",
+                "nuance": "Plain copula だ for instant casual realization.",
+                "pattern": "da-desu"
+              },
+              {
+                "surface": "事にした",
+                "reading": "ことにした",
+                "meaning": "decided to",
+                "nuance": "〜ことにする expresses a conscious personal decision.",
+                "pattern": "koto-ni-suru"
+              }
+            ]
+          },
+          {
+            "id": "kp-1b",
+            "style": "Spot a Snack",
+            "tone": "Casual",
+            "jp": "おっ、いいじゃん！ちょっと{待|ま}って、{唐揚|からあ}げも{買|か}っていくことにするよ！",
+            "en": "Ooh nice! Wait a sec, I’m gonna decide to grab some karaage too!",
+            "nuance": "Natural casual friend rhythm at a konbini.",
+            "breakdown": [
+              {
+                "surface": "ちょっと待って",
+                "reading": "ちょっとまって",
+                "meaning": "hold on a sec",
+                "nuance": "Super natural pause filler while browsing shelves.",
+                "pattern": "chotto-matte"
+              },
+              {
+                "surface": "ことにする",
+                "reading": "ことにする",
+                "meaning": "decide to",
+                "nuance": "Present 〜ことにする = deciding right now.",
+                "pattern": "koto-ni-suru"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "speaker": "Kenji",
+        "promptJp": "{外|そと}、もう{涼|すず}しくて{最高|さいこう}のピクニック{日和|びより}みたいだね！",
+        "promptEn": "Outside it’s already cool—seems like perfect picnic weather!",
+        "promptBreakdown": [
+          {
+            "surface": "みたいだね",
+            "reading": "みたいだね",
+            "meaning": "seems like ..., huh",
+            "nuance": "みたい expresses an impression or resemblance casually.",
+            "pattern": "mitai"
+          }
+        ],
+        "replies": [
+          {
+            "id": "kp-2a",
+            "style": "Match the Vibe",
+            "tone": "Casual",
+            "jp": "ほんと、{映画|えいが}のワンシーンみたいだよね！{早|はや}く{行|い}こう！",
+            "en": "Seriously, it’s like a scene from a movie! Let’s head over!",
+            "nuance": "Noun + みたい is the easiest way to say 'just like X!'",
+            "breakdown": [
+              {
+                "surface": "みたいだよね",
+                "reading": "みたいだよね",
+                "meaning": "it’s just like ..., right?",
+                "nuance": "みたい + だよね shares a fun observation.",
+                "pattern": "mitai"
+              }
+            ]
+          },
+          {
+            "id": "kp-2b",
+            "style": "Chill Plan",
+            "tone": "Casual",
+            "jp": "{今日|きょう}はスマホ{見|み}ないで、ゆっくり{話|はな}すことにしようよ！",
+            "en": "Let’s decide to stay off our phones today and just chill and talk!",
+            "nuance": "ことにしよう proposes a shared group decision.",
+            "breakdown": [
+              {
+                "surface": "ことにしよう",
+                "reading": "ことにしよう",
+                "meaning": "let’s decide to",
+                "nuance": "Volitional form of 〜ことにする for making a plan together.",
+                "pattern": "koto-ni-suru"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "speak-japan-last-train",
+    "mode": "speak",
+    "category": "japan",
+    "vibeTag": "Japan Talk",
+    "title": "Checking Last Train at a Standing Bar",
+    "subtitle": "Wrapping up a fun night in Shinjuku smoothly before shuden",
+    "minutes": 3,
+    "level": "N4",
+    "status": "draft",
+    "patterns": [
+      "mashou",
+      "nakereba",
+      "node",
+      "e-uso"
+    ],
+    "context": "You’ve been chatting with new local friends at a lively tachinomi (standing bar) near Shinjuku Station, and someone checks the clock.",
+    "turns": [
+      {
+        "speaker": "Kenji",
+        "promptJp": "えっ、うそ！もう１１{時|じ}{半|はん}ですよ！{終電|しゅうでん}{大丈夫|だいじょうぶ}ですか？",
+        "promptEn": "Wait, no way! It’s already 11:30! Are you gonna make your last train?",
+        "promptBreakdown": [
+          {
+            "surface": "えっ、うそ",
+            "reading": "えっ、うそ",
+            "meaning": "wait, no way!",
+            "nuance": "Classic surprised reaction when time flies.",
+            "pattern": "e-uso"
+          },
+          {
+            "surface": "終電",
+            "reading": "しゅうでん",
+            "meaning": "the last train",
+            "nuance": "Essential Tokyo nightlife vocabulary!"
+          }
+        ],
+        "replies": [
+          {
+            "id": "lt-1a",
+            "style": "Polite Head-Out",
+            "tone": "Polite",
+            "jp": "えっ、ほんとですか！{明日|あした}{朝|あさ}{早|はや}いので、そろそろ{帰|かえ}らなければなりません！",
+            "en": "Wait, really?! I have an early morning tomorrow, so I have to head back soon!",
+            "nuance": "Textbook polite 〜ので + 〜なければなりません—clean and natural with people you just met.",
+            "breakdown": [
+              {
+                "surface": "早いので",
+                "reading": "はやいので",
+                "meaning": "because it’s early",
+                "nuance": "ので gives a softer, politer reason than から.",
+                "pattern": "node"
+              },
+              {
+                "surface": "帰らなければなりません",
+                "reading": "かえらなければなりません",
+                "meaning": "I have to go home (polite)",
+                "nuance": "Full textbook form of casual 帰らなきゃ.",
+                "pattern": "nakereba"
+              }
+            ]
+          },
+          {
+            "id": "lt-1b",
+            "style": "One Last Toast",
+            "tone": "Sweet Spot",
+            "jp": "あっという{間|ま}でしたね！{最後|さいご}にもう{一回|いっかい}{乾杯|かんぱい}しましょう！",
+            "en": "That flew by! Let’s do one last cheers!",
+            "nuance": "〜ましょう makes wrapping up feel warm and celebratory.",
+            "breakdown": [
+              {
+                "surface": "乾杯しましょう",
+                "reading": "かんぱいしましょう",
+                "meaning": "let’s cheers!",
+                "nuance": "Polite 〜ましょう invitation.",
+                "pattern": "mashou"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "speaker": "Kenji",
+        "promptJp": "{今日|きょう}めっちゃ{楽|たの}しかったです！また{日本|にほん}に{来|き}たら、ぜひ{飲|の}みに{行|い}きましょう！",
+        "promptEn": "Tonight was so much fun! Next time you’re in Japan, let’s definitely go for drinks again!",
+        "promptBreakdown": [
+          {
+            "surface": "行きましょう",
+            "reading": "いきましょう",
+            "meaning": "let’s go!",
+            "nuance": "Warm polite invitation for next time.",
+            "pattern": "mashou"
+          }
+        ],
+        "replies": [
+          {
+            "id": "lt-2a",
+            "style": "Swap Contacts",
+            "tone": "Sweet Spot",
+            "jp": "ぜひ！また{会|あ}いたいので、ライン{交換|こうかん}しませんか？",
+            "en": "Definitely! I’d love to hang out again, so want to swap LINE?",
+            "nuance": "〜ませんか ('won’t you / shall we?') is the friendliest polite way to ask to swap LINE!",
+            "breakdown": [
+              {
+                "surface": "会いたいので",
+                "reading": "あいたいので",
+                "meaning": "because I want to see you again",
+                "nuance": "Soft, warm reason with 〜ので.",
+                "pattern": "node"
+              },
+              {
+                "surface": "交換しませんか",
+                "reading": "こうかんしませんか",
+                "meaning": "shall we exchange (LINE)?",
+                "nuance": "Polite 〜ませんか invitation—super useful in Japan!",
+                "pattern": "mashou"
+              }
+            ]
+          },
+          {
+            "id": "lt-2b",
+            "style": "Warm Goodbye",
+            "tone": "Polite",
+            "jp": "{本当|ほんとう}に{楽|たの}しかったです！じゃあ、{気|き}をつけて{帰|かえ}りましょうね。",
+            "en": "I had such a great time! Well then, let’s both get home safe.",
+            "nuance": "気をつけて帰る ('get home safe') is a kind, native farewell.",
+            "breakdown": [
+              {
+                "surface": "帰りましょうね",
+                "reading": "かえりましょうね",
+                "meaning": "let’s head home, okay?",
+                "nuance": "Adding ね softens 〜ましょう into a warm parting.",
+                "pattern": "mashou"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "speak-vtuber-live-concert",
+    "mode": "speak",
+    "category": "vtuber",
+    "vibeTag": "VTuber Event",
+    "title": "After a Live Concert at Makuhari",
+    "subtitle": "Gushing over the setlist and encore announcements with a fellow fan",
+    "minutes": 3,
+    "level": "N4",
+    "status": "draft",
+    "patterns": [
+      "ta",
+      "shi",
+      "sou-hearsay",
+      "kana"
+    ],
+    "context": "Walking out of Makuhari Messe after a huge Hololive concert, you chat with the fan who sat next to you.",
+    "turns": [
+      {
+        "speaker": "Fellow Fan",
+        "promptJp": "いやー、{最高|さいこう}でしたね！あの{新曲|しんきょく}、{演出|えんしゅつ}もすごいし、{歌|うた}もうますぎませんでした？",
+        "promptEn": "Man, that was incredible! That new song—the staging was amazing, and wasn’t the singing unreal?!",
+        "promptBreakdown": [
+          {
+            "surface": "すごいし",
+            "reading": "すごいし",
+            "meaning": "it’s amazing, and on top of that...",
+            "nuance": "〜し stacks reasons enthusiastically.",
+            "pattern": "shi"
+          }
+        ],
+        "replies": [
+          {
+            "id": "vl-1a",
+            "style": "Full Hype",
+            "tone": "Sweet Spot",
+            "jp": "{鳥肌|とりはだ}{立|た}ちました！アンコールも{最高|さいこう}だったし、{本当|ほんとう}に{来|き}てよかった！",
+            "en": "I got goosebumps! The encore was amazing too—I’m so glad I came!",
+            "nuance": "鳥肌が立つ ('get goosebumps') is the ultimate live-concert reaction.",
+            "breakdown": [
+              {
+                "surface": "最高だったし",
+                "reading": "さいこうだったし",
+                "meaning": "was the best, and...",
+                "nuance": "Past tense + し piles on hype naturally.",
+                "pattern": "shi"
+              },
+              {
+                "surface": "来てよかった",
+                "reading": "きてよかった",
+                "meaning": "so glad I came",
+                "nuance": "Casual past 〜た exclamation of relief/joy.",
+                "pattern": "ta"
+              }
+            ]
+          },
+          {
+            "id": "vl-1b",
+            "style": "Talk About Setlist",
+            "tone": "Casual-Polite",
+            "jp": "{一番|いちばん}{好|す}きな{曲|きょく}を{聞|き}けたし、{声|こえ}が{枯|か}れるくらい{応援|おうえん}したよ！",
+            "en": "I got to hear my favorite song too, and I cheered till my voice went hoarse!",
+            "nuance": "Warm, casual fan-to-fan excitement.",
+            "breakdown": [
+              {
+                "surface": "聞けたし",
+                "reading": "きけたし",
+                "meaning": "got to hear it, and...",
+                "nuance": "Potential past + し.",
+                "pattern": "shi"
+              },
+              {
+                "surface": "応援した",
+                "reading": "おうえんした",
+                "meaning": "cheered / supported",
+                "nuance": "Plain past 〜た for completed action.",
+                "pattern": "ta"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "speaker": "Fellow Fan",
+        "promptJp": "{明日|あした}の{配信|はいしん}で、{裏話|うらばなし}を{話|はな}すそうですよ！{見|み}られますか？",
+        "promptEn": "I heard they’re going to share behind-the-scenes stories on tomorrow’s stream! Can you catch it?",
+        "promptBreakdown": [
+          {
+            "surface": "話すそうですよ",
+            "reading": "はなすそうですよ",
+            "meaning": "I heard they’re going to talk about...",
+            "nuance": "Plain verb + そうだ/そうです reports hearsay info.",
+            "pattern": "sou-hearsay"
+          }
+        ],
+        "replies": [
+          {
+            "id": "vl-2a",
+            "style": "Check Schedule",
+            "tone": "Sweet Spot",
+            "jp": "えっ、そうなんですか！{帰|かえ}りの{電車|でんしゃ}で{見|み}られるかな…{絶対|ぜったい}チェックします！",
+            "en": "Whoa, really?! I wonder if I can watch on the train home… I’ll definitely check it out!",
+            "nuance": "〜かな softens wondering aloud naturally.",
+            "breakdown": [
+              {
+                "surface": "見られるかな",
+                "reading": "みられるかな",
+                "meaning": "I wonder if I can watch",
+                "nuance": "〜かな expresses gentle wondering.",
+                "pattern": "kana"
+              }
+            ]
+          },
+          {
+            "id": "vl-2b",
+            "style": "Mention News",
+            "tone": "Polite",
+            "jp": "グッズの{再販|さいはん}もあるそうですし、{明日|あした}も{楽|たの}しみですね！",
+            "en": "I heard there’s a merch restock too, so tomorrow’s gonna be fun as well!",
+            "nuance": "Combines hearsay 〜そうです with 〜し cleanly.",
+            "breakdown": [
+              {
+                "surface": "あるそうです",
+                "reading": "あるそうです",
+                "meaning": "I heard there is...",
+                "nuance": "Polite hearsay 〜そうです.",
+                "pattern": "sou-hearsay"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "speak-watches-strap-shop",
+    "mode": "speak",
+    "category": "watches",
+    "vibeTag": "Watch Talk",
+    "title": "Picking a New Watch Strap in Tokyo",
+    "subtitle": "Matching leather or sailcloth straps to your watch at a specialty shop",
+    "minutes": 3,
+    "level": "N4",
+    "status": "draft",
+    "patterns": [
+      "adj-past",
+      "te-shimau",
+      "to-cond",
+      "nakya"
+    ],
+    "context": "You visit a Tokyo watch-strap specialty store to dress up your daily watch with a new leather strap.",
+    "turns": [
+      {
+        "speaker": "Boutique Staff",
+        "promptJp": "いらっしゃいませ！{革|かわ}ベルトに{変|か}えると、{時計|とけい}の{印象|いんしょう}がガラッと{変|か}わりますよ。",
+        "promptEn": "Welcome! When you switch to a leather strap, the whole impression of the watch changes dramatically.",
+        "promptBreakdown": [
+          {
+            "surface": "変えると",
+            "reading": "かえると",
+            "meaning": "when you change it (naturally...)",
+            "nuance": "〜と describes a natural, reliable result.",
+            "pattern": "to-cond"
+          }
+        ],
+        "replies": [
+          {
+            "id": "ws-1a",
+            "style": "Too Many Choices",
+            "tone": "Polite",
+            "jp": "{色|いろ}がたくさんあって、{迷|まよ}ってしまいますね！おすすめはありますか？",
+            "en": "There are so many colors, I end up totally torn! Do you have a recommendation?",
+            "nuance": "Polite 〜てしまいます is the textbook base of casual 〜ちゃう.",
+            "breakdown": [
+              {
+                "surface": "迷ってしまいます",
+                "reading": "まよってしまいます",
+                "meaning": "end up unable to decide",
+                "nuance": "Polite 〜てしまう (contracts to 迷っちゃう in casual speech).",
+                "pattern": "te-shimau"
+              }
+            ]
+          },
+          {
+            "id": "ws-1b",
+            "style": "Check Lug Width",
+            "tone": "Sweet Spot",
+            "jp": "そうですね！まずラグ{幅|はば}を{測|はか}らなきゃいけませんよね？２０ミリだったと{思|おも}います。",
+            "en": "Right! First I have to measure the lug width, right? I think it was 20mm.",
+            "nuance": "測らなきゃ + いけません blends casual contraction with polite ending smoothly.",
+            "breakdown": [
+              {
+                "surface": "測らなきゃ",
+                "reading": "はからなきゃ",
+                "meaning": "gotta measure",
+                "nuance": "Casual 〜なければならない for 'have to.'",
+                "pattern": "nakya"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "speaker": "Boutique Staff",
+        "promptJp": "はい、２０ミリですね！こちらの{茶色|ちゃいろ}の{革|かわ}、{使|つか}い{込|こ}むとすごくいい{味|あじ}が{出|で}ますよ。",
+        "promptEn": "Yes, 20mm! With this brown leather, when you break it in it develops awesome patina.",
+        "promptBreakdown": [
+          {
+            "surface": "使い込むと",
+            "reading": "つかいこむと",
+            "meaning": "when you use it over time / break it in",
+            "nuance": "〜と shows the natural result of wearing leather.",
+            "pattern": "to-cond"
+          }
+        ],
+        "replies": [
+          {
+            "id": "ws-2a",
+            "style": "Love the Patina",
+            "tone": "Sweet Spot",
+            "jp": "うわ、{思|おも}ったより{柔|やわ}らかくて{良|よ}かった！これに{決|き}めます！",
+            "en": "Whoa, it’s softer than I expected—so nice! I’ll go with this one!",
+            "nuance": "思ったより ('more than I thought') + 良かった sounds genuinely enthusiastic.",
+            "breakdown": [
+              {
+                "surface": "良かった",
+                "reading": "よかった",
+                "meaning": "was great / nice!",
+                "nuance": "Past tense of いい (irregular い-adjective).",
+                "pattern": "adj-past"
+              }
+            ]
+          },
+          {
+            "id": "ws-2b",
+            "style": "Tempted to Buy Two",
+            "tone": "Polite",
+            "jp": "どっちも{良|よ}くて、{二本|にほん}{買|か}ってしまいそうです！{交換|こうかん}もお{願|ねが}いできますか？",
+            "en": "Both are so good I feel like I’ll end up buying two! Could I ask you to swap it on too?",
+            "nuance": "〜てしまいそうです ('looks like I’ll end up...') is warm, lighthearted shop banter.",
+            "breakdown": [
+              {
+                "surface": "買ってしまいそう",
+                "reading": "かってしまいそう",
+                "meaning": "looks like I’ll end up buying",
+                "nuance": "〜てしまう + そう ('on the verge of ending up doing').",
+                "pattern": "te-shimau"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "speak-japan-izakaya-order",
+    "mode": "speak",
+    "category": "japan",
+    "vibeTag": "Japan Talk",
+    "title": "Ordering & House Rules at a Local Izakaya",
+    "subtitle": "Approachable N5 conversation for ordering drinks, checking dishes, and relaxing",
+    "minutes": 2,
+    "level": "N5",
+    "status": "draft",
+    "patterns": [
+      "ga-suki",
+      "mou-mada",
+      "te-wa-ikenai",
+      "yone"
+    ],
+    "context": "You sit down at a lively local izakaya in Shinbashi and chat with the friendly server.",
+    "turns": [
+      {
+        "speaker": "Barista",
+        "promptJp": "いらっしゃいませ！お{飲|の}み{物|もの}はもうお{決|き}まりですか？",
+        "promptEn": "Welcome! Have you already decided on your drink?",
+        "promptBreakdown": [
+          {
+            "surface": "もうお決まりですか",
+            "reading": "もうおきまりですか",
+            "meaning": "have you already decided?",
+            "nuance": "もう ('already') in a standard polite shop question.",
+            "pattern": "mou-mada"
+          }
+        ],
+        "replies": [
+          {
+            "id": "io-1a",
+            "style": "Ready to Order",
+            "tone": "Sweet Spot",
+            "jp": "はい！ハイボールが{好|す}きなので、まずハイボールをお{願|ねが}いします！",
+            "en": "Yes! I love highballs, so a highball to start, please!",
+            "nuance": "〜が好き lets you share your taste naturally right away.",
+            "breakdown": [
+              {
+                "surface": "ハイボールが好き",
+                "reading": "はいぼーるがすき",
+                "meaning": "I like highballs",
+                "nuance": "Core N5 〜が好き pattern.",
+                "pattern": "ga-suki"
+              }
+            ]
+          },
+          {
+            "id": "io-1b",
+            "style": "Need a Minute",
+            "tone": "Polite",
+            "jp": "すみません、まだなんです！おすすめの{日本酒|にほんしゅ}はありますか？",
+            "en": "Sorry, not yet! Do you have a recommended sake?",
+            "nuance": "まだなんです ('not yet') is polite and zero-stress when you need a second.",
+            "breakdown": [
+              {
+                "surface": "まだなんです",
+                "reading": "まだなんです",
+                "meaning": "not yet",
+                "nuance": "Polite way to say まだ ('not yet').",
+                "pattern": "mou-mada"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "speaker": "Barista",
+        "promptJp": "かしこまりました！ちなみに、{店内|てんない}は{禁煙|きんえん}なので、タバコは{吸|す}ってはいけません。",
+        "promptEn": "Got it! By the way, it’s non-smoking inside, so you can’t smoke here.",
+        "promptBreakdown": [
+          {
+            "surface": "吸ってはいけません",
+            "reading": "すってはいけません",
+            "meaning": "must not smoke",
+            "nuance": "Polite textbook 〜てはいけない for rules.",
+            "pattern": "te-wa-ikenai"
+          }
+        ],
+        "replies": [
+          {
+            "id": "io-2a",
+            "style": "Happy About That",
+            "tone": "Sweet Spot",
+            "jp": "{大丈夫|だいじょうぶ}です！{禁煙|きんえん}の{方|ほう}がごはんもおいしいですよね。",
+            "en": "No problem at all! Food tastes better in a non-smoking place anyway, right?",
+            "nuance": "よね invites easy, friendly agreement.",
+            "breakdown": [
+              {
+                "surface": "おいしいですよね",
+                "reading": "おいしいですよね",
+                "meaning": "it’s delicious, right?",
+                "nuance": "Polite です + よね seeks warm shared agreement.",
+                "pattern": "yone"
+              }
+            ]
+          },
+          {
+            "id": "io-2b",
+            "style": "Simple & Polite",
+            "tone": "Polite",
+            "jp": "わかりました！ここは{焼|や}き{鳥|とり}が{有名|ゆうめい}なんですよね？",
+            "en": "Got it! This place is famous for yakitori, right?",
+            "nuance": "ですよね confirms something you heard nicely.",
+            "breakdown": [
+              {
+                "surface": "有名なんですよね",
+                "reading": "ゆうめいなんですよね",
+                "meaning": "it’s famous, right?",
+                "nuance": "ですよね confirms shared knowledge warmly.",
+                "pattern": "yone"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "speak-vtuber-watchalong",
+    "mode": "speak",
+    "category": "vtuber",
+    "vibeTag": "VTuber Talk",
+    "title": "Collab Stream Watchalong with a Friend",
+    "subtitle": "Natural casual hedges and suggestions while watching a big Hololive event",
+    "minutes": 3,
+    "level": "N3",
+    "status": "draft",
+    "patterns": [
+      "mitaina",
+      "n-ja-nai",
+      "toka",
+      "yone"
+    ],
+    "context": "You’re watching a big VTuber 3D collab stream with a Japanese friend and reacting to the chaos.",
+    "turns": [
+      {
+        "speaker": "Mika",
+        "promptJp": "ちょっと、このメンバーの{組|く}み{合|あ}わせ、{絶対|ぜったい}カオスになるんじゃない？",
+        "promptEn": "Wait, isn’t this combo of members 100% going to turn into chaos?",
+        "promptBreakdown": [
+          {
+            "surface": "なるんじゃない",
+            "reading": "なるんじゃない",
+            "meaning": "isn’t it going to become...?",
+            "nuance": "Casual 〜んじゃない？ (from 〜んです) voices a confident hunch.",
+            "pattern": "n-ja-nai"
+          }
+        ],
+        "replies": [
+          {
+            "id": "vw-1a",
+            "style": "Totally Agree",
+            "tone": "Casual",
+            "jp": "だよね！{誰|だれ}も{止|と}められないみたいな{感|かん}じになるよね！",
+            "en": "Right?! It’s gonna turn into like nobody can stop them!",
+            "nuance": "みたいな softens descriptions casually—heard constantly in modern Japanese.",
+            "breakdown": [
+              {
+                "surface": "みたいな",
+                "reading": "みたいな",
+                "meaning": "like ... / kind of ...",
+                "nuance": "Casual conversational hedge from 〜みたい.",
+                "pattern": "mitaina"
+              },
+              {
+                "surface": "なるよね",
+                "reading": "なるよね",
+                "meaning": "it really does become..., right?",
+                "nuance": "Casual よね agreement.",
+                "pattern": "yone"
+              }
+            ]
+          },
+          {
+            "id": "vw-1b",
+            "style": "Predict the Highlights",
+            "tone": "Casual",
+            "jp": "{歌|うた}とかゲームとか、{見|み}どころ{多|おお}すぎて{時間|じかん}{足|た}りないんじゃない？",
+            "en": "Between songs and games and stuff, there’s so much to see—won’t they run out of time?",
+            "nuance": "Combines 〜とか and 〜んじゃない？ smoothly.",
+            "breakdown": [
+              {
+                "surface": "歌とかゲームとか",
+                "reading": "うたとかげーむとか",
+                "meaning": "songs and games and stuff",
+                "nuance": "Casual 〜とか listing.",
+                "pattern": "toka"
+              },
+              {
+                "surface": "足りないんじゃない",
+                "reading": "たりないんじゃない",
+                "meaning": "won’t it not be enough?",
+                "nuance": "Casual 〜んじゃない？ guess from 〜んです.",
+                "pattern": "n-ja-nai"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "speaker": "Mika",
+        "promptJp": "あー、{今|いま}のシーン{最高|さいこう}すぎた！あとで{切|き}り{抜|ぬ}きめっちゃ{出|で}るよね。",
+        "promptEn": "Ooh, that scene just now was too good! Tons of clips are gonna come out later, right?",
+        "promptBreakdown": [
+          {
+            "surface": "出るよね",
+            "reading": "でるよね",
+            "meaning": "they’ll come out, right?",
+            "nuance": "Warm よね seeking agreement.",
+            "pattern": "yone"
+          }
+        ],
+        "replies": [
+          {
+            "id": "vw-2a",
+            "style": "Replay Vibe",
+            "tone": "Casual",
+            "jp": "{確実|かくじつ}に{出|で}るね！「ここ{神|かみ}シーン」みたいなコメントで{埋|う}まるんじゃない？",
+            "en": "100%! Won’t it get flooded with like 'legendary moment right here' comments?",
+            "nuance": "Natural, playful fandom Japanese.",
+            "breakdown": [
+              {
+                "surface": "みたいな",
+                "reading": "みたいな",
+                "meaning": "like ... (quoting a vibe)",
+                "nuance": "Conversational hedge from 〜みたい.",
+                "pattern": "mitaina"
+              },
+              {
+                "surface": "埋まるんじゃない",
+                "reading": "うまるんじゃない",
+                "meaning": "won’t it get filled up?",
+                "nuance": "Casual 〜んじゃない？ hunch from 〜んです.",
+                "pattern": "n-ja-nai"
+              }
+            ]
+          },
+          {
+            "id": "vw-2b",
+            "style": "Suggest Next",
+            "tone": "Casual",
+            "jp": "ほんとそれ！{終|お}わったら{感想|かんそう}とか{語|かた}ろうよ！",
+            "en": "Facts! Once it’s over, let’s talk about our reactions and stuff!",
+            "nuance": "感想を語る ('share impressions/reactions') is super natural after a stream or movie.",
+            "breakdown": [
+              {
+                "surface": "感想とか",
+                "reading": "かんそうとか",
+                "meaning": "reactions / impressions and stuff",
+                "nuance": "Casual 〜とか softens the suggestion.",
+                "pattern": "toka"
+              }
+            ]
+          }
+        ]
+      }
+    ]
   }
 ]

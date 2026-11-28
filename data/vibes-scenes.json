@@ -1491,5 +1491,862 @@
       "sugiru",
       "jan"
     ]
+  },
+  {
+    "id": "vibes-vtuber-morning-stream",
+    "mode": "vibes",
+    "category": "vtuber",
+    "vibeTag": "VTuber Asakatsu",
+    "title": "Morning Coffee & Asakatsu Chat",
+    "subtitle": "Cozy morning stream vibes while making coffee and waking up",
+    "minutes": 2,
+    "level": "N4",
+    "status": "draft",
+    "patterns": [
+      "kara-reason",
+      "n-desu",
+      "nagara",
+      "deshou"
+    ],
+    "context": "A streamer starts an early morning asakatsu (morning activity) broadcast while brewing drip coffee.",
+    "lines": [
+      {
+        "speaker": "Streamer",
+        "jp": "おはよー！{今日|きょう}は{珍|めずら}しく{早起|はやお}きしたから、{朝活|あさかつ}やろうと{思|おも}ったんだよね。",
+        "en": "Morning! I actually woke up early for once today, so I thought I’d do a morning stream.",
+        "breakdown": [
+          {
+            "surface": "早起きしたから",
+            "reading": "はやおきしたから",
+            "meaning": "because I woke up early",
+            "nuance": "から links the reason cleanly to what follows.",
+            "pattern": "kara-reason"
+          },
+          {
+            "surface": "思ったんだよね",
+            "reading": "おもったんだよね",
+            "meaning": "I thought (you know)",
+            "nuance": "んだよね explains your reasoning warmly to listeners.",
+            "pattern": "n-desu"
+          }
+        ]
+      },
+      {
+        "speaker": "Streamer",
+        "jp": "{今|いま}コーヒー{淹|い}れながら{話|はな}してるんだけど、お{湯|ゆ}の{音|おと}{聞|き}こえる？",
+        "en": "I’m talking while brewing coffee right now—can you hear the sound of the hot water?",
+        "breakdown": [
+          {
+            "surface": "淹れながら",
+            "reading": "いれながら",
+            "meaning": "while brewing (coffee/tea)",
+            "nuance": "Verb stem + ながら = doing two actions at once.",
+            "pattern": "nagara"
+          },
+          {
+            "surface": "聞こえる",
+            "reading": "きこえる",
+            "meaning": "can you hear it?",
+            "nuance": "Natural verb for sound reaching your ears."
+          }
+        ]
+      },
+      {
+        "speaker": "Streamer",
+        "jp": "{朝|あさ}の{空気|くうき}って、{夜|よる}と{全然|ぜんぜん}{違|ちが}うでしょ？なんか{頭|あたま}がスッキリするんだよね。",
+        "en": "Morning air feels totally different from night, right? It kind of clears your head.",
+        "breakdown": [
+          {
+            "surface": "違うでしょ",
+            "reading": "ちがうでしょ",
+            "meaning": "it’s different, right?",
+            "nuance": "でしょ is the casual spoken form of でしょう seeking agreement.",
+            "pattern": "deshou"
+          },
+          {
+            "surface": "スッキリする",
+            "reading": "すっきりする",
+            "meaning": "to feel refreshed / clear-headed",
+            "nuance": "Classic feel-good Japanese onomatopoeia."
+          }
+        ]
+      },
+      {
+        "speaker": "Streamer",
+        "jp": "みんなも{通勤|つうきん}しながら{聞|き}いてくれてるの？{偉|えら}すぎる！",
+        "en": "Are you guys listening while commuting too? You’re way too awesome!",
+        "breakdown": [
+          {
+            "surface": "通勤しながら",
+            "reading": "つうきんしながら",
+            "meaning": "while commuting",
+            "nuance": "Perfect phrase for headphone background listening!",
+            "pattern": "nagara"
+          },
+          {
+            "surface": "偉すぎる",
+            "reading": "えらすぎる",
+            "meaning": "way too admirable / good job!",
+            "nuance": "Streamers constantly praise chat with 偉い (えらい) for doing everyday stuff.",
+            "pattern": "sugiru"
+          }
+        ]
+      },
+      {
+        "speaker": "Streamer",
+        "jp": "よし、{今日|きょう}は{天気|てんき}もいいから、{午後|ごご}はちょっと{散歩|さんぽ}に{行|い}こうかな。",
+        "en": "Alright, the weather’s great today too, so maybe I’ll go for a little walk this afternoon.",
+        "breakdown": [
+          {
+            "surface": "天気もいいから",
+            "reading": "てんきもいいから",
+            "meaning": "because the weather is nice too",
+            "nuance": "Casual reason before suggesting a plan.",
+            "pattern": "kara-reason"
+          },
+          {
+            "surface": "行こうかな",
+            "reading": "いこうかな",
+            "meaning": "maybe I’ll go",
+            "nuance": "Volitional + かな = thinking out loud.",
+            "pattern": "kana"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "vibes-watches-limited-drop",
+    "mode": "vibes",
+    "category": "watches",
+    "vibeTag": "Watch Talk",
+    "title": "Sold-Out Limited Edition Drop",
+    "subtitle": "Hearing rumors about a Japan-only release and hoping for a restock",
+    "minutes": 2,
+    "level": "N4",
+    "status": "draft",
+    "patterns": [
+      "masu",
+      "noni",
+      "rashii",
+      "kamo"
+    ],
+    "context": "Takumi and Haruto check their phones right after a hyped 300-piece microbrand drop sells out in two minutes.",
+    "lines": [
+      {
+        "speaker": "Takumi",
+        "jp": "うわ、{最悪|さいあく}！{発売|はつばい}{時間|じかん}ぴったりに{開|ひら}いたのに、もう{売|う}り{切|き}れじゃん！",
+        "en": "Ugh, no way! Even though I opened the page right on the dot, it’s already sold out!",
+        "breakdown": [
+          {
+            "surface": "開いたのに",
+            "reading": "ひらいたのに",
+            "meaning": "even though I opened it",
+            "nuance": "のに carries real frustration when effort doesn’t pay off.",
+            "pattern": "noni"
+          },
+          {
+            "surface": "売り切れ",
+            "reading": "うりきれ",
+            "meaning": "sold out",
+            "nuance": "You’ll see this sign everywhere in Japanese shops and drops."
+          }
+        ]
+      },
+      {
+        "speaker": "Haruto",
+        "jp": "マジか！でもあの{限定|げんてい}モデル、{銀座|ぎんざ}のポップアップにも{少|すこ}しだけ{出|で}るらしいよ。",
+        "en": "Seriously?! Apparently a few pieces of that limited model are showing up at the Ginza pop-up too, though.",
+        "breakdown": [
+          {
+            "surface": "出るらしいよ",
+            "reading": "でるらしいよ",
+            "meaning": "apparently it’s coming out / appearing",
+            "nuance": "らしい passes along something you heard or read.",
+            "pattern": "rashii"
+          }
+        ]
+      },
+      {
+        "speaker": "Takumi",
+        "jp": "え、ほんと！？じゃあ{週末|しゅうまつ}{朝|あさ}{早|はや}く{行|い}けば、まだ{買|か}えるかも！",
+        "en": "Wait, really?! Then if I head over early this weekend, I might still be able to grab one!",
+        "breakdown": [
+          {
+            "surface": "買えるかも",
+            "reading": "かえるかも",
+            "meaning": "might be able to buy it",
+            "nuance": "Casual 〜かもしれない; hopeful everyday ending.",
+            "pattern": "kamo"
+          }
+        ]
+      },
+      {
+        "speaker": "Haruto",
+        "jp": "{公式|こうしき}サイトには「{来週|らいしゅう}{再販|さいはん}します」って{書|か}いてあるみたいだよ。",
+        "en": "Looks like the official site says 'We will restock next week.'",
+        "breakdown": [
+          {
+            "surface": "再販します",
+            "reading": "さいはんします",
+            "meaning": "we will restock / resell (polite)",
+            "nuance": "Standard polite 〜ます wording used in official brand announcements.",
+            "pattern": "masu"
+          },
+          {
+            "surface": "書いてある",
+            "reading": "かいてある",
+            "meaning": "is written (on the page)",
+            "nuance": "Describes text or notices displayed somewhere."
+          }
+        ]
+      },
+      {
+        "speaker": "Takumi",
+        "jp": "せっかく{徹夜|てつや}で{待|ま}ったのに…まあ、{次|つぎ}こそ{絶対|ぜったい}{手|て}に{入|い}れるわ！",
+        "en": "Even though I stayed up all night waiting… well, next time I’m definitely getting my hands on it!",
+        "breakdown": [
+          {
+            "surface": "待ったのに",
+            "reading": "まったのに",
+            "meaning": "even though I waited",
+            "nuance": "Pairs with せっかく ('went through the trouble of...') for maximum sigh energy.",
+            "pattern": "noni"
+          },
+          {
+            "surface": "手に入れる",
+            "reading": "てにいれる",
+            "meaning": "to get one’s hands on / acquire",
+            "nuance": "Go-to collector phrase for scoring a rare watch or item."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "vibes-japan-weekend-kyoto",
+    "mode": "vibes",
+    "category": "japan",
+    "vibeTag": "Japan Talk",
+    "title": "Weekend Shinkansen Trip to Kyoto",
+    "subtitle": "Planning food, temple walks, and booking seats ahead with a friend",
+    "minutes": 2,
+    "level": "N4",
+    "status": "draft",
+    "patterns": [
+      "te-iru",
+      "tari",
+      "te-oku",
+      "maji"
+    ],
+    "context": "Kenji and Yuki plan a relaxed two-day Kyoto getaway over coffee in Tokyo.",
+    "lines": [
+      {
+        "speaker": "Kenji",
+        "jp": "{今度|こんど}の{京都|きょうと}{旅行|りょこう}、{今|いま}ホテルを{調|しら}べているんだけど、{駅|えき}{近|ちか}がいいよね？",
+        "en": "I’m looking up hotels for our upcoming Kyoto trip right now—near the station is best, right?",
+        "breakdown": [
+          {
+            "surface": "調べている",
+            "reading": "しらべている",
+            "meaning": "am looking up / researching",
+            "nuance": "Textbook 〜ている (the base form of casual 〜てる).",
+            "pattern": "te-iru"
+          },
+          {
+            "surface": "駅近",
+            "reading": "えきちか",
+            "meaning": "close to the station",
+            "nuance": "Super common Japanese travel & real estate shorthand!"
+          }
+        ]
+      },
+      {
+        "speaker": "Yuki",
+        "jp": "うん！{荷物|にもつ}{預|あず}けやすいしね。{新幹線|しんかんせん}の{切符|きっぷ}も{先|さき}に{買|か}っておく？",
+        "en": "Yeah! Easy to drop off bags too. Should we buy our Shinkansen tickets ahead of time as well?",
+        "breakdown": [
+          {
+            "surface": "買っておく",
+            "reading": "かっておく",
+            "meaning": "buy in advance",
+            "nuance": "〜ておく means doing something ahead of time so you’re set later.",
+            "pattern": "te-oku"
+          }
+        ]
+      },
+      {
+        "speaker": "Kenji",
+        "jp": "そうしよう！{向|む}こうに{着|つ}いたら、{抹茶|まっちゃ}スイーツ{食|た}べたり、{古|ふる}い{町並|まちな}みを{歩|ある}いたりしたいな。",
+        "en": "Let’s do that! Once we get there, I want to do things like eat matcha sweets and stroll the old streets.",
+        "breakdown": [
+          {
+            "surface": "食べたり",
+            "reading": "たべたり",
+            "meaning": "eating (among other things)",
+            "nuance": "〜たり〜たり lists sample activities in a relaxed way.",
+            "pattern": "tari"
+          },
+          {
+            "surface": "歩いたり",
+            "reading": "あるいたり",
+            "meaning": "walking around (and stuff)",
+            "nuance": "Second half of the 〜たり〜たり pair.",
+            "pattern": "tari"
+          }
+        ]
+      },
+      {
+        "speaker": "Yuki",
+        "jp": "あと、{夜|よる}は{鴨川|かもがわ}の{近|ちか}くで{飲|の}もうよ！あの{辺|へん}、{雰囲気|ふんいき}マジで{最高|さいこう}だから。",
+        "en": "And let’s grab drinks near the Kamogawa River at night! The vibe around there is seriously the best.",
+        "breakdown": [
+          {
+            "surface": "マジで最高",
+            "reading": "まじでさいこう",
+            "meaning": "seriously the best",
+            "nuance": "マジで adds genuine hype in casual friend talk.",
+            "pattern": "maji"
+          }
+        ]
+      },
+      {
+        "speaker": "Kenji",
+        "jp": "いいね！じゃあ{人気|にんき}の{居酒屋|いざかや}だけ、{今|いま}のうちに{予約|よやく}しておくね。",
+        "en": "Love it! Then I’ll go ahead and reserve just that popular izakaya while we’re thinking about it.",
+        "breakdown": [
+          {
+            "surface": "予約しておくね",
+            "reading": "よやくしておくね",
+            "meaning": "I’ll book it in advance, okay?",
+            "nuance": "Textbook 〜ておく (contracts to 予約しとくね in faster speech).",
+            "pattern": "te-oku"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "vibes-watches-first-mechanical",
+    "mode": "vibes",
+    "category": "watches",
+    "vibeTag": "Watch Talk",
+    "title": "Your First Mechanical Watch",
+    "subtitle": "Easygoing N5 watch talk about winding, wearing, and enjoying your first piece",
+    "minutes": 2,
+    "level": "N5",
+    "status": "draft",
+    "patterns": [
+      "mae-ato",
+      "toki",
+      "ga-suki",
+      "mou-mada"
+    ],
+    "context": "Takumi shows Haruto how he takes care of his everyday mechanical watch.",
+    "lines": [
+      {
+        "speaker": "Haruto",
+        "jp": "タクミって、{本当|ほんとう}に{機械|きかい}{式|しき}の{時計|とけい}が{好|す}きだよね。",
+        "en": "Takumi, you really love mechanical watches, huh.",
+        "breakdown": [
+          {
+            "surface": "時計が好き",
+            "reading": "とけいがすき",
+            "meaning": "likes watches",
+            "nuance": "〜が好き expresses what you love cleanly.",
+            "pattern": "ga-suki"
+          }
+        ]
+      },
+      {
+        "speaker": "Takumi",
+        "jp": "うん！{朝|あさ}{出|で}かける{前|まえ}に{時間|じかん}を{合|あ}わせる{時間|じかん}が{好|す}きなんだ。",
+        "en": "Yeah! I love that moment setting the time before heading out in the morning.",
+        "breakdown": [
+          {
+            "surface": "出かける前に",
+            "reading": "でかけるまえに",
+            "meaning": "before heading out",
+            "nuance": "Plain dictionary verb + 前に = before doing X.",
+            "pattern": "mae-ato"
+          }
+        ]
+      },
+      {
+        "speaker": "Haruto",
+        "jp": "{仕事|しごと}のときも、{休|やす}みの{日|ひ}も、いつも{同|おな}じ{時計|とけい}？",
+        "en": "When you’re at work and on your days off, is it always the same watch?",
+        "breakdown": [
+          {
+            "surface": "仕事のとき",
+            "reading": "しごとのとき",
+            "meaning": "when at work",
+            "nuance": "Noun + のとき = when [X].",
+            "pattern": "toki"
+          }
+        ]
+      },
+      {
+        "speaker": "Takumi",
+        "jp": "{仕事|しごと}が{終|お}わった{後|あと}で、ベルトを{変|か}えることも{多|おお}いよ。",
+        "en": "After work finishes, I often swap the strap too.",
+        "breakdown": [
+          {
+            "surface": "終わった後で",
+            "reading": "おわったあとで",
+            "meaning": "after it finishes",
+            "nuance": "Past 〜た + 後で = after doing X.",
+            "pattern": "mae-ato"
+          }
+        ]
+      },
+      {
+        "speaker": "Haruto",
+        "jp": "{次|つぎ}の{時計|とけい}はもう{決|き}めた？まだ？",
+        "en": "Have you already decided on your next watch? Or not yet?",
+        "breakdown": [
+          {
+            "surface": "もう決めた",
+            "reading": "もうきめた",
+            "meaning": "already decided?",
+            "nuance": "もう ('already') pairs naturally with まだ ('not yet').",
+            "pattern": "mou-mada"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "vibes-watches-service-overhaul",
+    "mode": "vibes",
+    "category": "watches",
+    "vibeTag": "Watch Talk",
+    "title": "Taking Care of a Mechanical Watch",
+    "subtitle": "Overhauls, magnetism, water resistance, and habits collectors pick up",
+    "minutes": 2,
+    "level": "N4",
+    "status": "draft",
+    "patterns": [
+      "toku",
+      "you-ni",
+      "toka",
+      "tte-quote"
+    ],
+    "context": "Takumi and Haruto talk about keeping a vintage mechanical watch running smoothly for decades.",
+    "lines": [
+      {
+        "speaker": "Haruto",
+        "jp": "{機械|きかい}{式|しき}って、４{年|ねん}か５{年|ねん}に{一回|いっかい}オーバーホールするといいって{聞|き}いたよ。",
+        "en": "I heard it’s good to service a mechanical watch once every 4 or 5 years.",
+        "breakdown": [
+          {
+            "surface": "いいって聞いた",
+            "reading": "いいってきいた",
+            "meaning": "heard that it’s good",
+            "nuance": "Casual 〜って quotes what someone told you.",
+            "pattern": "tte-quote"
+          }
+        ]
+      },
+      {
+        "speaker": "Takumi",
+        "jp": "そうそう！あとスマホとかパソコンの{近|ちか}くには{置|お}かないようにしてるよ。",
+        "en": "Exactly! Also I make sure not to leave it near smartphones or laptops.",
+        "breakdown": [
+          {
+            "surface": "スマホとかパソコン",
+            "reading": "すまほとかぱそこん",
+            "meaning": "smartphones and laptops and stuff",
+            "nuance": "〜とか lists casual examples effortlessly.",
+            "pattern": "toka"
+          },
+          {
+            "surface": "置かないようにしてる",
+            "reading": "おかないようにしてる",
+            "meaning": "make sure not to put it",
+            "nuance": "〜ないようにする = make a habit of avoiding X.",
+            "pattern": "you-ni"
+          }
+        ]
+      },
+      {
+        "speaker": "Haruto",
+        "jp": "あー、{磁気|じき}で{時間|じかん}がずれるんだっけ？{気|き}をつけるようにするわ！",
+        "en": "Oh right, magnetism throws off the timing, huh? I’ll make sure to watch out for that!",
+        "breakdown": [
+          {
+            "surface": "気をつけるようにする",
+            "reading": "きをつけるようにする",
+            "meaning": "make sure to be careful",
+            "nuance": "〜ようにする sets an intentional everyday habit.",
+            "pattern": "you-ni"
+          }
+        ]
+      },
+      {
+        "speaker": "Takumi",
+        "jp": "{中野|なかの}にいい{修理|しゅうり}{屋|や}さんがあるから、{場所|ばしょ}だけメモしとくね。",
+        "en": "There’s a great watch repair shop in Nakano, so I’ll jot down the spot for you in advance.",
+        "breakdown": [
+          {
+            "surface": "メモしとくね",
+            "reading": "めもしとくね",
+            "meaning": "I’ll jot it down in advance",
+            "nuance": "Casual 〜ておく for preparing something ahead of time.",
+            "pattern": "toku"
+          }
+        ]
+      },
+      {
+        "speaker": "Haruto",
+        "jp": "ありがとう！{水|みず}とか{衝撃|しょうげき}にも{気|き}をつけて、{長|なが}く{使|つか}えるようになりたいな。",
+        "en": "Thanks! I’ll watch out for water and shocks too—I want to get to where I can enjoy it for a long time.",
+        "breakdown": [
+          {
+            "surface": "水とか衝撃",
+            "reading": "みずとかしょうげき",
+            "meaning": "water and shocks and stuff",
+            "nuance": "Casual 〜とか for listing things to avoid.",
+            "pattern": "toka"
+          },
+          {
+            "surface": "使えるようになりたい",
+            "reading": "つかえるようになりたい",
+            "meaning": "want to become able to use",
+            "nuance": "〜ようになる expresses reaching a new state or ability.",
+            "pattern": "you-ni"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "vibes-japan-solo-travel-podcast",
+    "mode": "vibes",
+    "category": "japan",
+    "vibeTag": "Japan Podcast",
+    "title": "Solo Travel in Tokyo Like a Local",
+    "subtitle": "A 5-minute podcast on ditching tourist checklists, counter seats, and talking with locals",
+    "minutes": 5,
+    "level": "N4",
+    "status": "draft",
+    "patterns": [
+      "you-ni",
+      "toku",
+      "mae-ato",
+      "toki",
+      "toka"
+    ],
+    "context": "Kenji and Yuki record a 5-minute episode sharing tips for travelers who visit Japan every year and want to feel like part of the city.",
+    "lines": [
+      {
+        "speaker": "Kenji",
+        "jp": "はい！{今日|きょう}は「{東京|とうきょう}を{観光|かんこう}{客|きゃく}じゃなく、{地元|じもと}みたいに{楽|たの}しむコツ」を{話|はな}していくよ！",
+        "en": "Alright! Today we’re talking about tips for enjoying Tokyo like a local instead of a tourist!",
+        "breakdown": [
+          {
+            "surface": "地元みたいに",
+            "reading": "じもとみたいに",
+            "meaning": "like a local / hometown",
+            "nuance": "地元 (じもと) means home turf / local area.",
+            "pattern": "mitai"
+          }
+        ]
+      },
+      {
+        "speaker": "Yuki",
+        "jp": "いいね！{毎年|まいとし}{日本|にほん}に{来|き}てる{人|ひと}って、もう{有名|ゆうめい}な{観光|かんこう}{地|ち}は{大体|だいたい}{行|い}き{終|お}わってるんだよね。",
+        "en": "Love it! People who visit Japan every year have pretty much already checked off the famous sightseeing spots.",
+        "breakdown": [
+          {
+            "surface": "行き終わってる",
+            "reading": "いきおわってる",
+            "meaning": "have already finished visiting",
+            "nuance": "Verb stem + 終わる + てる (casual 〜ている).",
+            "pattern": "teru"
+          }
+        ]
+      },
+      {
+        "speaker": "Kenji",
+        "jp": "そうそう！だから{俺|おれ}のおすすめは、{予定|よてい}をぎっしり{詰|つ}めないこと。{朝|あさ}カフェでコーヒー{飲|の}んでから{決|き}めるくらいがちょうどいい。",
+        "en": "Exactly! So my tip is not packing your schedule tight. Deciding after your morning coffee at a café is just right.",
+        "breakdown": [
+          {
+            "surface": "ぎっしり詰めない",
+            "reading": "ぎっしりつめない",
+            "meaning": "not cramming it packed tight",
+            "nuance": "ぎっしり = packed to the brim."
+          }
+        ]
+      },
+      {
+        "speaker": "Yuki",
+        "jp": "わかる！{歩|ある}くときも、{大通|おおどお}りじゃなくて{一本|いっぽん}{裏|うら}の{道|みち}に{入|はい}ると、めっちゃいい{店|みせ}に{出会|であ}えるよね。",
+        "en": "Totally! Even when you walk, turning one street behind the main road lets you stumble onto awesome shops.",
+        "breakdown": [
+          {
+            "surface": "歩くとき",
+            "reading": "あるくとき",
+            "meaning": "when walking",
+            "nuance": "Plain verb + とき = when doing X.",
+            "pattern": "toki"
+          }
+        ]
+      },
+      {
+        "speaker": "Kenji",
+        "jp": "あと、お{店|みせ}に{入|はい}る{前|まえ}に、{地図|ちず}アプリで{写真|しゃしん}とか{口コミ|くちこみ}を{軽|かる}くチェックしとくのも{便利|べんり}だよね。",
+        "en": "Also, before walking into a spot, quickly checking photos and reviews on a map app ahead of time is super handy.",
+        "breakdown": [
+          {
+            "surface": "入る前に",
+            "reading": "はいるまえに",
+            "meaning": "before entering",
+            "nuance": "Dictionary form + 前に = before doing X.",
+            "pattern": "mae-ato"
+          },
+          {
+            "surface": "チェックしとく",
+            "reading": "ちぇっくしとく",
+            "meaning": "check ahead of time",
+            "nuance": "Casual 〜ておく for quick prep.",
+            "pattern": "toku"
+          }
+        ]
+      },
+      {
+        "speaker": "Yuki",
+        "jp": "{英語|えいご}メニューがない{小|ちい}さい{居酒屋|いざかや}とか、{最初|さいしょ}はドキドキするけど、{入|はい}ってみると{一番|いちばん}{思|おも}い{出|で}に{残|のこ}るんだよね。",
+        "en": "Tiny izakayas without English menus make your heart race at first, but once you try going in, they’re the most memorable.",
+        "breakdown": [
+          {
+            "surface": "小さい居酒屋とか",
+            "reading": "ちいさいいざかやとか",
+            "meaning": "tiny izakayas and places like that",
+            "nuance": "Casual 〜とか for giving an example.",
+            "pattern": "toka"
+          },
+          {
+            "surface": "思い出に残る",
+            "reading": "おもいでにのこる",
+            "meaning": "stays in your memory",
+            "nuance": "Warm phrase for unforgettable travel moments."
+          }
+        ]
+      },
+      {
+        "speaker": "Kenji",
+        "jp": "ほんとそれ！{席|せき}を{選|えら}べるときは、テーブルよりカウンター{席|せき}に{座|すわ}るようにするといいよ。",
+        "en": "So true! When you can choose your seat, it’s great to make a habit of sitting at the counter instead of a table.",
+        "breakdown": [
+          {
+            "surface": "選べるとき",
+            "reading": "えらべるとき",
+            "meaning": "when you can choose",
+            "nuance": "Potential + とき.",
+            "pattern": "toki"
+          },
+          {
+            "surface": "座るようにする",
+            "reading": "すわるようにする",
+            "meaning": "make sure to sit",
+            "nuance": "〜ようにする = make a point of doing X.",
+            "pattern": "you-ni"
+          }
+        ]
+      },
+      {
+        "speaker": "Yuki",
+        "jp": "カウンターだと、{店員|てんいん}さんとか{隣|となり}の{お客|おきゃく}さんと{自然|しぜん}に{話|はな}せるようになるもんね！",
+        "en": "At the counter, you naturally get to where you can chat with staff and the customer next to you!",
+        "breakdown": [
+          {
+            "surface": "話せるようになる",
+            "reading": "はなせるようになる",
+            "meaning": "become able to chat",
+            "nuance": "Potential + ようになる = gradually gaining an ability.",
+            "pattern": "you-ni"
+          }
+        ]
+      },
+      {
+        "speaker": "Kenji",
+        "jp": "そう！しかも{完璧|かんぺき}な{日本語|にほんご}じゃなくていいんだよ。「これおいしいですね！」の{一言|ひとこと}だけで、みんなめっちゃ{喜|よろこ}んでくれるから。",
+        "en": "Right! And your Japanese doesn’t need to be perfect. Just one line like 'This is delicious!' makes everyone light up.",
+        "breakdown": [
+          {
+            "surface": "一言だけで",
+            "reading": "ひとことだけで",
+            "meaning": "with just a single word/phrase",
+            "nuance": "Reassuring truth about speaking in Japan.",
+            "pattern": "dake"
+          }
+        ]
+      },
+      {
+        "speaker": "Yuki",
+        "jp": "あと、{写真|しゃしん}を{撮|と}る{前|まえ}に「{撮|と}ってもいいですか？」って{聞|き}くと、すごく{印象|いんしょう}がいいよね。",
+        "en": "Also, asking 'Is it okay if I take a photo?' before snapping a picture leaves a really great impression.",
+        "breakdown": [
+          {
+            "surface": "撮る前に",
+            "reading": "とるまえに",
+            "meaning": "before taking (a photo)",
+            "nuance": "Respectful everyday etiquette in small Japanese shops.",
+            "pattern": "mae-ato"
+          },
+          {
+            "surface": "撮ってもいいですか",
+            "reading": "とってもいいですか",
+            "meaning": "may I take a photo?",
+            "nuance": "Polite 〜てもいいですか permission check.",
+            "pattern": "te-mo-ii"
+          }
+        ]
+      },
+      {
+        "speaker": "Kenji",
+        "jp": "わかる！{商店街|しょうてんがい}とか{古本屋|ふるほんや}さん、{時計|とけい}{屋|や}さんでも、その{一言|ひとこと}があるだけで{空気|くうき}がやわらかくなるよね。",
+        "en": "Totally! Whether it’s a shopping street, used bookstore, or watch shop, just that one line softens the whole atmosphere.",
+        "breakdown": [
+          {
+            "surface": "商店街とか",
+            "reading": "しょうてんがいとか",
+            "meaning": "shopping streets and places like that",
+            "nuance": "商店街 (shotengai) are local neighborhood arcades.",
+            "pattern": "toka"
+          }
+        ]
+      },
+      {
+        "speaker": "Yuki",
+        "jp": "ていうか、{現金|げんきん}も{少|すこ}しは{持|も}っとく{方|ほう}がいいよね。{昔|むかし}ながらのラーメン{屋|や}さんはまだ{現金|げんきん}だけの{所|ところ}もあるし。",
+        "en": "Also, it’s good to keep a little cash on hand ahead of time. Old-school ramen spots are still cash-only sometimes.",
+        "breakdown": [
+          {
+            "surface": "持っとく",
+            "reading": "もっとく",
+            "meaning": "keep on hand in advance",
+            "nuance": "Casual 〜ておく (持っておく → 持っとく).",
+            "pattern": "toku"
+          }
+        ]
+      },
+      {
+        "speaker": "Kenji",
+        "jp": "それ{大事|だいじ}！あとは、{朝|あさ}の{神社|じんじゃ}とか{公園|こうえん}を{散歩|さんぽ}するのもおすすめ。{人|ひと}が{少|すく}なくてめっちゃ{気持|きも}ちいいんだよ。",
+        "en": "So important! Also I recommend strolling a shrine or park in the morning. Hardly anyone’s there and it feels amazing.",
+        "breakdown": [
+          {
+            "surface": "神社とか公園",
+            "reading": "じんじゃとかこうえん",
+            "meaning": "shrines and parks and stuff",
+            "nuance": "Everyday casual example listing with とか.",
+            "pattern": "toka"
+          }
+        ]
+      },
+      {
+        "speaker": "Yuki",
+        "jp": "{散歩|さんぽ}した{後|あと}で、{近所|きんじょ}の{喫茶店|きっさてん}でモーニング{食|た}べるのが{最高|さいこう}の{贅沢|ぜいたく}だよね！",
+        "en": "After a walk, grabbing a breakfast set at a neighborhood retro café is the ultimate luxury!",
+        "breakdown": [
+          {
+            "surface": "散歩した後で",
+            "reading": "さんぽしたあとで",
+            "meaning": "after going for a walk",
+            "nuance": "Past 〜た + 後で.",
+            "pattern": "mae-ato"
+          },
+          {
+            "surface": "喫茶店",
+            "reading": "きっさてん",
+            "meaning": "classic Japanese coffee house",
+            "nuance": "Retro kissaten serve toast, eggs, and siphon coffee (モーニング)!"
+          }
+        ]
+      },
+      {
+        "speaker": "Kenji",
+        "jp": "{毎朝|まいあさ}{同|おな}じカフェに{行|い}くと、３{日|か}{目|め}くらいで「いつものでいいですか？」って{覚|おぼ}えてもらえたりするんだよ。",
+        "en": "When you go to the same café every morning, by day three they start remembering you and ask 'The usual?'",
+        "breakdown": [
+          {
+            "surface": "覚えてもらえたり",
+            "reading": "おぼえてもらえたり",
+            "meaning": "have them remember you (things like that)",
+            "nuance": "〜てもらう + potential + たり."
+          }
+        ]
+      },
+      {
+        "speaker": "Yuki",
+        "jp": "うわ、それ{憧|あこが}れる！{旅行|りょこう}なのに、ちょっと{住|す}んでる{気分|きぶん}になれるよね。",
+        "en": "Whoa, I love that! Even though you’re traveling, it makes you feel like you actually live there a little.",
+        "breakdown": [
+          {
+            "surface": "住んでる気分",
+            "reading": "すんでるきぶん",
+            "meaning": "feeling like you live there",
+            "nuance": "The exact goal of traveling like a local!"
+          }
+        ]
+      },
+      {
+        "speaker": "Kenji",
+        "jp": "{日本語|にほんご}も、{教科書|きょうかしょ}だけじゃなくて、そうやって{実際|じっさい}に{使|つか}ってるとどんどん{自然|しぜん}に{出|で}るようになるからね。",
+        "en": "With Japanese too, not just textbooks—when you actually use it like that, it starts coming out naturally faster and faster.",
+        "breakdown": [
+          {
+            "surface": "出るようになる",
+            "reading": "でるようになる",
+            "meaning": "comes to flow out naturally",
+            "nuance": "〜ようになる highlights gradual real-world growth.",
+            "pattern": "you-ni"
+          }
+        ]
+      },
+      {
+        "speaker": "Yuki",
+        "jp": "{失敗|しっぱい}しても{全然|ぜんぜん}{大丈夫|だいじょうぶ}！{笑顔|えがお}で「ありがとう」って{言|い}えれば、たいてい{仲良|なかよ}くなれるよ。",
+        "en": "Even if you mess up, it’s totally fine! If you can say 'thank you' with a smile, you’ll almost always hit it off.",
+        "breakdown": [
+          {
+            "surface": "たいてい",
+            "reading": "たいてい",
+            "meaning": "mostly / usually",
+            "nuance": "Natural everyday adverb."
+          }
+        ]
+      },
+      {
+        "speaker": "Kenji",
+        "jp": "よし、{次|つぎ}の{日本|にほん}{旅行|りょこう}は、お{気|き}に{入|い}りの{街|まち}を{一つ|ひとつ}{決|き}めて、じっくり{歩|ある}いてみよう！",
+        "en": "Alright, on your next Japan trip, pick one favorite neighborhood and really take your time walking it!",
+        "breakdown": [
+          {
+            "surface": "じっくり",
+            "reading": "じっくり",
+            "meaning": "slowly / thoroughly / taking your time",
+            "nuance": "Great adverb for savoring a neighborhood or a watch."
+          }
+        ]
+      },
+      {
+        "speaker": "Yuki",
+        "jp": "きっと{新|あたら}しいお{気|き}に{入|い}りの{場所|ばしょ}が{見|み}つかるはず！じゃあ、また{次|つぎ}のエピソードで！",
+        "en": "You’re bound to find a new favorite spot! Alright, catch you in the next episode!",
+        "breakdown": [
+          {
+            "surface": "見つかるはず",
+            "reading": "みつかるはず",
+            "meaning": "should definitely be found",
+            "nuance": "Warm confidence with 〜はず.",
+            "pattern": "hazu"
+          }
+        ]
+      }
+    ]
   }
 ]
