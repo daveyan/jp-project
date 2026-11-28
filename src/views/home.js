@@ -7,6 +7,14 @@ function modeLabel(mode) {
   return mode === 'vibes' ? 'Vibes → Decode' : 'Speak in Japan';
 }
 
+function formatShortDate(ts) {
+  try {
+    return new Date(ts).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+  } catch {
+    return '';
+  }
+}
+
 export function renderHome(scenes, ui) {
   const state = getState();
   const today = ui.todayOverrideId
@@ -26,6 +34,8 @@ export function renderHome(scenes, ui) {
   const voices = getJaVoices();
   const speechOk = isSpeechSupported();
   const neuralReady = hasNeuralAudio();
+
+  const exportedLabel = state.lastExportedAt ? `Last exported: ${formatShortDate(state.lastExportedAt)}` : '';
 
   return `
     <section class="hero-card ${today ? catClass(today.category) : ''}">
@@ -119,7 +129,7 @@ export function renderHome(scenes, ui) {
     </section>
 
     <details class="prefs-card" id="prefs-card" ${ui.prefsOpen ? 'open' : ''}>
-      <summary>Audio &amp; Reading Preferences</summary>
+      <summary>Audio, Offline &amp; Data</summary>
       <div class="prefs-body">
         <div class="pref-row">
           <div>
@@ -166,14 +176,71 @@ export function renderHome(scenes, ui) {
         ${
           neuralReady
             ? `
-              <div class="pref-row">
+              <div class="pref-row stack">
                 <div>
-                  <strong>Voice Engine</strong>
-                  <p class="muted small">Neural Japanese voices active (multi-speaker MP3 · pocket-ready)</p>
+                  <strong>Offline audio</strong>
+                  <p class="muted small">Scenes you open save automatically. Without cached audio, offline Android falls back to Google TTS if Japanese voice data is downloaded.</p>
                 </div>
-                <button type="button" class="btn sm" data-act="speakText" data-text="めっちゃ自然な日本語、ペラペラになろう！">Test Neural</button>
+                <div class="pref-actions">
+                  ${
+                    ui.offlineStatus === 'saved'
+                      ? `<span class="pill cat-japan">Saved for offline ✓</span>`
+                      : ui.offlineStatus === 'downloading'
+                      ? `<span class="muted small">Saving audio for offline…</span>`
+                      : `<button type="button" class="btn sm" data-act="saveOfflineAudio">Save all audio for offline${ui.offlineSizeMb ? ` (~${ui.offlineSizeMb} MB)` : ''}</button>`
+                  }
+                  <button type="button" class="btn ghost sm" data-act="speakText" data-text="めっちゃ自然な日本語、ペラペラになろう！">Test voice</button>
+                </div>
+                ${
+                  ui.offlineStatus === 'downloading'
+                    ? `<div class="offline-track" role="progressbar" aria-valuenow="${Math.round(ui.offlineProgress * 100)}" aria-valuemin="0" aria-valuemax="100"><div class="offline-fill" style="width:${Math.round(ui.offlineProgress * 100)}%"></div></div>`
+                    : ''
+                }
+                ${
+                  ui.storageEstimateMb !== null
+                    ? `<div class="pref-meta"><span>Space used: ${ui.storageEstimateMb} MB</span></div>`
+                    : ''
+                }
               </div>
             `
+            : ''
+        }
+
+        <div class="pref-row stack">
+          <div>
+            <strong>Your data</strong>
+            <p class="muted small">Vault phrases and completed scenes live on this device. Export a JSON copy anytime, or merge a backup on a new phone.</p>
+          </div>
+          <div class="pref-actions">
+            <button type="button" class="btn sm" data-act="exportBackup">Export backup</button>
+            ${
+              ui.canShareBackup
+                ? `<button type="button" class="btn sm" data-act="shareBackup">Share…</button>`
+                : ''
+            }
+            <label class="btn sm" for="import-backup-file">Import backup</label>
+            <input type="file" id="import-backup-file" data-change="importBackup" accept="application/json,.json" hidden>
+          </div>
+          ${
+            exportedLabel || ui.storagePersisted
+              ? `<div class="pref-meta">${exportedLabel ? `<span>${esc(exportedLabel)}</span>` : ''}${ui.storagePersisted ? `<span>Storage: protected</span>` : ''}</div>`
+              : ''
+          }
+        </div>
+
+        ${
+          ui.canInstall && !ui.isStandalone
+            ? `
+              <div class="pref-row">
+                <div>
+                  <strong>Install app</strong>
+                  <p class="muted small">Add PeraPera to your home screen for offline train use</p>
+                </div>
+                <button type="button" class="btn primary sm" data-act="installApp">Install app</button>
+              </div>
+            `
+            : ui.isIosSafari && !ui.isStandalone
+            ? `<p class="muted small">Tip: Share → Add to Home Screen keeps your Vault safe and works offline.</p>`
             : ''
         }
 

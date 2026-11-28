@@ -12,22 +12,26 @@ Zero-build static ES modules (`index.html`, `style.css`, `src/`, `data/*.json`).
 5. **Pocket listening:** Full Scene playback and Vault Audio Shuffle continue playing when the screen locks (with `MediaSession` controls).
 
 ## Architecture
-- `index.html` — App shell (`./` relative assets, `<meta name="robots" content="noindex, nofollow">`).
-- `style.css` — Design tokens and responsive layout.
+- `index.html` — App shell (`./` relative assets, no-flash theme init, SVG seal icon, `<meta name="robots" content="noindex, nofollow">`).
+- `style.css` — Design tokens (warm light & dark themes) and self-hosted `@font-face` for Plus Jakarta Sans (`fonts/plus-jakarta-sans-latin.woff2`).
+- `manifest.json` & `icons/` — Installable PWA manifest with Android shortcuts (`Today's scene`, `Phrase Vault`), vector `icon.svg`, adaptive `icon-maskable-512.png`, `icon-192.png`, `icon-512.png`, and opaque `apple-touch-icon.png`.
+- `sw.js` — Service worker with atomic versioned shell cache (`perapera-shell-${VERSION}`), content-hashed audio cache (`perapera-audio`) with `206 Partial Content` Range handling, and manual `SKIP_WAITING` update flow.
 - `data/vibes-scenes.json` — Mode 1 (`vibes`) scenes (pure JSON).
 - `data/speak-scenes.json` — Mode 2 (`speak`) scenes (pure JSON).
-- `data/index.js` — Loads both JSON packs via top-level `await fetch(...)` and exports `SCENES`, `CATEGORIES`, `getSceneById`.
-- `src/state.js` — `localStorage` persistence (`perapera.state.v1`), completed scenes, Vault CRUD, settings.
-- `src/ui.js` — Transient UI state, `clearPlaybackState`, `initSceneState`, toast notifications.
-- `src/router.js` — Hash router (`#home`, `#scenes`, `#scene/<id>`, `#vault`) with single-render programmatic updates.
+- `data/index.js` — Loads both JSON packs via top-level `await fetch(...)` with graceful `LOAD_ERROR` fallback; exports `SCENES`, `LOAD_ERROR`, `CATEGORIES`, `getSceneById`.
+- `src/state.js` — `localStorage` persistence (`perapera.state.v1`), `normalize()`, backup export/merge, cross-tab `reloadState()`, completed scenes, Vault CRUD, settings.
+- `src/ui.js` — Transient UI state, `clearPlaybackState`, `initSceneState`, toast notifications (including persistent action toasts).
+- `src/router.js` — Hash router (`#home`, `#scenes`, `#scene/<id>`, `#vault`) using `history.replaceState` for tab switches and pushState for opening scenes.
 - `src/jp.js` — `{漢字|よみ}` ruby parser and non-overlapping longest-first breakdown aligner (`renderJp`, `toPlain`).
-- `src/audio.js` — Hybrid audio engine: single reusable `HTMLAudioElement` for Neural TTS MP3s (iOS Safari autoplay-safe) + `speechSynthesis` fallback + guaranteed promise settlement on stop/error + `MediaSession` controls + `audioKeys`.
+- `src/audio.js` — Hybrid audio engine: single reusable `HTMLAudioElement` for Neural TTS MP3s + `speechSynthesis` fallback + `MediaSession` artwork & prev/next/pause handlers + offline audio prefetching (`perapera-audio`) + `audioKeys`.
 - `src/views/components.js` — Shared view helpers (`catClass`, `renderPlayerTop`, `renderBreakdownDrawer`, `shadowLabel`, `renderShadowBar`).
 - `src/views/*.js` — View render functions (`home`, `scenes`, `vibes`, `speak`, `vault`) that read `getState()` directly.
-- `src/main.js` — Entry point, focus preservation around renders, delegated `ACTIONS` map, keyboard shortcuts (`F` furigana without modifiers, `Esc` close/stop).
+- `src/main.js` — Entry point, SW registration & calm reload prompt, backup/import, quiet install button, focus preservation, delegated `ACTIONS` map, keyboard shortcuts.
 - `tools/common.py` — Shared audio-key contract, speaker voice table, and SHA-1 content hashing.
-- `tools/validate.py` — Zero-dependency validator for scene JSON schema, `{漢字|よみ}` markup, breakdown overlap detection, and audio manifest freshness.
-- `tools/gen_audio.py` — Generates content-hashed multi-speaker Japanese neural MP3s via `edge-tts`, writes `audio/manifest.json`, and prunes orphaned MP3s.
+- `tools/validate.py` — Zero-dependency validator for scene JSON schema, `{漢字|よみ}` markup, breakdown overlap detection, audio manifest freshness, and `sw.js` stamp freshness.
+- `tools/gen_audio.py` — Generates content-hashed multi-speaker Japanese neural MP3s via `edge-tts` (atomic `.part` writes), writes `audio/manifest.json`, and prunes orphaned MP3s.
+- `tools/stamp_sw.py` — Zero-dependency script that stamps `sw.js` with `VERSION` (SHA-1 of shell files) and `SHELL`.
+- `tools/gen_icons.swift` — Generates `icons/icon.svg` (CoreText `ぺら` paths) and raster PNG icons.
 
 ## Scene JSON Schema
 Allowed categories: `"japan"`, `"watches"`, `"vtuber"`.
@@ -102,10 +106,9 @@ Each turn must have **at least 2 replies**, and every reply `id` must be unique 
 - Speak reply: `"{sceneId}:turn:{idx}:{replyId}"` → `./audio/{sceneId}/turn-{idx}-{replyId}-{hash}.mp3`
 - Single phrase / Vault item: `"text:{plain}"` → `./audio/phrases/{hash}.mp3`
 
-`hash` is `sha1(f"{voice}|{pitch}|{text}")[:10]`. Always run both tools after editing scenes:
+`hash` is `sha1(f"{voice}|{pitch}|{text}")[:10]`. Always run the full check pipeline after editing app files or scenes:
 ```bash
-.venv/bin/python tools/gen_audio.py
-python3 tools/validate.py
+.venv/bin/python tools/gen_audio.py && python3 tools/stamp_sw.py && python3 tools/validate.py
 ```
 
 ## Local Dev

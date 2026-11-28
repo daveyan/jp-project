@@ -25,6 +25,7 @@ from common import (  # noqa: E402
     expected_audio_entries,
     strip_ruby,
 )
+from stamp_sw import compute_sw_stamp  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 TOKEN_RE = re.compile(r'\{([^|{}]+)\|([^|{}]+)\}|.')
@@ -158,6 +159,24 @@ def check_audio_manifest(vibes: list, speak: list, errors: list[str]) -> None:
         errors.append(f'audio/manifest.json has {len(extra_keys)} stale key(s); rerun tools/gen_audio.py')
 
 
+def check_sw_stamp(errors: list[str]) -> None:
+    sw_path = ROOT / 'sw.js'
+    if not sw_path.exists():
+        errors.append('sw.js missing')
+        return
+    src = sw_path.read_text(encoding='utf-8')
+    want_version, _want_shell = compute_sw_stamp()
+    m = re.search(r"const VERSION = '([0-9a-f]+)';", src)
+    if not m:
+        errors.append('sw.js missing stamped VERSION — run python3 tools/stamp_sw.py')
+        return
+    got_version = m.group(1)
+    if got_version != want_version:
+        errors.append(
+            f'sw.js stamp is stale (got {got_version}, expected {want_version}) — run python3 tools/stamp_sw.py'
+        )
+
+
 def main() -> int:
     skip_audio = '--no-audio' in sys.argv
     errors: list[str] = []
@@ -242,6 +261,8 @@ def main() -> int:
     if not skip_audio:
         check_audio_manifest(vibes, speak, errors)
 
+    check_sw_stamp(errors)
+
     if errors:
         print(f'FAIL: {len(errors)} issue(s) found:')
         for e in errors:
@@ -251,7 +272,7 @@ def main() -> int:
     print(
         f'OK: {len(vibes)} vibes scenes, {len(speak)} speak scenes, '
         f'{total_lines} Japanese lines, {total_breakdowns} tappable breakdowns'
-        + ('' if skip_audio else ', audio manifest fresh.')
+        + ('' if skip_audio else ', audio manifest & sw.js stamp fresh.')
     )
     return 0
 

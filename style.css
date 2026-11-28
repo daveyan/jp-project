@@ -1,5 +1,13 @@
 /* PeraPera — Calm, tactile, motivation-first styling */
 
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('./fonts/plus-jakarta-sans-latin.woff2') format('woff2');
+}
+
 :root {
   color-scheme: light;
   --bg: #f6f4ef;
@@ -47,7 +55,6 @@
 
   --font-en: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-jp: 'Zen Kaku Gothic New', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif;
-  --font-serif: 'Shippori Mincho', 'Hiragino Mincho ProN', serif;
 }
 
 :root[data-theme="dark"] {
@@ -168,19 +175,13 @@ h1, h2, h3, p {
   text-align: left;
 }
 
-.seal {
-  display: inline-grid;
-  place-items: center;
+.seal-img {
+  display: block;
   width: 38px;
   height: 38px;
   border-radius: 11px;
-  background: var(--accent);
-  color: #fff;
-  font-family: var(--font-serif);
-  font-weight: 700;
-  font-size: 13px;
-  letter-spacing: -0.04em;
   box-shadow: 0 3px 10px rgba(200, 75, 49, 0.25);
+  flex-shrink: 0;
 }
 
 .brand-text {
@@ -644,6 +645,40 @@ h1, h2, h3, p {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+}
+
+.pref-row.stack {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.pref-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.pref-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.offline-track {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.offline-fill {
+  height: 100%;
+  background: var(--japan);
+  border-radius: 999px;
+  transition: width 0.15s ease-out;
 }
 
 .voice-controls {
@@ -1270,6 +1305,10 @@ rt {
   left: 50%;
   bottom: 20px;
   transform: translateX(-50%) translateY(16px);
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  max-width: calc(100vw - 32px);
   background: var(--ink);
   color: var(--on-ink);
   padding: 10px 16px;
@@ -1286,6 +1325,24 @@ rt {
 .toast.is-shown {
   opacity: 1;
   transform: translateX(-50%) translateY(0);
+}
+
+.toast.is-shown.has-action {
+  pointer-events: auto;
+}
+
+.toast-action {
+  border: 0;
+  background: var(--accent);
+  color: #fff;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.toast-action:hover {
+  background: var(--accent-hover);
 }
 
 @keyframes fadeSlide {

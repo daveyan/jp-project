@@ -1,13 +1,23 @@
-// Hash router (#home, #scenes, #scene/<id>, #vault) without redundant double-renders.
+// Hash router (#home, #scenes, #scene/<id>, #vault).
+// Uses history.replaceState for top-level tab switches so Android's back gesture
+// steps cleanly from a scene back to its list, and then exits.
 
 import { getSceneById } from '../data/index.js';
 import { ui, clearPlaybackState, initSceneState } from './ui.js';
 
-export function createRouter(onRender) {
+export function createRouter(onRender, { onOpenScene = null } = {}) {
   let suppressNextHashChange = false;
 
-  function setHash(nextHash) {
+  function setHash(nextHash, { replace = false } = {}) {
     if (window.location.hash === nextHash) return;
+    if (replace && typeof history !== 'undefined' && typeof history.replaceState === 'function') {
+      try {
+        history.replaceState(null, '', nextHash);
+        return;
+      } catch {
+        // Fallback to direct hash assignment if replaceState is restricted.
+      }
+    }
     suppressNextHashChange = true;
     window.location.hash = nextHash;
   }
@@ -17,7 +27,7 @@ export function createRouter(onRender) {
     ui.view = view;
     ui.sceneId = null;
     ui.activeTokenKey = null;
-    if (pushHash) setHash(`#${view}`);
+    if (pushHash) setHash(`#${view}`, { replace: true });
     onRender();
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
@@ -34,9 +44,10 @@ export function createRouter(onRender) {
     ui.view = 'scene';
     ui.sceneId = scene.id;
     initSceneState(scene);
-    if (pushHash) setHash(`#scene/${scene.id}`);
+    if (pushHash) setHash(`#scene/${scene.id}`, { replace: false });
     onRender();
     window.scrollTo({ top: 0, behavior: 'instant' });
+    if (onOpenScene) onOpenScene(scene);
   }
 
   function syncFromHash() {

@@ -1,9 +1,10 @@
 // Persistent localStorage state for PeraPera (zero-guilt, zero-backlog).
 
-const STORAGE_KEY = 'perapera.state.v1';
+export const STORAGE_KEY = 'perapera.state.v1';
 
 const DEFAULT_STATE = {
   v: 1,
+  lastExportedAt: 0,
   completed: {}, // { [sceneId]: { count: number, lastAt: number } }
   vault: [],     // [{ id, surface, reading, meaning, nuance, sceneId, sceneTitle, savedAt }]
   settings: {
@@ -21,15 +22,20 @@ function clone(obj) {
   return JSON.parse(JSON.stringify(obj));
 }
 
-function normalize(raw) {
+export function normalize(raw) {
   const base = clone(DEFAULT_STATE);
   if (!raw || typeof raw !== 'object') return base;
 
-  if (raw.completed && typeof raw.completed === 'object') {
+  const exportedAt = Number(raw.lastExportedAt);
+  if (exportedAt > 0 && Number.isFinite(exportedAt)) {
+    base.lastExportedAt = exportedAt;
+  }
+
+  if (raw.completed && typeof raw.completed === 'object' && !Array.isArray(raw.completed)) {
     for (const [id, entry] of Object.entries(raw.completed)) {
       if (entry && typeof entry === 'object') {
-        base.completed[id] = {
-          count: Math.max(1, Number(entry.count) || 1),
+        base.completed[String(id)] = {
+          count: Math.max(1, Math.floor(Number(entry.count) || 1)),
           lastAt: Number(entry.lastAt) || Date.now()
         };
       }
@@ -39,14 +45,16 @@ function normalize(raw) {
   if (Array.isArray(raw.vault)) {
     const seen = new Set();
     for (const item of raw.vault) {
-      if (!item || !item.surface || !item.meaning) continue;
-      const id = item.id || vaultKey(item.surface, item.reading || '');
+      if (!item || typeof item !== 'object' || !item.surface || !item.meaning) continue;
+      const surface = String(item.surface);
+      const reading = String(item.reading || '');
+      const id = item.id ? String(item.id) : vaultKey(surface, reading);
       if (seen.has(id)) continue;
       seen.add(id);
       base.vault.push({
         id,
-        surface: String(item.surface),
-        reading: String(item.reading || ''),
+        surface,
+        reading,
         meaning: String(item.meaning),
         nuance: String(item.nuance || ''),
         sceneId: String(item.sceneId || ''),
@@ -81,6 +89,11 @@ export function loadState() {
   }
 }
 
+export function reloadState() {
+  state = loadState();
+  return state;
+}
+
 export function saveState() {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
@@ -96,6 +109,72 @@ export function getState() {
 export function updateSettings(patch) {
   state.settings = { ...state.settings, ...patch };
   saveState();
+}
+
+export function markExported(at = Date.now()) {
+  state.lastExportedAt = at;
+  saveState();
+}
+
+export function buildBackupPayload() {
+  return {
+    app: 'perapera',
+    schema: 1,
+    exportedAt: new Date().toISOString(),
+    data: {
+      vault: clone(state.vault),
+      completed: clone(state.completed)
+    }
+  };
+}
+
+/**
+ * Merge normalized imported data into the current state without touching device settings.
+ * Returns `{ totalPhrases, newPhrases, scenesMerged }`.
+ */
+export function mergeBackupData(rawData) {
+  const incoming = normalize(rawData);
+
+  // Merge Vault by id (newer savedAt wins)
+  const byId = new Map();
+  for (const item of state.vault) {
+    byId.set(item.id, item);
+  }
+  let newPhrases = 0;
+  for (const item of incoming.vault) {
+    const prev = byId.get(item.id);
+    if (!prev) {
+      byId.set(item.id, item);
+      newPhrases++;
+    } else if (item.savedAt > prev.savedAt) {
+      byId.set(item.id, item);
+    }
+  }
+  state.vault = [...byId.values()].sort((a, b) => (b.savedAt || 0) - (a.savedAt || 0));
+
+  // Merge completed scenes (larger count, newer lastAt)
+  let scenesMerged = 0;
+  for (const [sceneId, entry] of Object.entries(incoming.completed)) {
+    const prev = state.completed[sceneId];
+    if (!prev) {
+      state.completed[sceneId] = { count: entry.count, lastAt: entry.lastAt };
+      scenesMerged++;
+    } else {
+      const nextCount = Math.max(prev.count, entry.count);
+      const nextLastAt = Math.max(prev.lastAt, entry.lastAt);
+      if (nextCount !== prev.count || nextLastAt !== prev.lastAt) {
+        state.completed[sceneId] = { count: nextCount, lastAt: nextLastAt };
+        scenesMerged++;
+      }
+    }
+  }
+
+  saveState();
+  return {
+    totalPhrases: incoming.vault.length,
+    newPhrases,
+    scenesMerged
+  };
 }
 
 export function markSceneComplete(sceneId) {
@@ -155,14 +234,12 @@ export function pickTodaysScene(scenes) {
     const ca = catRank[a.category] ?? 3;
     const cb = catRank[b.category] ?? 3;
     if (ca !== cb) return ca - cb;
-    // Lead with Speak in Japan first for immediate everyday conversational value
     if (a.mode !== b.mode) return a.mode === 'speak' ? -1 : 1;
     return 0;
   });
 
   const fresh = sorted.find(s => !state.completed[s.id]);
   if (fresh) return fresh;
-  // If all completed, recommend the one visited least recently.
   return [...sorted].sort((a, b) => {
     const ta = state.completed[a.id]?.lastAt || 0;
     const tb = state.completed[b.id]?.lastAt || 0;

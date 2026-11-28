@@ -15,18 +15,24 @@ python3 -m http.server 8080
 ```
 Then visit `http://localhost:8080`.
 
-## Adding Scenes & Regenerating Audio
+## Adding Scenes, Updating SW & Regenerating Assets
 First-time setup for neural audio generation (only needed when adding or editing scenes):
 ```bash
 python3 -m venv .venv
 .venv/bin/pip install edge-tts
 ```
 
-After editing `data/vibes-scenes.json` or `data/speak-scenes.json`:
+After editing `data/vibes-scenes.json`, `data/speak-scenes.json`, or any app file:
 ```bash
-.venv/bin/python tools/gen_audio.py
-python3 tools/validate.py
+.venv/bin/python tools/gen_audio.py && python3 tools/stamp_sw.py && python3 tools/validate.py
 ```
+
+To regenerate `icons/icon.svg` and the PNG app icons (macOS native CoreText/CoreGraphics):
+```bash
+swift -module-cache-path /tmp/swift-cache tools/gen_icons.swift
+```
+
+To test the service worker locally on `localhost`, append `?sw=1` (e.g. `http://localhost:8080/?sw=1`).
 
 ## Deploy
 Push to `main` and enable **GitHub Pages** (Deploy from branch `main`, root `/`) or connect the repo to **Cloudflare Pages** (no build command needed, output directory `.`).

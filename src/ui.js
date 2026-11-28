@@ -2,6 +2,7 @@
 
 import { getState } from './state.js';
 import { stopAudio } from './audio.js';
+import { esc } from './jp.js';
 
 export const ui = {
   view: 'home', // 'home' | 'scenes' | 'scene' | 'vault'
@@ -17,6 +18,15 @@ export const ui = {
   isShufflingVault: false,
   playingVaultIdx: -1,
   shadow: null, // { targetKey, phase: 'listen' | 'speak' | 'done', progress, remaining }
+  storagePersisted: false,
+  storageEstimateMb: null,
+  canInstall: false,
+  isStandalone: false,
+  isIosSafari: false,
+  offlineStatus: 'idle', // 'idle' | 'downloading' | 'saved'
+  offlineProgress: 0,    // 0..1 while downloading
+  offlineSizeMb: null,
+  updateWaiting: false,
   vibes: {
     revealedJp: new Set(),
     revealedEn: new Set(),
@@ -31,14 +41,41 @@ export const ui = {
 };
 
 let toastTimer = null;
+let toastActionHandler = null;
 
-export function showToast(msg) {
+export function showToast(msg, { actionLabel = '', onAction = null, persistent = false } = {}) {
   const toastEl = document.getElementById('toast');
   if (!toastEl) return;
-  toastEl.textContent = msg;
+  toastActionHandler = onAction;
+
+  if (actionLabel && onAction) {
+    toastEl.innerHTML = `<span>${esc(msg)}</span><button type="button" class="toast-action" data-toast-action>${esc(actionLabel)}</button>`;
+    const btn = toastEl.querySelector('[data-toast-action]');
+    if (btn) {
+      btn.addEventListener('click', () => {
+        const fn = toastActionHandler;
+        hideToast();
+        if (fn) fn();
+      });
+    }
+  } else {
+    toastEl.textContent = msg;
+  }
+
   toastEl.classList.add('is-shown');
+  toastEl.classList.toggle('has-action', Boolean(actionLabel && onAction));
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => toastEl.classList.remove('is-shown'), 2200);
+  if (!persistent) {
+    toastTimer = setTimeout(hideToast, 2400);
+  }
+}
+
+export function hideToast() {
+  const toastEl = document.getElementById('toast');
+  clearTimeout(toastTimer);
+  toastActionHandler = null;
+  if (!toastEl) return;
+  toastEl.classList.remove('is-shown', 'has-action');
 }
 
 export function clearPlaybackState() {

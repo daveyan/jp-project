@@ -1,8 +1,24 @@
 import { SCENES, LOAD_ERROR, getSceneById } from '../data/index.js';
-import { getState, updateSettings, markSceneComplete, toggleVaultItem, removeVaultItem, pickTodaysScene } from './state.js';
+import {
+  STORAGE_KEY,
+  getState,
+  reloadState,
+  updateSettings,
+  markSceneComplete,
+  markExported,
+  buildBackupPayload,
+  mergeBackupData,
+  toggleVaultItem,
+  removeVaultItem,
+  pickTodaysScene
+} from './state.js';
 import {
   audioKeys,
   loadAudioManifest,
+  getAllAudioUrls,
+  getSceneAudioUrls,
+  isAllAudioCached,
+  prefetchAudioUrls,
   onVoicesReady,
   speakJa,
   playSequence,
@@ -22,6 +38,13 @@ const mainEl = document.getElementById('main');
 const navEl = document.getElementById('nav');
 const themeToggleEl = document.getElementById('theme-toggle');
 const themeColorMeta = document.getElementById('theme-color-meta');
+
+let deferredInstallPrompt = null;
+let waitingSw = null;
+let persistRequested = false;
+let swReloading = false;
+
+/* ---------- Theme ---------- */
 
 function isDarkEffective(theme) {
   if (theme === 'dark') return true;
@@ -48,6 +71,237 @@ function applyTheme() {
     themeColorMeta.setAttribute('content', dark ? '#141311' : '#f6f4ef');
   }
 }
+
+/* ---------- Platform & Storage Helpers (Phases A3, B4, C4) ---------- */
+
+function detectPlatform() {
+  if (typeof window === 'undefined' || typeof navigator === 'undefined') return;
+  ui.isStandalone = Boolean(
+    (typeof window.matchMedia === 'function' && window.matchMedia('(display-mode: standalone)').matches) ||
+      navigator.standalone === true
+  );
+  const ua = navigator.userAgent || '';
+  ui.isIosSafari =
+    /iP(hone|ad|od)/i.test(ua) && /Safari/i.test(ua) && !/CriOS|FxiOS|EdgiOS/i.test(ua) && navigator.standalone === false;
+
+  // Feature-detect file sharing for Android share sheet
+  try {
+    if (typeof navigator.canShare === 'function' && typeof File !== 'undefined') {
+      const probe = new File(['{}'], 'probe.json', { type: 'application/json' });
+      ui.canShareBackup = navigator.canShare({ files: [probe] });
+    }
+  } catch {
+    ui.canShareBackup = false;
+  }
+}
+
+async function refreshStorageInfo() {
+  if (typeof navigator === 'undefined' || !navigator.storage) return;
+  try {
+    if (typeof navigator.storage.persisted === 'function') {
+      ui.storagePersisted = Boolean(await navigator.storage.persisted());
+    }
+    if (typeof navigator.storage.estimate === 'function') {
+      const est = await navigator.storage.estimate();
+      if (est && Number.isFinite(est.usage)) {
+        ui.storageEstimateMb = (est.usage / (1024 * 1024)).toFixed(1);
+      }
+    }
+    if (ui.view === 'home' && ui.prefsOpen) render();
+  } catch {
+    // Ignore unsupported storage APIs
+  }
+}
+
+async function requestPersistentStorageOnce() {
+  if (persistRequested || ui.storagePersisted) return;
+  persistRequested = true;
+  try {
+    if (typeof navigator !== 'undefined' && navigator.storage && typeof navigator.storage.persist === 'function') {
+      const granted = await navigator.storage.persist();
+      if (granted) {
+        ui.storagePersisted = true;
+        if (ui.view === 'home' && ui.prefsOpen) render();
+      }
+    }
+  } catch {
+    // Ignore
+  }
+}
+
+function backupFileName() {
+  const d = new Date();
+  const yyyy = d.getFullYear();
+  const mm = String(d.getMonth() + 1).padStart(2, '0');
+  const dd = String(d.getDate()).padStart(2, '0');
+  return `perapera-backup-${yyyy}-${mm}-${dd}.json`;
+}
+
+function makeBackupFile() {
+  const payload = JSON.stringify(buildBackupPayload(), null, 2);
+  const name = backupFileName();
+  const blob = new Blob([payload], { type: 'application/json' });
+  return { blob, name };
+}
+
+function exportBackupDownload() {
+  try {
+    const { blob, name } = makeBackupFile();
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 5000);
+    markExported();
+    showToast(`Saved ${name}`);
+    render();
+  } catch {
+    showToast('Could not export backup.');
+  }
+}
+
+async function shareBackupFile() {
+  try {
+    const { blob, name } = makeBackupFile();
+    const file = new File([blob], name, { type: 'application/json' });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      await navigator.share({ files: [file], title: 'PeraPera Backup' });
+      markExported();
+      showToast('Backup shared.');
+      render();
+      return;
+    }
+    exportBackupDownload();
+  } catch (err) {
+    if (err && err.name === 'AbortError') return;
+    exportBackupDownload();
+  }
+}
+
+async function handleImportFile(inputEl) {
+  const file = inputEl.files && inputEl.files[0];
+  inputEl.value = '';
+  if (!file) return;
+
+  if (file.size > 1024 * 1024) {
+    showToast('Backup file is too large (max 1 MB).');
+    return;
+  }
+
+  let parsed;
+  try {
+    parsed = JSON.parse(await file.text());
+  } catch {
+    showToast('That file isn’t valid JSON.');
+    return;
+  }
+
+  if (!parsed || typeof parsed !== 'object' || parsed.app !== 'perapera') {
+    showToast('Not a PeraPera backup file.');
+    return;
+  }
+
+  if (parsed.schema !== 1) {
+    showToast(`Unsupported backup version (${String(parsed.schema)}).`);
+    return;
+  }
+
+  if (!parsed.data || typeof parsed.data !== 'object') {
+    showToast('Backup file has no data.');
+    return;
+  }
+
+  const { totalPhrases, newPhrases, scenesMerged } = mergeBackupData(parsed.data);
+  requestPersistentStorageOnce();
+  if (totalPhrases > 0) {
+    showToast(`Imported ${totalPhrases} ${totalPhrases === 1 ? 'phrase' : 'phrases'} (${newPhrases} new)`);
+  } else if (scenesMerged > 0) {
+    showToast(`Imported progress for ${scenesMerged} ${scenesMerged === 1 ? 'scene' : 'scenes'}`);
+  } else {
+    showToast('Backup already up to date.');
+  }
+  render();
+}
+
+/* ---------- Idle Scene Audio Prefetch (Phase C4) ---------- */
+
+function scheduleIdle(fn) {
+  if (typeof window !== 'undefined' && typeof window.requestIdleCallback === 'function') {
+    window.requestIdleCallback(fn, { timeout: 2000 });
+  } else {
+    setTimeout(fn, 600);
+  }
+}
+
+function prefetchSceneAudio(scene) {
+  const urls = getSceneAudioUrls(scene);
+  if (!urls.length) return;
+  scheduleIdle(() => {
+    prefetchAudioUrls(urls, { concurrency: 2 }).then(() => refreshStorageInfo());
+  });
+}
+
+/* ---------- Service Worker & Calm Update Flow (Phase C3) ---------- */
+
+function maybeShowUpdateToast() {
+  if (!waitingSw) return;
+  if (ui.isPlayingFull || ui.isShufflingVault) {
+    // Never interrupt active audio playback; wait for onDone.
+    ui.updateWaiting = true;
+    return;
+  }
+  ui.updateWaiting = true;
+  showToast('New version ready', {
+    actionLabel: 'Reload',
+    persistent: true,
+    onAction: () => {
+      if (waitingSw) {
+        waitingSw.postMessage({ type: 'SKIP_WAITING' });
+      }
+    }
+  });
+}
+
+function registerServiceWorker() {
+  if (typeof navigator === 'undefined' || !('serviceWorker' in navigator)) return;
+  const host = window.location?.hostname || '';
+  const search = window.location?.search || '';
+  const isLocal = host === 'localhost' || host === '127.0.0.1';
+  if (isLocal && !search.includes('sw=1')) return;
+
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (swReloading) return;
+    swReloading = true;
+    window.location.reload();
+  });
+
+  navigator.serviceWorker
+    .register('./sw.js', { scope: './' })
+    .then(reg => {
+      if (reg.waiting) {
+        waitingSw = reg.waiting;
+        maybeShowUpdateToast();
+      }
+      reg.addEventListener('updatefound', () => {
+        const installing = reg.installing;
+        if (!installing) return;
+        installing.addEventListener('statechange', () => {
+          if (installing.state === 'installed' && navigator.serviceWorker.controller) {
+            waitingSw = installing;
+            maybeShowUpdateToast();
+          }
+        });
+      });
+    })
+    .catch(() => {
+      // Ignore SW registration failure (e.g. insecure origin).
+    });
+}
+
+/* ---------- Focus Restoration ---------- */
 
 const FOCUS_ATTR_MAP = {
   idx: 'data-idx',
@@ -105,6 +359,8 @@ function restoreFocus(desc) {
   }
 }
 
+/* ---------- Render & Routing ---------- */
+
 function pickNextScene(currentId) {
   const others = SCENES.filter(s => s.id !== currentId);
   return pickTodaysScene(others) || others[0] || null;
@@ -155,6 +411,7 @@ function render() {
     if (prefsEl) {
       prefsEl.addEventListener('toggle', () => {
         ui.prefsOpen = prefsEl.open;
+        if (prefsEl.open) refreshStorageInfo();
       });
     }
   } else if (ui.view === 'scenes') {
@@ -177,7 +434,9 @@ function render() {
   if (savedFocus) restoreFocus(savedFocus);
 }
 
-const router = createRouter(render);
+const router = createRouter(render, { onOpenScene: prefetchSceneAudio });
+
+/* ---------- Shadowing ---------- */
 
 function updateShadowDom(phaseInfo) {
   if (!ui.shadow) return;
@@ -234,6 +493,8 @@ function getActiveSpeakReply(scene) {
   return turn.replies.find(r => r.id === chosenId) || turn.replies[0] || null;
 }
 
+/* ---------- Actions ---------- */
+
 const ACTIONS = {
   /* ---- Navigation & Preferences ---- */
   nav: el => router.navigate(el.dataset.view || 'home'),
@@ -280,6 +541,48 @@ const ACTIONS = {
     render();
   },
 
+  /* ---- Backup, Offline & Install ---- */
+  exportBackup: () => exportBackupDownload(),
+  shareBackup: () => shareBackupFile(),
+  installApp: async () => {
+    if (!deferredInstallPrompt) return;
+    try {
+      deferredInstallPrompt.prompt();
+      const choice = await deferredInstallPrompt.userChoice;
+      if (choice && choice.outcome === 'accepted') {
+        ui.canInstall = false;
+        deferredInstallPrompt = null;
+        render();
+      }
+    } catch {
+      // Ignore prompt errors
+    }
+  },
+  saveOfflineAudio: async () => {
+    if (ui.offlineStatus === 'downloading') return;
+    const urls = getAllAudioUrls();
+    if (!urls.length) return;
+    ui.offlineStatus = 'downloading';
+    ui.offlineProgress = 0;
+    render();
+
+    const { failed } = await prefetchAudioUrls(urls, {
+      concurrency: 4,
+      onProgress: p => {
+        ui.offlineProgress = p;
+        const fill = document.querySelector('.offline-fill');
+        const track = document.querySelector('.offline-track');
+        if (fill) fill.style.width = `${Math.round(p * 100)}%`;
+        if (track) track.setAttribute('aria-valuenow', String(Math.round(p * 100)));
+      }
+    });
+
+    ui.offlineStatus = failed === 0 ? 'saved' : 'idle';
+    await refreshStorageInfo();
+    showToast(failed === 0 ? 'All audio saved for offline ✓' : 'Some clips couldn’t be cached — try again when online.');
+    render();
+  },
+
   /* ---- Shared Audio & Breakdowns ---- */
   speakText: el => {
     const { rate, voiceURI } = getState().settings;
@@ -289,6 +592,7 @@ const ACTIONS = {
   stopAudio: () => {
     clearPlaybackState();
     render();
+    if (ui.updateWaiting) maybeShowUpdateToast();
   },
   inspectToken: (el, event) => {
     event.stopPropagation();
@@ -313,6 +617,7 @@ const ACTIONS = {
       sceneId: el.dataset.sceneId || '',
       sceneTitle: el.dataset.sceneTitle || ''
     });
+    if (res.saved) requestPersistentStorageOnce();
     showToast(res.saved ? `Saved "${el.dataset.surface}" to Vault` : 'Removed from Vault');
     render();
   },
@@ -342,6 +647,7 @@ const ACTIONS = {
           onStop: () => {
             clearPlaybackState();
             render();
+            if (ui.updateWaiting) maybeShowUpdateToast();
           }
         },
         onIndex: idx => {
@@ -353,6 +659,7 @@ const ACTIONS = {
           ui.playingVaultIdx = -1;
           if (error) showToast('Audio playback unavailable');
           render();
+          if (ui.updateWaiting) maybeShowUpdateToast();
         }
       }
     );
@@ -377,6 +684,7 @@ const ACTIONS = {
         onStop: () => {
           clearPlaybackState();
           render();
+          if (ui.updateWaiting) maybeShowUpdateToast();
         }
       },
       onIndex: idx => {
@@ -388,6 +696,7 @@ const ACTIONS = {
         ui.playingLineIdx = -1;
         if (error) showToast('Audio playback unavailable');
         render();
+        if (ui.updateWaiting) maybeShowUpdateToast();
       }
     });
   },
@@ -533,6 +842,8 @@ const ACTIONS = {
   }
 };
 
+/* ---------- Global Event Listeners ---------- */
+
 document.addEventListener('click', event => {
   const target = event.target.closest('[data-act]');
   if (target) {
@@ -540,7 +851,6 @@ document.addEventListener('click', event => {
     if (handler) handler(target, event);
     return;
   }
-  // Clicking anywhere on a reply card delegates cleanly to its accessible radio button.
   const card = event.target.closest('[data-reply-card]');
   if (card && !event.target.closest('button')) {
     const radio = card.querySelector('[role="radio"][data-act="pickReply"]');
@@ -553,6 +863,8 @@ document.addEventListener('change', event => {
   if (!target) return;
   if (target.dataset.change === 'setVoice') {
     updateSettings({ voiceURI: target.value });
+  } else if (target.dataset.change === 'importBackup') {
+    handleImportFile(target);
   }
 });
 
@@ -567,6 +879,7 @@ document.addEventListener('keydown', event => {
     } else if (ui.isPlayingFull || ui.playingLineIdx !== -1 || ui.shadow || ui.isShufflingVault) {
       clearPlaybackState();
       render();
+      if (ui.updateWaiting) maybeShowUpdateToast();
     }
   } else if (event.key.toLowerCase() === 'f' && ui.view === 'scene') {
     updateSettings({ furi: !getState().settings.furi });
@@ -575,6 +888,29 @@ document.addEventListener('keydown', event => {
 });
 
 window.addEventListener('hashchange', router.syncFromHash);
+
+// Phase A4: cross-tab & installed-app <-> browser tab sync
+window.addEventListener('storage', event => {
+  if (event.key !== STORAGE_KEY) return;
+  reloadState();
+  applyTheme();
+  render();
+});
+
+// Phase B4: quiet Android install prompt
+window.addEventListener('beforeinstallprompt', event => {
+  event.preventDefault();
+  deferredInstallPrompt = event;
+  ui.canInstall = true;
+  if (ui.view === 'home' && ui.prefsOpen) render();
+});
+
+window.addEventListener('appinstalled', () => {
+  deferredInstallPrompt = null;
+  ui.canInstall = false;
+  ui.isStandalone = true;
+  if (ui.view === 'home' && ui.prefsOpen) render();
+});
 
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) {
@@ -587,14 +923,6 @@ document.addEventListener('visibilitychange', () => {
   }
 });
 
-loadAudioManifest().then(() => {
-  if (ui.view === 'home' && ui.prefsOpen) render();
-});
-
-onVoicesReady(() => {
-  if (ui.view === 'home' && ui.prefsOpen) render();
-});
-
 if (typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
   const mq = window.matchMedia('(prefers-color-scheme: dark)');
   if (typeof mq.addEventListener === 'function') {
@@ -604,5 +932,25 @@ if (typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
   }
 }
 
+/* ---------- Boot ---------- */
+
+detectPlatform();
 applyTheme();
 router.syncFromHash();
+registerServiceWorker();
+refreshStorageInfo();
+
+loadAudioManifest().then(async () => {
+  const count = getAllAudioUrls().length;
+  if (count) {
+    ui.offlineSizeMb = Math.max(0.5, (count * 20.5) / 1024).toFixed(1);
+    if (await isAllAudioCached()) {
+      ui.offlineStatus = 'saved';
+    }
+  }
+  if (ui.view === 'home' && ui.prefsOpen) render();
+});
+
+onVoicesReady(() => {
+  if (ui.view === 'home' && ui.prefsOpen) render();
+});

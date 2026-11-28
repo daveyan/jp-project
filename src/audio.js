@@ -2,12 +2,17 @@
 // 1. Reuses a single HTMLAudioElement for Neural TTS MP3s (iOS Safari autoplay-safe across lines).
 // 2. Gracefully falls back to browser speechSynthesis when uncached.
 // 3. Guarantees every async wait settles on stopAudio() so UI never freezes.
-// 4. Exposes MediaSession controls for pocket / lock-screen listening.
+// 4. Exposes MediaSession controls (artwork, pause/stop, previous/next track) for pocket listening.
+// 5. Prefetches scene & full-library audio into Cache Storage ('perapera-audio') for offline use.
+
+import { toPlain } from './jp.js';
 
 const HAS_SPEECH =
   typeof window !== 'undefined' &&
   'speechSynthesis' in window &&
   typeof window.SpeechSynthesisUtterance !== 'undefined';
+
+export const AUDIO_CACHE_NAME = 'perapera-audio';
 
 export const audioKeys = {
   lineKey: (sceneId, idx) => `${sceneId}:line:${idx}`,
@@ -58,6 +63,10 @@ export async function loadAudioManifest() {
   return audioManifest;
 }
 
+export function getAudioManifest() {
+  return audioManifest;
+}
+
 export function hasNeuralAudio() {
   return Object.keys(audioManifest).length > 0;
 }
@@ -94,25 +103,44 @@ export function onVoicesReady(cb) {
   }
 }
 
-export function setMediaSession({ title = 'PeraPera', artist = 'Japanese Listening', onStop = null } = {}) {
+function mediaArtwork() {
+  if (typeof window === 'undefined' || !window.location?.href) return [];
+  try {
+    return [
+      { src: new URL('./icons/icon-192.png', window.location.href).href, sizes: '192x192', type: 'image/png' },
+      { src: new URL('./icons/icon-512.png', window.location.href).href, sizes: '512x512', type: 'image/png' }
+    ];
+  } catch {
+    return [];
+  }
+}
+
+export function setMediaSession({
+  title = 'PeraPera',
+  artist = 'Japanese Listening',
+  onStop = null,
+  onPrev = null,
+  onNext = null
+} = {}) {
   if (typeof navigator === 'undefined' || !('mediaSession' in navigator)) return;
   try {
     if (typeof window !== 'undefined' && 'MediaMetadata' in window) {
       navigator.mediaSession.metadata = new window.MediaMetadata({
         title,
         artist,
-        album: 'PeraPera'
+        album: 'PeraPera',
+        artwork: mediaArtwork()
       });
     }
     navigator.mediaSession.playbackState = 'playing';
-    navigator.mediaSession.setActionHandler('pause', () => {
+    const handleStop = () => {
       if (onStop) onStop();
       else stopAudio();
-    });
-    navigator.mediaSession.setActionHandler('stop', () => {
-      if (onStop) onStop();
-      else stopAudio();
-    });
+    };
+    navigator.mediaSession.setActionHandler('pause', handleStop);
+    navigator.mediaSession.setActionHandler('stop', handleStop);
+    navigator.mediaSession.setActionHandler('previoustrack', onPrev || null);
+    navigator.mediaSession.setActionHandler('nexttrack', onNext || null);
   } catch {
     // Ignore browsers with partial MediaSession support.
   }
@@ -124,6 +152,8 @@ export function clearMediaSession() {
     navigator.mediaSession.playbackState = 'none';
     navigator.mediaSession.setActionHandler('pause', null);
     navigator.mediaSession.setActionHandler('stop', null);
+    navigator.mediaSession.setActionHandler('previoustrack', null);
+    navigator.mediaSession.setActionHandler('nexttrack', null);
   } catch {
     // Ignore
   }
@@ -140,9 +170,7 @@ function stopCurrentMp3() {
   }
 }
 
-export function stopAudio() {
-  activeToken++;
-
+function flushWaiters() {
   if (rafId !== null) {
     cancelAnimationFrame(rafId);
     rafId = null;
@@ -155,9 +183,7 @@ export function stopAudio() {
     clearTimeout(pauseTimer);
     pauseTimer = null;
   }
-
   stopCurrentMp3();
-
   if (HAS_SPEECH) {
     try {
       window.speechSynthesis.cancel();
@@ -165,8 +191,6 @@ export function stopAudio() {
       // Ignore cancel errors
     }
   }
-
-  // Settle every pending promise cleanly so callers never hang.
   const waiters = [...cancelWaiters];
   cancelWaiters.clear();
   for (const settle of waiters) {
@@ -176,7 +200,11 @@ export function stopAudio() {
       // Ignore
     }
   }
+}
 
+export function stopAudio() {
+  activeToken++;
+  flushWaiters();
   clearMediaSession();
 }
 
@@ -280,17 +308,14 @@ export async function speakJa(text, { audioKey = '', rate = 1.0, voiceURI = '', 
     myToken = activeToken;
   }
 
-  // 1. Try pre-generated neural MP3 first (synchronously calling audio.play() inside user gesture)
   const mp3Url = resolveMp3Url(text, audioKey);
   if (mp3Url) {
     const mp3Res = await playMp3(mp3Url, { rate, token: myToken });
     if (mp3Res.ok || mp3Res.cancelled) {
       return { durationMs: mp3Res.durationMs, cancelled: mp3Res.cancelled, error: false };
     }
-    // If MP3 failed to load/play, gracefully fall through to speechSynthesis.
   }
 
-  // 2. Fallback: browser speechSynthesis
   if (!HAS_SPEECH || !text) {
     return {
       durationMs: Math.max(1200, (text || '').length * 140),
@@ -376,7 +401,8 @@ export async function speakJa(text, { audioKey = '', rate = 1.0, voiceURI = '', 
 }
 
 /**
- * Play a sequence of `{ text, audioKey }` (or plain strings) with a natural pause between them.
+ * Play a sequence of `{ text, audioKey }` (or plain strings) with pause gaps and
+ * MediaSession previous/next track jumping for headphones and Android notifications.
  */
 export async function playSequence(
   items,
@@ -385,26 +411,52 @@ export async function playSequence(
   stopAudio();
   const myToken = activeToken;
 
+  let i = 0;
+  let pendingJump = null;
+
+  const jumpTo = nextIdx => {
+    if (myToken !== activeToken) return;
+    pendingJump = Math.max(0, Math.min(items.length - 1, nextIdx));
+    flushWaiters();
+  };
+
   if (media) {
-    setMediaSession(media);
+    setMediaSession({
+      ...media,
+      onPrev: items.length > 1 ? () => jumpTo(i - 1) : null,
+      onNext: items.length > 1 ? () => jumpTo(i + 1) : null
+    });
   }
 
   let hadError = false;
 
-  for (let i = 0; i < items.length; i++) {
+  while (i < items.length) {
     if (myToken !== activeToken) return;
+    pendingJump = null;
     if (onIndex) onIndex(i);
     const entry = typeof items[i] === 'string' ? { text: items[i], audioKey: '' } : items[i];
     const res = await speakJa(entry.text, { audioKey: entry.audioKey || '', rate, voiceURI, token: myToken });
-    if (res.cancelled || myToken !== activeToken) return;
+
+    if (myToken !== activeToken) return;
+    if (pendingJump !== null) {
+      i = pendingJump;
+      continue;
+    }
+    if (res.cancelled) return;
     if (res.error) {
       hadError = true;
       break;
     }
     if (i < items.length - 1) {
       const ok = await waitMs(pauseMs, myToken);
-      if (!ok || myToken !== activeToken) return;
+      if (myToken !== activeToken) return;
+      if (pendingJump !== null) {
+        i = pendingJump;
+        continue;
+      }
+      if (!ok) return;
     }
+    i++;
   }
 
   if (myToken === activeToken) {
@@ -417,7 +469,6 @@ export async function playSequence(
  * Shadowing loop:
  * 1. Plays the Japanese line (`phase: 'listen'`)
  * 2. Runs a timed pause (`phase: 'speak'`, updating progress 0..1) so the user repeats it out loud
- *    (even if audio errored, still runs the speaking pause so the user can shadow from the text)
  * 3. Finishes (`phase: 'done'`)
  */
 export async function runShadowOnce(text, { audioKey = '', rate = 1.0, voiceURI = '', onPhase = null } = {}) {
@@ -467,4 +518,99 @@ export async function runShadowOnce(text, { audioKey = '', rate = 1.0, voiceURI 
   if (myToken === activeToken && onPhase) {
     onPhase({ phase: 'done', progress: 1, remaining: 0 });
   }
+}
+
+/* ---------- Offline Audio Caching Helpers (Phase C4) ---------- */
+
+export function getSceneAudioUrls(scene) {
+  if (!scene || !hasNeuralAudio()) return [];
+  const urls = new Set();
+  const addKey = key => {
+    if (audioManifest[key]) urls.add(audioManifest[key]);
+  };
+  const addBreakdowns = list => {
+    for (const bd of list || []) {
+      if (bd?.surface) addKey(audioKeys.textKey(bd.surface));
+    }
+  };
+
+  if (scene.mode === 'vibes') {
+    (scene.lines || []).forEach((line, idx) => {
+      addKey(audioKeys.lineKey(scene.id, idx));
+      addBreakdowns(line.breakdown);
+    });
+  } else if (scene.mode === 'speak') {
+    (scene.turns || []).forEach((turn, idx) => {
+      addKey(audioKeys.promptKey(scene.id, idx));
+      addBreakdowns(turn.promptBreakdown);
+      (turn.replies || []).forEach(rep => {
+        addKey(audioKeys.replyKey(scene.id, idx, rep.id));
+        addKey(audioKeys.textKey(toPlain(rep.jp)));
+        addBreakdowns(rep.breakdown);
+      });
+    });
+  }
+
+  return [...urls];
+}
+
+export function getAllAudioUrls() {
+  return [...new Set(Object.values(audioManifest))];
+}
+
+function absoluteUrl(rel) {
+  try {
+    return new URL(rel, window.location.href).href;
+  } catch {
+    return rel;
+  }
+}
+
+export async function isAllAudioCached() {
+  if (typeof caches === 'undefined') return false;
+  const urls = getAllAudioUrls();
+  if (!urls.length) return false;
+  try {
+    const cache = await caches.open(AUDIO_CACHE_NAME);
+    const keys = await cache.keys();
+    const cachedSet = new Set(keys.map(k => k.url));
+    return urls.every(rel => cachedSet.has(absoluteUrl(rel)));
+  } catch {
+    return false;
+  }
+}
+
+export async function prefetchAudioUrls(urls, { onProgress = null, concurrency = 4 } = {}) {
+  if (typeof caches === 'undefined' || !urls.length) {
+    return { cached: 0, failed: 0 };
+  }
+  const cache = await caches.open(AUDIO_CACHE_NAME);
+  let done = 0;
+  let failed = 0;
+  let cursor = 0;
+
+  const worker = async () => {
+    while (cursor < urls.length) {
+      const rel = urls[cursor++];
+      const abs = absoluteUrl(rel);
+      try {
+        const hit = await cache.match(abs);
+        if (!hit) {
+          const res = await fetch(new Request(abs, { mode: 'same-origin' }));
+          if (res.status === 200) {
+            await cache.put(abs, res);
+          } else {
+            failed++;
+          }
+        }
+      } catch {
+        failed++;
+      }
+      done++;
+      if (onProgress) onProgress(done / urls.length);
+    }
+  };
+
+  await Promise.all(Array.from({ length: Math.min(concurrency, urls.length) }, worker));
+  return { cached: done - failed, failed };
 }
