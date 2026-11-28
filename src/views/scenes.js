@@ -13,10 +13,15 @@ export function renderScenes(scenes, ui) {
     return true;
   });
 
+  // Vibes scenes available for continuous background radio under the current category filter
+  const radioScenes = scenes.filter(s => s.mode === 'vibes' && (cat === 'all' || s.category === cat));
+  const radioMins = radioScenes.reduce((sum, s) => sum + (Number(s.minutes) || 2), 0);
+  const catLabel = CATEGORIES.find(c => c.id === cat)?.label || 'All Vibes';
+
   return `
     <section class="page-head">
       <h1>Scenes</h1>
-      <p class="muted">Short 2–3 minute hits of real spoken Japanese. Jump into whatever sounds fun right now.</p>
+      <p class="muted">Short hits and 5-minute podcasts of real spoken Japanese. Jump into whatever sounds fun right now.</p>
     </section>
 
     <div class="filter-bar">
@@ -45,6 +50,43 @@ export function renderScenes(scenes, ui) {
           .join('')}
       </div>
     </div>
+
+    ${
+      radioScenes.length && mode !== 'speak'
+        ? `
+          <section class="radio-card${ui.isPlayingRadio ? ' is-playing' : ''}">
+            <div class="radio-info">
+              <span class="eyebrow">Background Radio · 🔁 Continuous Loop</span>
+              ${
+                ui.isPlayingRadio
+                  ? `
+                    <strong>Now playing: ${esc(ui.radioSceneTitle)}</strong>
+                    <span class="muted small">Line ${ui.radioLineNum} of ${ui.radioLineTotal} · Keeps playing with screen off</span>
+                  `
+                  : `
+                    <strong>Loop ${esc(catLabel)} audio (~${radioMins} min)</strong>
+                    <span class="muted small">Plays all ${radioScenes.length} listening episodes back-to-back in your headphones.</span>
+                  `
+              }
+            </div>
+            <div class="radio-actions">
+              ${
+                ui.isPlayingRadio
+                  ? `
+                    <button type="button" class="btn danger sm" data-act="stopAudio">■ Stop Radio</button>
+                    ${
+                      ui.radioSceneId
+                        ? `<button type="button" class="btn ghost sm" data-act="openScene" data-id="${esc(ui.radioSceneId)}">Open text →</button>`
+                        : ''
+                    }
+                  `
+                  : `<button type="button" class="btn primary sm" data-act="playRadio">🎧 Start Radio</button>`
+              }
+            </div>
+          </section>
+        `
+        : ''
+    }
 
     <div class="scene-list">
       ${

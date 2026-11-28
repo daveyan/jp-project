@@ -599,5 +599,796 @@
         ]
       }
     ]
+  },
+  {
+    "id": "vibes-watches-podcast-500k",
+    "mode": "vibes",
+    "category": "watches",
+    "vibeTag": "Watch Podcast",
+    "title": "¥500K Budget: Microbrands vs. Luxury",
+    "subtitle": "A relaxed 5-minute watch podcast debating Tokyo shops, finishing, sizing, and grails",
+    "minutes": 5,
+    "context": "Takumi and Haruto grab coffee after walking through Nakano Broadway and debate how they’d spend ¥500,000 on watches in Tokyo.",
+    "lines": [
+      {
+        "speaker": "Takumi",
+        "jp": "はい、{始|はじ}まりました！{今日|きょう}のテーマは「{予算|よさん}５０{万円|まんえん}あったら、{東京|とうきょう}でどの{時計|とけい}を{買|か}うか」です！",
+        "en": "Alright, we’re live! Today’s topic is: if you had a ¥500,000 budget, which watch would you buy in Tokyo?",
+        "breakdown": [
+          {
+            "surface": "予算５０万円",
+            "reading": "よさんごじゅうまんえん",
+            "meaning": "a budget of ¥500,000",
+            "nuance": "予算 (budget) is super practical in watch shops and everyday shopping."
+          }
+        ]
+      },
+      {
+        "speaker": "Haruto",
+        "jp": "うわ、これめっちゃ{悩|なや}むやつじゃん！５０{万円|まんえん}って、{一番|いちばん}{選択肢|せんたくし}が{広|ひろ}くて{面白|おもしろ}い{価格帯|かかくたい}なんだよね。",
+        "en": "Whoa, that’s a tough one! ¥500,000 is honestly the most interesting price bracket with the widest options.",
+        "breakdown": [
+          {
+            "surface": "選択肢",
+            "reading": "せんたくし",
+            "meaning": "options / choices",
+            "nuance": "Everyday word for comparing picks."
+          },
+          {
+            "surface": "価格帯",
+            "reading": "かかくたい",
+            "meaning": "price bracket / price range",
+            "nuance": "Used constantly in watch reviews and Japanese YouTube!"
+          }
+        ]
+      },
+      {
+        "speaker": "Takumi",
+        "jp": "そうなんだよ。マイクロブランドを２、３{本|ほん}{買|か}うのもアリだし、{中古|ちゅうこ}で{高級|こうきゅう}{時計|とけい}を１{本|ほん}{狙|ねら}うのもアリだし。",
+        "en": "Exactly. Grabbing two or three microbrands works, or aiming for one pre-owned luxury piece works too.",
+        "breakdown": [
+          {
+            "surface": "アリ",
+            "reading": "あり",
+            "meaning": "totally viable / a solid option",
+            "nuance": "Opposite is ナシ. Huge everyday spoken Japanese word!"
+          },
+          {
+            "surface": "中古",
+            "reading": "ちゅうこ",
+            "meaning": "pre-owned / secondhand",
+            "nuance": "Standard term in Nakano Broadway and Ginza watch shops."
+          }
+        ]
+      },
+      {
+        "speaker": "Haruto",
+        "jp": "じゃあ、タクミはどっち{派|は}？{複数|ふくすう}{本|ほん}いく？それとも１{本|ほん}{勝負|しょうぶ}？",
+        "en": "So which camp are you in, Takumi? Go for multiple pieces, or put it all on one?",
+        "breakdown": [
+          {
+            "surface": "どっち派",
+            "reading": "どっちは",
+            "meaning": "which camp / team are you on?",
+            "nuance": "Great podcast & conversation question (e.g. ブレス派 vs 革ベルト派)."
+          },
+          {
+            "surface": "１本勝負",
+            "reading": "いっぽんしょうぶ",
+            "meaning": "going all-in on one piece",
+            "nuance": "Watches are counted with 本 (ほん/ぽん/ぼん)!"
+          }
+        ]
+      },
+      {
+        "speaker": "Takumi",
+        "jp": "{俺|おれ}はね、{最近|さいきん}マイクロブランドのクオリティがヤバすぎるから、{半分|はんぶん}くらいはそっちに{使|つか}いたいんだよね。",
+        "en": "For me, microbrand quality has gotten so insane lately that I’d want to put about half toward those.",
+        "breakdown": [
+          {
+            "surface": "ヤバすぎる",
+            "reading": "やばすぎる",
+            "meaning": "way too crazy / insanely good",
+            "nuance": "Casual emphasis you hear in every Japanese YouTube review."
+          }
+        ]
+      },
+      {
+        "speaker": "Haruto",
+        "jp": "わかる！{昔|むかし}は「{安|やす}いだけ」みたいなイメージもあったけど、{今|いま}は{文字盤|もじばん}の{仕上|しあ}げとか{針|はり}の{造形|ぞうけい}、ほんと{侮|あなど}れないよね。",
+        "en": "I feel you! People used to think they were just cheap, but now their dial finishing and handset craftsmanship seriously can’t be underestimated.",
+        "breakdown": [
+          {
+            "surface": "仕上げ",
+            "reading": "しあげ",
+            "meaning": "finishing (polish/brushing)",
+            "nuance": "Core horology term—Grand Seiko fans talk about 仕上げ nonstop."
+          },
+          {
+            "surface": "侮れない",
+            "reading": "あなどれない",
+            "meaning": "can’t be underestimated / surprisingly legit",
+            "nuance": "Great expressive verb for something that punches above its weight."
+          }
+        ]
+      },
+      {
+        "speaker": "Takumi",
+        "jp": "そうそう！{特|とく}に{小|ちい}さめの３６ミリとか３８ミリのモデルが{多|おお}いのがうれしいんだよ。{日本人|にほんじん}の{腕|うで}にはそれくらいが{一番|いちばん}しっくりくるじゃん。",
+        "en": "Right! I especially love how many smaller 36mm and 38mm models they make. That size just sits best on slimmer wrists, doesn’t it?",
+        "breakdown": [
+          {
+            "surface": "小さめ",
+            "reading": "ちいさめ",
+            "meaning": "on the smaller side",
+            "nuance": "Adjective stem + め = 'slightly / on the ___ side' (薄め, 大きめ)."
+          },
+          {
+            "surface": "しっくりくる",
+            "reading": "しっくりくる",
+            "meaning": "feels just right / clicks on the wrist",
+            "nuance": "Natural way to talk about proportions and fit."
+          }
+        ]
+      },
+      {
+        "speaker": "Haruto",
+        "jp": "あー、{確|たし}かに！ケース{径|けい}だけじゃなくて、ラグからラグまでの{長|なが}さとか{厚|あつ}みもめっちゃ{大事|だいじ}だよね。",
+        "en": "Oh, for sure! Not just the case diameter, lug-to-lug length and thickness matter huge too.",
+        "breakdown": [
+          {
+            "surface": "確かに",
+            "reading": "たしかに",
+            "meaning": "True / Good point!",
+            "nuance": "One of the most natural agreement fillers in Japanese."
+          },
+          {
+            "surface": "厚み",
+            "reading": "あつみ",
+            "meaning": "thickness (case height)",
+            "nuance": "Pairs with 薄い (thin) and 分厚い (chunky)."
+          }
+        ]
+      },
+      {
+        "speaker": "Takumi",
+        "jp": "あとさ、マイクロブランドって{夜光|やこう}がバチバチに{光|ひか}るダイバーズとか、{遊|あそ}び{心|ごころ}のある{色|いろ}の{文字盤|もじばん}とか、{冒険|ぼうけん}してるのが{好|す}きなんだよね。",
+        "en": "Plus, I love how microbrands take risks—like divers with torch-bright lume or playful dial colors.",
+        "breakdown": [
+          {
+            "surface": "夜光",
+            "reading": "やこう",
+            "meaning": "lume (luminous paint)",
+            "nuance": "Standard watch term; ルミブライト is Seiko’s version."
+          },
+          {
+            "surface": "遊び心",
+            "reading": "あそびごころ",
+            "meaning": "playfulness / fun design spirit",
+            "nuance": "Lovely Japanese word for creative, non-stuffy design."
+          }
+        ]
+      },
+      {
+        "speaker": "Haruto",
+        "jp": "それめっちゃわかる！でも{俺|おれ}だったら、５０{万円|まんえん}あったら{中野|なかの}ブロードウェイに{直行|ちょっこう}して、１{本|ほん}ガツンと{行|い}っちゃうかもな。",
+        "en": "Totally get that! Though if it were me with ¥500K, I might head straight to Nakano Broadway and go big on one piece.",
+        "breakdown": [
+          {
+            "surface": "直行して",
+            "reading": "ちょっこうして",
+            "meaning": "heading straight to",
+            "nuance": "Energetic word for making a beeline somewhere."
+          },
+          {
+            "surface": "ガツンと",
+            "reading": "がつんと",
+            "meaning": "boldly / going big with impact",
+            "nuance": "Expressive onomatopoeia for making a bold move."
+          }
+        ]
+      },
+      {
+        "speaker": "Takumi",
+        "jp": "おっ、いいね！ハルトなら{具体|ぐたい}{的|てき}にどのへん{狙|ねら}うの？",
+        "en": "Ooh, nice! Specifically what kind of pieces would you hunt for, Haruto?",
+        "breakdown": [
+          {
+            "surface": "具体的に",
+            "reading": "ぐたいてきに",
+            "meaning": "specifically / concretely",
+            "nuance": "Great follow-up word in any discussion."
+          }
+        ]
+      },
+      {
+        "speaker": "Haruto",
+        "jp": "やっぱり{中古|ちゅうこ}のグランドセイコーかな！スプリングドライブの{秒針|びょうしん}がスーッと{滑|なめ}らかに{動|うご}くの、{一生|いっしょう}{見|み}てられるじゃん。",
+        "en": "Probably a pre-owned Grand Seiko! Watching that Spring Drive seconds hand glide smoothly—you could stare at it forever.",
+        "breakdown": [
+          {
+            "surface": "秒針",
+            "reading": "びょうしん",
+            "meaning": "seconds hand",
+            "nuance": "時針 (hour), 分針 (minute), 秒針 (seconds)."
+          },
+          {
+            "surface": "一生見てられる",
+            "reading": "いっしょうみてられる",
+            "meaning": "could stare at it forever",
+            "nuance": "Hyperbolic casual praise ('I could watch this my whole life!')."
+          }
+        ]
+      },
+      {
+        "speaker": "Takumi",
+        "jp": "うわ、それは{反則|はんそく}だわ！{雪白|ゆきしろ}とか{白樺|しらかば}とか、{実物|じつぶつ}{見|み}たら{本当|ほんとう}に{息|いき}をのむくらいきれいだもんね。",
+        "en": "Oof, that’s almost unfair! Seeing a Snowflake or White Birch in the metal really takes your breath away.",
+        "breakdown": [
+          {
+            "surface": "反則",
+            "reading": "はんそく",
+            "meaning": "foul / unfairly good",
+            "nuance": "Fun slang for something so good it feels like cheating."
+          },
+          {
+            "surface": "息をのむ",
+            "reading": "いきをのむ",
+            "meaning": "breathtaking (gasp in awe)",
+            "nuance": "Vivid native idiom for seeing something stunning."
+          }
+        ]
+      },
+      {
+        "speaker": "Haruto",
+        "jp": "でしょ？あとはチューダーのブラックベイ５８とか、オメガの{少|すこ}し{前|まえ}のアクアテラも、{状態|じょうたい}いいのが{見|み}つかればマジで{悩|なや}む。",
+        "en": "Right? Or a Tudor Black Bay 58, or a slightly older Omega Aqua Terra—if I spot a clean one, I’d seriously agonize over it.",
+        "breakdown": [
+          {
+            "surface": "少し前の",
+            "reading": "すこしまえの",
+            "meaning": "from a little while back / previous-gen",
+            "nuance": "Natural way to refer to older references."
+          }
+        ]
+      },
+      {
+        "speaker": "Takumi",
+        "jp": "でもさ、{中古|ちゅうこ}や{並行|へいこう}{輸入|ゆにゅう}で{買|か}うときって、オーバーホールの{時期|じき}とか{維持費|いじひ}も{気|き}にならない？",
+        "en": "Wait though—when buying pre-owned or grey market, don’t you worry about service intervals and upkeep costs?",
+        "breakdown": [
+          {
+            "surface": "並行輸入",
+            "reading": "へいこうゆにゅう",
+            "meaning": "parallel import / grey market",
+            "nuance": "Contrast with 正規店 (せいきてん, authorized dealer)."
+          },
+          {
+            "surface": "維持費",
+            "reading": "いじひ",
+            "meaning": "maintenance / upkeep cost",
+            "nuance": "Used for mechanical watches, cars, and gear."
+          }
+        ]
+      },
+      {
+        "speaker": "Haruto",
+        "jp": "そう！だから{俺|おれ}は{必|かなら}ず「オーバーホール{済|ず}みですか？」って{店員|てんいん}さんに{聞|き}くようにしてる。{保証書|ほしょうしょ}があるかもチェックするね。",
+        "en": "Totally! That’s why I always make sure to ask staff 'Has it been serviced?' and check whether it has the warranty card.",
+        "breakdown": [
+          {
+            "surface": "オーバーホール済み",
+            "reading": "おーばーほーるずみ",
+            "meaning": "already overhauled / freshly serviced",
+            "nuance": "〜済み (ずみ) = 'already completed'—super useful on Nakano price tags!"
+          }
+        ]
+      },
+      {
+        "speaker": "Takumi",
+        "jp": "それめっちゃ{賢|かしこ}いね！あと、{正規店|せいきてん}の{銀座|ぎんざ}ブティックでシャンパンとか{出|だ}してもらって{買|か}う{体験|たいけん}も、いつかはやってみたいよなあ。",
+        "en": "That’s super smart! Though getting served champagne and buying at an authorized Ginza boutique is an experience I want to try someday too.",
+        "breakdown": [
+          {
+            "surface": "正規店",
+            "reading": "せいきてん",
+            "meaning": "authorized dealer / official boutique",
+            "nuance": "Key term when comparing Ginza boutiques vs Nakano."
+          },
+          {
+            "surface": "いつかは",
+            "reading": "いつかは",
+            "meaning": "someday / eventually",
+            "nuance": "Wistful 'one of these days...' tone."
+          }
+        ]
+      },
+      {
+        "speaker": "Haruto",
+        "jp": "わかるわー。ていうか、{時計|とけい}って{買|か}った{後|あと}にベルト{交換|こうかん}して{遊|あそ}ぶのも{最高|さいこう}じゃない？",
+        "en": "I feel that. Speaking of which, swapping straps after you buy a watch is the best part too, right?",
+        "breakdown": [
+          {
+            "surface": "ベルト交換",
+            "reading": "べるとこうかん",
+            "meaning": "strap swap / changing straps",
+            "nuance": "Everyday watch-hobby phrase."
+          }
+        ]
+      },
+      {
+        "speaker": "Takumi",
+        "jp": "そう！{夏|なつ}はメタルブレスかラバーにして、{冬|ふゆ}は{革|かわ}ベルトに{変|か}えるだけで、{全然|ぜんぜん}{別|べつ}の{時計|とけい}みたいになるもんね。",
+        "en": "Yes! Wearing a metal bracelet or rubber in summer, then switching to leather in winter makes it feel like a totally different watch.",
+        "breakdown": [
+          {
+            "surface": "全然別の",
+            "reading": "ぜんぜんべつの",
+            "meaning": "a completely different",
+            "nuance": "Smooth everyday comparison phrase."
+          }
+        ]
+      },
+      {
+        "speaker": "Haruto",
+        "jp": "ラグ{幅|はば}が２０ミリの{時計|とけい}だと、ベルトが{使|つか}い{回|まわ}せてマジで{便利|べんり}なんだよな。",
+        "en": "When a watch has a 20mm lug width, you can share straps across your whole box—so convenient.",
+        "breakdown": [
+          {
+            "surface": "ラグ幅",
+            "reading": "らぐはば",
+            "meaning": "lug width",
+            "nuance": "Exact Japanese term for strap sizing (18mm, 20mm, etc.)."
+          },
+          {
+            "surface": "使い回せて",
+            "reading": "つかいまわせて",
+            "meaning": "can reuse / swap across items",
+            "nuance": "Great practical verb for versatile gear."
+          }
+        ]
+      },
+      {
+        "speaker": "Takumi",
+        "jp": "あとさ、{資産|しさん}{価値|かち}とかリセールばっかり{気|き}にする{人|ひと}もいるけど、{結局|けっきょく}{自分|じぶん}が{腕|うで}を{見|み}てニヤけられるかどうかが{一番|いちばん}だよね。",
+        "en": "Also, some people only care about resale value, but at the end of the day what matters most is whether looking at your wrist makes you grin.",
+        "breakdown": [
+          {
+            "surface": "資産価値",
+            "reading": "しさんかち",
+            "meaning": "asset / resale value",
+            "nuance": "Very common topic in Japanese luxury watch discussions."
+          },
+          {
+            "surface": "結局",
+            "reading": "けっきょく",
+            "meaning": "in the end / ultimately",
+            "nuance": "High-frequency conversational wrap-up word."
+          },
+          {
+            "surface": "ニヤけられる",
+            "reading": "にやけられる",
+            "meaning": "can grin to yourself",
+            "nuance": "Playful, authentic collector feeling!"
+          }
+        ]
+      },
+      {
+        "speaker": "Haruto",
+        "jp": "それな！{高|たか}くても{安|やす}くても、{時間|じかん}を{確認|かくにん}するたびにテンション{上|あ}がる{時計|とけい}が{正解|せいかい}だよ。",
+        "en": "Facts! Expensive or affordable, whichever watch lifts your mood every time you check the time is the right answer.",
+        "breakdown": [
+          {
+            "surface": "テンション上がる",
+            "reading": "てんしょんあがる",
+            "meaning": "gets you hyped / lifts your mood",
+            "nuance": "Note: in Japanese, テンション means mood/energy level, not stress!"
+          },
+          {
+            "surface": "正解",
+            "reading": "せいかい",
+            "meaning": "the right call / winning choice",
+            "nuance": "Often used casually for 'that’s the way to go.'"
+          }
+        ]
+      },
+      {
+        "speaker": "Takumi",
+        "jp": "よし、じゃあ{今度|こんど}また{中野|なかの}と{銀座|ぎんざ}{両方|りょうほう}{巡|めぐ}って、お{互|たが}いの「{今|いま}{一番|いちばん}{欲|ほ}しい１{本|ほん}」を{探|さが}しに{行|い}こうぜ！",
+        "en": "Alright, let’s hit both Nakano and Ginza again soon and hunt for our current #1 wish-list piece!",
+        "breakdown": [
+          {
+            "surface": "お互いの",
+            "reading": "おたがいの",
+            "meaning": "each other’s",
+            "nuance": "Warm, friendly way to include both people."
+          }
+        ]
+      },
+      {
+        "speaker": "Haruto",
+        "jp": "{財布|さいふ}の{紐|ひも}、しっかり{締|し}めていかないとヤバいね！また{次回|じかい}！",
+        "en": "We better keep our wallet strings tied tight or we’re in trouble! See you next episode!",
+        "breakdown": [
+          {
+            "surface": "財布の紐",
+            "reading": "さいふのひも",
+            "meaning": "purse strings / budget discipline",
+            "nuance": "Classic idiom: 財布の紐が緩む = loosening the purse strings!"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "vibes-vtuber-zatsudan-deep",
+    "mode": "vibes",
+    "category": "vtuber",
+    "vibeTag": "Zatsudan Podcast",
+    "title": "Late-Night Collab: Food, Sleep & Rabbit Holes",
+    "subtitle": "A 5-minute casual chatting collab packed with real spoken rhythm and Tokyo talk",
+    "minutes": 5,
+    "context": "Mika and Sora hop on a midnight chatting stream to unwind—drifting from ruined sleep schedules to solo ramen runs and hobby rabbit holes.",
+    "lines": [
+      {
+        "speaker": "Mika",
+        "jp": "こんばんはー！{今日|きょう}はソラちゃんと、ゆるーく{深夜|しんや}{雑談|ざつだん}やっていきまーす！",
+        "en": "Good evening! Today Sora and I are doing a super chill late-night chatting stream!",
+        "breakdown": [
+          {
+            "surface": "ゆるーく",
+            "reading": "ゆるーく",
+            "meaning": "chill / loosely / laid-back",
+            "nuance": "From ゆるい—classic zatsudan opener."
+          },
+          {
+            "surface": "深夜雑談",
+            "reading": "しんやざつだん",
+            "meaning": "late-night chatting stream",
+            "nuance": "雑談 (ざつだん) is the standard Japanese word for chatting/just-chatting streams."
+          }
+        ]
+      },
+      {
+        "speaker": "Sora",
+        "jp": "お{邪魔|じゃま}しまーす！ていうかミカ、もう{深夜|しんや}１{時|じ}だけど、{生活|せいかつ}リズム{大丈夫|だいじょうぶ}なの？",
+        "en": "Thanks for having me! Wait Mika, it’s already 1 AM—is your sleep schedule okay?",
+        "breakdown": [
+          {
+            "surface": "お邪魔しまーす",
+            "reading": "おじゃまします",
+            "meaning": "excuse me for intruding / thanks for having me",
+            "nuance": "Used both entering someone’s home and joining someone’s collab stream!"
+          },
+          {
+            "surface": "生活リズム",
+            "reading": "せいかつりずむ",
+            "meaning": "daily rhythm / sleep schedule",
+            "nuance": "Huge topic in late-night streams and everyday life."
+          }
+        ]
+      },
+      {
+        "speaker": "Mika",
+        "jp": "いや、もう{完全|かんぜん}に{昼夜|ちゅうや}{逆転|ぎゃくてん}してるんだよね。{昨日|きのう}なんて{昼|ひる}の２{時|じ}に{起|お}きちゃったもん。",
+        "en": "Nah, my days and nights are completely flipped. Yesterday I literally woke up at 2 in the afternoon.",
+        "breakdown": [
+          {
+            "surface": "昼夜逆転",
+            "reading": "ちゅうやぎゃくてん",
+            "meaning": "day and night flipped (nocturnal schedule)",
+            "nuance": "Heard constantly on Hololive and JP streams!"
+          },
+          {
+            "surface": "起きちゃったもん",
+            "reading": "おきちゃったもん",
+            "meaning": "ended up waking up, you know...",
+            "nuance": "Trailing もん adds a playful, slightly sheepish tone."
+          }
+        ]
+      },
+      {
+        "speaker": "Sora",
+        "jp": "うわ、わかるわー！{夜中|よなか}ってなんであんなに{元気|げんき}になるんだろうね。{静|しず}かだから{集中|しゅうちゅう}できるっていうか。",
+        "en": "Ugh, I feel that! Why do we suddenly get so much energy in the middle of the night? It’s like, because it’s quiet you can focus.",
+        "breakdown": [
+          {
+            "surface": "なんであんなに",
+            "reading": "なんであんなに",
+            "meaning": "why so much / why like that",
+            "nuance": "Super natural casual phrasing for 'why on earth is it so...?'"
+          }
+        ]
+      },
+      {
+        "speaker": "Mika",
+        "jp": "そうなんだよ！それでさ、{夜中|よなか}にお{腹|なか}すいてくるのが{一番|いちばん}ヤバいんだよね。さっきまでラーメンの{動画|どうが}{見|み}ちゃってて。",
+        "en": "Right! And getting hungry in the middle of the night is the most dangerous part. I was watching ramen videos until a minute ago.",
+        "breakdown": [
+          {
+            "surface": "見ちゃってて",
+            "reading": "みちゃってて",
+            "meaning": "had ended up watching...",
+            "nuance": "Double casual contraction (見てしまっていて → 見ちゃってて)—pure spoken fluency."
+          }
+        ]
+      },
+      {
+        "speaker": "Sora",
+        "jp": "それ{完全|かんぜん}に{飯|めし}テロじゃん！{今|いま}{聞|き}いただけで{私|わたし}までお{腹|なか}すいてきたんだけど！",
+        "en": "That’s straight-up food terrorism! Just hearing about it made ME hungry too!",
+        "breakdown": [
+          {
+            "surface": "飯テロ",
+            "reading": "めしてろ",
+            "meaning": "food porn / making people hungry late at night",
+            "nuance": "Literally 'food terrorism'—massive Japanese internet & everyday slang!"
+          }
+        ]
+      },
+      {
+        "speaker": "Mika",
+        "jp": "ごめんごめん！でも{東京|とうきょう}って、{夜遅|よるおそ}くまで{開|あ}いてるおいしいお{店|みせ}{多|おお}いから{誘惑|ゆうわく}がすごいよね。",
+        "en": "Sorry, sorry! But Tokyo has so many great spots open late at night, the temptation is unreal.",
+        "breakdown": [
+          {
+            "surface": "誘惑",
+            "reading": "ゆうわく",
+            "meaning": "temptation",
+            "nuance": "Useful for food, shopping, and watch hunting alike!"
+          }
+        ]
+      },
+      {
+        "speaker": "Sora",
+        "jp": "ほんとそれ！{私|わたし}、{最近|さいきん}{一人飯|ひとりめし}にハマってて、カウンター{席|せき}だけの{小|ちい}さいお{店|みせ}にふらっと{入|はい}るのが{好|す}きなんだよね。",
+        "en": "So true! Lately I’ve been into solo dining—I love wandering into tiny counter-only places on a whim.",
+        "breakdown": [
+          {
+            "surface": "一人飯",
+            "reading": "ひとりめし",
+            "meaning": "solo dining / eating out alone",
+            "nuance": "Super common and totally normal in Japan!"
+          },
+          {
+            "surface": "ふらっと",
+            "reading": "ふらっと",
+            "meaning": "casually / on a whim",
+            "nuance": "Describes dropping into a place with no strict plan."
+          }
+        ]
+      },
+      {
+        "speaker": "Mika",
+        "jp": "えっ、かっこいい！{最初|さいしょ}ちょっと{勇気|ゆうき}いらない？{常連|じょうれん}さんばっかりだったらどうしよう、みたいな。",
+        "en": "Whoa, that’s awesome! Doesn’t it take a bit of courage at first? Like, 'what if it’s all regulars?'",
+        "breakdown": [
+          {
+            "surface": "勇気いらない",
+            "reading": "ゆうきいらない",
+            "meaning": "doesn’t it take courage?",
+            "nuance": "いる (要る) = 'to need'."
+          },
+          {
+            "surface": "常連さん",
+            "reading": "じょうれんさん",
+            "meaning": "regular customers",
+            "nuance": "Knowing this word helps you talk about local izakayas and cafés."
+          }
+        ]
+      },
+      {
+        "speaker": "Sora",
+        "jp": "{最初|さいしょ}は{緊張|きんちょう}するけど、{入|はい}っちゃえば{意外|いがい}と{気|き}さくな{人|ひと}が{多|おお}くてさ。「おすすめどれですか？」って{聞|き}くと{大体|だいたい}{仲良|なかよ}くなれるよ。",
+        "en": "You’re nervous at first, but once you walk in people are surprisingly friendly. Asking 'What do you recommend?' pretty much always breaks the ice.",
+        "breakdown": [
+          {
+            "surface": "意外と",
+            "reading": "いがいと",
+            "meaning": "surprisingly / more than expected",
+            "nuance": "High-frequency everyday conversational word."
+          },
+          {
+            "surface": "気さくな人",
+            "reading": "きさくなひと",
+            "meaning": "easygoing, friendly person",
+            "nuance": "Lovely compliment for warm locals and bartenders."
+          }
+        ]
+      },
+      {
+        "speaker": "Mika",
+        "jp": "なるほどねー！それ、{今度|こんど}{使|つか}ってみよう。てかソラちゃん、{東京|とうきょう}で{一番|いちばん}{歩|ある}いてて{楽|たの}しい{街|まち}ってどこ？",
+        "en": "Ooh, good tip! I’ll try using that next time. Wait Sora, what’s your favorite neighborhood in Tokyo just to walk around?",
+        "breakdown": [
+          {
+            "surface": "なるほどね",
+            "reading": "なるほどね",
+            "meaning": "Oh, I see! / Makes sense!",
+            "nuance": "Essential aizuchi (active listening) response."
+          }
+        ]
+      },
+      {
+        "speaker": "Sora",
+        "jp": "うーん、{下北沢|しもきたざわ}か{中野|なかの}かな！{路地|ろじ}{裏|うら}に{変|へん}なカフェとか{専門|せんもん}{店|てん}があって、{歩|ある}いてるだけで{発見|はっけん}があるんだよね。",
+        "en": "Hmm, probably Shimokitazawa or Nakano! The back alleys have quirky cafés and specialty shops, so you discover stuff just walking around.",
+        "breakdown": [
+          {
+            "surface": "路地裏",
+            "reading": "ろじうら",
+            "meaning": "back alleys / side streets",
+            "nuance": "Where the best Tokyo cafés and izakayas hide."
+          },
+          {
+            "surface": "専門店",
+            "reading": "せんもんてん",
+            "meaning": "specialty shop",
+            "nuance": "Covers watch shops, coffee roasters, ramen—everything."
+          }
+        ]
+      },
+      {
+        "speaker": "Mika",
+        "jp": "わかるー！{私|わたし}、{興味|きょうみ}あるお{店|みせ}{見|み}つけると、{気|き}づいたら１{時間|じかん}くらい{居座|いすわ}っちゃうタイプなんだよね。",
+        "en": "Totally! Once I find a shop I’m into, I’m the type who ends up hanging out there for an hour without realizing it.",
+        "breakdown": [
+          {
+            "surface": "居座っちゃう",
+            "reading": "いすわっちゃう",
+            "meaning": "end up staying way longer than planned",
+            "nuance": "Playful verb for getting glued to a cozy spot."
+          }
+        ]
+      },
+      {
+        "speaker": "Sora",
+        "jp": "あはは、{完全|かんぜん}にオタク{気質|きしつ}だよね。{好|す}きなことになると{語|かた}り{出|だ}して{止|と}まらなくなるやつ！",
+        "en": "Haha, total nerd energy. The kind where once your favorite topic comes up, you can’t stop talking about it!",
+        "breakdown": [
+          {
+            "surface": "オタク気質",
+            "reading": "おたくきしつ",
+            "meaning": "enthusiast / obsessive-hobbyist streak",
+            "nuance": "Affectionate way to describe geeking out deeply on any hobby."
+          },
+          {
+            "surface": "語り出して",
+            "reading": "かたりだして",
+            "meaning": "start talking passionately about",
+            "nuance": "語る = talk in depth about something you love."
+          }
+        ]
+      },
+      {
+        "speaker": "Mika",
+        "jp": "いや{本当|ほんとう}にそう！でもさ、{誰|だれ}かが{自分|じぶん}の{好|す}きなものを{楽|たの}しそうに{話|はな}してるの{聞|き}くのって、こっちまで{楽|たの}しくならない？",
+        "en": "Seriously though! Don’t you think listening to someone happily talk about what they love makes it fun for you too?",
+        "breakdown": [
+          {
+            "surface": "こっちまで",
+            "reading": "こっちまで",
+            "meaning": "even on my end / makes me feel it too",
+            "nuance": "Warm, empathetic conversational expression."
+          }
+        ]
+      },
+      {
+        "speaker": "Sora",
+        "jp": "めっちゃわかる！{最初|さいしょ}は{全然|ぜんぜん}{知|し}らなかったジャンルでも、{友達|ともだち}に{熱弁|ねつべん}されて{気|き}づいたら{沼|ぬま}ってるパターンね。",
+        "en": "So true! Even with a genre you knew nothing about, a friend pitches it passionately and next thing you know you’re down the rabbit hole.",
+        "breakdown": [
+          {
+            "surface": "熱弁されて",
+            "reading": "ねつべんされて",
+            "meaning": "getting pitched passionately",
+            "nuance": "熱弁 = enthusiastic speech/rant about something you love."
+          }
+        ]
+      },
+      {
+        "speaker": "Mika",
+        "jp": "あー、コメント{欄|らん}でも「それ{分|わ}かりすぎる！」って{来|き}てるよ！みんな{何|なに}かの{沼|ぬま}にハマってるんだね。",
+        "en": "Oh, chat is saying 'I relate to that way too hard!' too! Everyone’s deep in some rabbit hole, huh.",
+        "breakdown": [
+          {
+            "surface": "コメント欄",
+            "reading": "こめんとらん",
+            "meaning": "comment section / stream chat",
+            "nuance": "Heard in almost every Japanese stream and video."
+          },
+          {
+            "surface": "分かりすぎる",
+            "reading": "わかりすぎる",
+            "meaning": "relate WAY too hard",
+            "nuance": "Casual stream/SNS intensifier."
+          }
+        ]
+      },
+      {
+        "speaker": "Sora",
+        "jp": "いや、{人生|じんせい}{沼|ぬま}があった{方|ほう}が{絶対|ぜったい}{楽|たの}しいって！{毎日|まいにち}ちょっとずつ{詳|くわ}しくなっていくの、ワクワクするじゃん。",
+        "en": "Hey, life is definitely more fun when you have a rabbit hole! Getting a little more knowledgeable every day is exciting, right?",
+        "breakdown": [
+          {
+            "surface": "詳しくなっていく",
+            "reading": "くわしくなっていく",
+            "meaning": "gradually becoming more knowledgeable",
+            "nuance": "詳しい (くわしい) = knowledgeable about a topic."
+          },
+          {
+            "surface": "ワクワクする",
+            "reading": "わくわくする",
+            "meaning": "to feel excited / hyped",
+            "nuance": "Classic positive onomatopoeia."
+          }
+        ]
+      },
+      {
+        "speaker": "Mika",
+        "jp": "{名言|めいげん}{出|で}た！ちょっと{今|いま}の{切|き}り{抜|ぬ}き{案件|あんけん}じゃない？",
+        "en": "Quote of the night! Wait, isn’t that clip-worthy material right there?",
+        "breakdown": [
+          {
+            "surface": "切り抜き案件",
+            "reading": "きりぬきあんけん",
+            "meaning": "clip-worthy moment",
+            "nuance": "Peak VTuber stream slang: 切り抜き (clip) + 案件 (certified case/material)!"
+          }
+        ]
+      },
+      {
+        "speaker": "Sora",
+        "jp": "やめてよー、{照|て}れるじゃん！あ、でも{本当|ほんとう}にそろそろお{水|みず}{飲|の}んで{寝|ね}る{準備|じゅんび}しないと。",
+        "en": "Stop it, you’re making me blush! Oh, seriously though, I should drink some water and get ready for bed soon.",
+        "breakdown": [
+          {
+            "surface": "照れるじゃん",
+            "reading": "てれるじゃん",
+            "meaning": "that’s embarrassing / makes me blush!",
+            "nuance": "Warm, playful reaction to a compliment."
+          }
+        ]
+      },
+      {
+        "speaker": "Mika",
+        "jp": "だね！{今度|こんど}は{昼間|ひるま}にちゃんと{起|お}きて、おいしいコーヒー{飲|の}みながら{散歩|さんぽ}しようね。",
+        "en": "For sure! Next time let’s actually wake up during the day and go for a walk with some good coffee.",
+        "breakdown": [
+          {
+            "surface": "昼間に",
+            "reading": "ひるまに",
+            "meaning": "during the daytime",
+            "nuance": "Contrast with 深夜 (late night) and 夜中 (middle of the night)."
+          }
+        ]
+      },
+      {
+        "speaker": "Sora",
+        "jp": "{約束|やくそく}だよ！じゃあ{聞|き}いてくれたみんなも、{今日|きょう}もお{疲|つか}れさま！",
+        "en": "It’s a promise! Alright, to everyone who listened in—great work today too!",
+        "breakdown": [
+          {
+            "surface": "お疲れさま",
+            "reading": "おつかれさま",
+            "meaning": "great job today / thanks for hanging out",
+            "nuance": "The warmest everyday Japanese sign-off."
+          }
+        ]
+      },
+      {
+        "speaker": "Mika",
+        "jp": "おやすみなさーい！また{次|つぎ}の{配信|はいしん}でね！バイバーイ！",
+        "en": "Good niiight! See you on the next stream! Bye-bye!",
+        "breakdown": [
+          {
+            "surface": "次の配信でね",
+            "reading": "つぎのはいしんでね",
+            "meaning": "see you at the next stream!",
+            "nuance": "Classic cozy stream outro."
+          }
+        ]
+      }
+    ]
   }
 ]

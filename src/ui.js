@@ -15,6 +15,12 @@ export const ui = {
   activeTokenKey: null,
   isPlayingFull: false,
   playingLineIdx: -1,
+  vibesLoop: false,
+  isPlayingRadio: false,
+  radioSceneId: null,
+  radioSceneTitle: '',
+  radioLineNum: 0,
+  radioLineTotal: 0,
   isShufflingVault: false,
   playingVaultIdx: -1,
   shadow: null, // { targetKey, phase: 'listen' | 'speak' | 'done', progress, remaining }
@@ -82,6 +88,11 @@ export function clearPlaybackState() {
   stopAudio();
   ui.isPlayingFull = false;
   ui.playingLineIdx = -1;
+  ui.isPlayingRadio = false;
+  ui.radioSceneId = null;
+  ui.radioSceneTitle = '';
+  ui.radioLineNum = 0;
+  ui.radioLineTotal = 0;
   ui.isShufflingVault = false;
   ui.playingVaultIdx = -1;
   ui.shadow = null;

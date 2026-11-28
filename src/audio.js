@@ -401,40 +401,70 @@ export async function speakJa(text, { audioKey = '', rate = 1.0, voiceURI = '', 
 }
 
 /**
- * Play a sequence of `{ text, audioKey }` (or plain strings) with pause gaps and
- * MediaSession previous/next track jumping for headphones and Android notifications.
+ * Play a sequence of `{ text, audioKey, pauseAfterMs?, mediaTitle?, mediaArtist? }` (or plain strings)
+ * with optional live looping and MediaSession previous/next track jumping.
  */
 export async function playSequence(
   items,
-  { rate = 1.0, voiceURI = '', pauseMs = 420, media = null, onIndex = null, onDone = null } = {}
+  {
+    rate = 1.0,
+    voiceURI = '',
+    pauseMs = 420,
+    loopPauseMs = 1300,
+    shouldLoop = false,
+    media = null,
+    onIndex = null,
+    onDone = null
+  } = {}
 ) {
   stopAudio();
   const myToken = activeToken;
+  if (!items.length) {
+    if (onDone) onDone({ cancelled: false, error: false });
+    return;
+  }
+
+  const isLooping = () => (typeof shouldLoop === 'function' ? Boolean(shouldLoop()) : Boolean(shouldLoop));
 
   let i = 0;
   let pendingJump = null;
 
-  const jumpTo = nextIdx => {
+  const jumpTo = delta => {
     if (myToken !== activeToken) return;
-    pendingJump = Math.max(0, Math.min(items.length - 1, nextIdx));
+    if (isLooping()) {
+      pendingJump = (i + delta + items.length) % items.length;
+    } else {
+      pendingJump = Math.max(0, Math.min(items.length - 1, i + delta));
+    }
     flushWaiters();
   };
 
-  if (media) {
+  const applyMediaFor = entry => {
+    if (!media) return;
     setMediaSession({
       ...media,
-      onPrev: items.length > 1 ? () => jumpTo(i - 1) : null,
-      onNext: items.length > 1 ? () => jumpTo(i + 1) : null
+      title: entry?.mediaTitle || media.title,
+      artist: entry?.mediaArtist || media.artist,
+      onPrev: items.length > 1 ? () => jumpTo(-1) : null,
+      onNext: items.length > 1 ? () => jumpTo(1) : null
     });
-  }
+  };
 
   let hadError = false;
+  let lastMediaTitle = null;
 
   while (i < items.length) {
     if (myToken !== activeToken) return;
     pendingJump = null;
     if (onIndex) onIndex(i);
     const entry = typeof items[i] === 'string' ? { text: items[i], audioKey: '' } : items[i];
+
+    const nextTitle = entry.mediaTitle || media?.title || '';
+    if (media && nextTitle !== lastMediaTitle) {
+      lastMediaTitle = nextTitle;
+      applyMediaFor(entry);
+    }
+
     const res = await speakJa(entry.text, { audioKey: entry.audioKey || '', rate, voiceURI, token: myToken });
 
     if (myToken !== activeToken) return;
@@ -447,8 +477,11 @@ export async function playSequence(
       hadError = true;
       break;
     }
-    if (i < items.length - 1) {
-      const ok = await waitMs(pauseMs, myToken);
+
+    const atEnd = i === items.length - 1;
+    if (!atEnd || isLooping()) {
+      const gap = atEnd ? loopPauseMs : entry.pauseAfterMs ?? pauseMs;
+      const ok = await waitMs(gap, myToken);
       if (myToken !== activeToken) return;
       if (pendingJump !== null) {
         i = pendingJump;
@@ -456,7 +489,12 @@ export async function playSequence(
       }
       if (!ok) return;
     }
-    i++;
+
+    if (atEnd && isLooping()) {
+      i = 0;
+    } else {
+      i++;
+    }
   }
 
   if (myToken === activeToken) {

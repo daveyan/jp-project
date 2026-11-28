@@ -37,6 +37,9 @@ export function renderVibes(scene, ui, nextScene) {
             ? `<button type="button" class="btn danger sm" data-act="stopAudio">■ Stop Listening</button>`
             : `<button type="button" class="btn primary sm" data-act="playFullVibes">▶ Listen by Vibes (Full Scene)</button>`
         }
+        <button type="button" class="chip sm${ui.vibesLoop ? ' is-on' : ''}" data-act="toggleVibesLoop" aria-pressed="${ui.vibesLoop}">
+          🔁 Loop${ui.vibesLoop ? ' On' : ''}
+        </button>
         <button type="button" class="btn sm" data-act="vibesToggleAll">
           ${allRevealed ? 'Hide Japanese (Re-test ear)' : 'Reveal all lines'}
         </button>

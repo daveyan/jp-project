@@ -248,7 +248,7 @@ function prefetchSceneAudio(scene) {
 
 function maybeShowUpdateToast() {
   if (!waitingSw) return;
-  if (ui.isPlayingFull || ui.isShufflingVault) {
+  if (ui.isPlayingFull || ui.isPlayingRadio || ui.isShufflingVault) {
     // Never interrupt active audio playback; wait for onDone.
     ui.updateWaiting = true;
     return;
@@ -665,7 +665,76 @@ const ACTIONS = {
     );
   },
 
-  /* ---- Mode 1: Vibes ---- */
+  /* ---- Mode 1: Vibes & Background Radio ---- */
+  toggleVibesLoop: () => {
+    ui.vibesLoop = !ui.vibesLoop;
+    render();
+  },
+  playRadio: () => {
+    const cat = ui.categoryFilter || 'all';
+    const radioScenes = SCENES.filter(s => s.mode === 'vibes' && (cat === 'all' || s.category === cat));
+    if (!radioScenes.length) return;
+
+    const queue = [];
+    for (const s of radioScenes) {
+      s.lines.forEach((line, idx) => {
+        queue.push({
+          text: toPlain(line.jp),
+          audioKey: audioKeys.lineKey(s.id, idx),
+          pauseAfterMs: idx === s.lines.length - 1 ? 1500 : 420,
+          mediaTitle: s.title,
+          mediaArtist: `${s.vibeTag} · Radio`,
+          sceneId: s.id,
+          sceneTitle: s.title,
+          lineNum: idx + 1,
+          lineTotal: s.lines.length
+        });
+      });
+    }
+
+    const { rate, voiceURI } = getState().settings;
+    clearPlaybackState();
+    ui.isPlayingRadio = true;
+    ui.radioSceneId = queue[0].sceneId;
+    ui.radioSceneTitle = queue[0].sceneTitle;
+    ui.radioLineNum = 1;
+    ui.radioLineTotal = queue[0].lineTotal;
+    render();
+
+    playSequence(queue, {
+      rate,
+      voiceURI,
+      pauseMs: 420,
+      loopPauseMs: 1500,
+      shouldLoop: true,
+      media: {
+        title: queue[0].sceneTitle,
+        artist: `${radioScenes[0].vibeTag} · Radio`,
+        onStop: () => {
+          clearPlaybackState();
+          render();
+          if (ui.updateWaiting) maybeShowUpdateToast();
+        }
+      },
+      onIndex: qIdx => {
+        const cur = queue[qIdx];
+        if (!cur) return;
+        ui.radioSceneId = cur.sceneId;
+        ui.radioSceneTitle = cur.sceneTitle;
+        ui.radioLineNum = cur.lineNum;
+        ui.radioLineTotal = cur.lineTotal;
+        if (ui.view === 'scenes') render();
+      },
+      onDone: ({ error } = {}) => {
+        ui.isPlayingRadio = false;
+        ui.radioSceneId = null;
+        ui.radioSceneTitle = '';
+        if (error) showToast('Audio playback unavailable');
+        render();
+        if (ui.updateWaiting) maybeShowUpdateToast();
+      }
+    });
+  },
   playFullVibes: () => {
     const scene = getCurrentScene();
     if (!scene || scene.mode !== 'vibes') return;
@@ -678,6 +747,8 @@ const ACTIONS = {
       rate,
       voiceURI,
       pauseMs: 420,
+      loopPauseMs: 1300,
+      shouldLoop: () => ui.vibesLoop,
       media: {
         title: scene.title,
         artist: `${scene.vibeTag} · PeraPera`,
@@ -876,7 +947,7 @@ document.addEventListener('keydown', event => {
     if (ui.activeTokenKey) {
       ui.activeTokenKey = null;
       render();
-    } else if (ui.isPlayingFull || ui.playingLineIdx !== -1 || ui.shadow || ui.isShufflingVault) {
+    } else if (ui.isPlayingFull || ui.isPlayingRadio || ui.playingLineIdx !== -1 || ui.shadow || ui.isShufflingVault) {
       clearPlaybackState();
       render();
       if (ui.updateWaiting) maybeShowUpdateToast();

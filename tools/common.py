@@ -13,6 +13,8 @@ SPEAKER_VOICES = {
     'Kenji': ('ja-JP-KeitaNeural', '+0Hz'),
     'Yuki': ('ja-JP-NanamiNeural', '+2Hz'),
     'Streamer': ('ja-JP-NanamiNeural', '+6Hz'),
+    'Mika': ('ja-JP-NanamiNeural', '+5Hz'),
+    'Sora': ('ja-JP-NanamiNeural', '-4Hz'),
     'Takumi': ('ja-JP-KeitaNeural', '+3Hz'),
     'Haruto': ('ja-JP-KeitaNeural', '-5Hz'),
     'Counter Regular': ('ja-JP-KeitaNeural', '-4Hz'),
