@@ -248,7 +248,7 @@ export function pickTodaysScene(scenes) {
   const shortPool = scenes.filter(s => (Number(s.minutes) || 2) <= 3);
   const candidates = shortPool.length ? shortPool : scenes;
   const targetLevel = state.settings.level || 'N4';
-  const catRank = { japan: 0, watches: 1, vtuber: 2 };
+  const catRank = { japan: 0, watches: 1, core: 2 };
 
   const sorted = [...candidates].sort((a, b) => {
     const la = levelDistanceRank(a.level, targetLevel);

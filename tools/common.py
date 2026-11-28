@@ -6,13 +6,12 @@ import re
 KANJI_RE = re.compile(r'[\u3400-\u4dbf\u4e00-\u9fff々]')
 RUBY_RE = re.compile(r'\{([^|{}]+)\|([^|{}]+)\}')
 
-ALLOWED_CATEGORIES = {'japan', 'watches', 'vtuber'}
+ALLOWED_CATEGORIES = {'japan', 'watches', 'core'}
 
 # Speaker -> (edge-tts voice, pitch adjustment)
 SPEAKER_VOICES = {
     'Kenji': ('ja-JP-KeitaNeural', '+0Hz'),
     'Yuki': ('ja-JP-NanamiNeural', '+2Hz'),
-    'Streamer': ('ja-JP-NanamiNeural', '+6Hz'),
     'Mika': ('ja-JP-NanamiNeural', '+5Hz'),
     'Sora': ('ja-JP-NanamiNeural', '-4Hz'),
     'Takumi': ('ja-JP-KeitaNeural', '+3Hz'),
@@ -21,11 +20,13 @@ SPEAKER_VOICES = {
     'Person in Line': ('ja-JP-KeitaNeural', '-4Hz'),
     'Boutique Staff': ('ja-JP-NanamiNeural', '+0Hz'),
     'Watch Collector': ('ja-JP-KeitaNeural', '-2Hz'),
+    'Watch Friend': ('ja-JP-KeitaNeural', '+3Hz'),
+    'Vintage Dealer': ('ja-JP-KeitaNeural', '-4Hz'),
     'Barista': ('ja-JP-KeitaNeural', '+2Hz'),
-    'Fellow Fan': ('ja-JP-NanamiNeural', '+4Hz'),
-    # Role labels that reuse existing voices (same voice+pitch keeps audio hashes unchanged)
     'Shop Staff': ('ja-JP-NanamiNeural', '+0Hz'),
     'Hotel Staff': ('ja-JP-NanamiNeural', '+0Hz'),
+    'Station Staff': ('ja-JP-NanamiNeural', '-2Hz'),
+    'Pharmacy Staff': ('ja-JP-NanamiNeural', '+2Hz'),
     'Server': ('ja-JP-KeitaNeural', '+2Hz'),
     '__reply__': ('ja-JP-KeitaNeural', '+2Hz'),
     '__phrase__': ('ja-JP-NanamiNeural', '+0Hz'),

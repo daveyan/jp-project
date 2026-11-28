@@ -24,7 +24,7 @@ export function renderHome(scenes, ui) {
   const completedCount = scenes.filter(s => Boolean(state.completed[s.id])).length;
   const vaultPreview = state.vault.slice(0, 3);
 
-  const picks = ['japan', 'watches', 'vtuber']
+  const picks = ['japan', 'watches', 'core']
     .map(cat =>
       scenes.find(s => s.category === cat && (!today || s.id !== today.id)) ||
       scenes.find(s => s.category === cat)

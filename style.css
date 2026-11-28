@@ -27,8 +27,8 @@
   --accent-ring: rgba(200, 75, 49, 0.14);
   --accent-dot: rgba(200, 75, 49, 0.55);
 
-  --vtuber: #5b4cd4;
-  --vtuber-soft: #f2f0ff;
+  --core: #5b4cd4;
+  --core-soft: #f2f0ff;
   --watches: #a65d1f;
   --watches-soft: #fcf3e8;
   --japan: #1e7a67;
@@ -76,8 +76,8 @@
   --accent-ring: rgba(224, 98, 71, 0.24);
   --accent-dot: rgba(224, 98, 71, 0.65);
 
-  --vtuber: #a89eff;
-  --vtuber-soft: rgba(168, 158, 255, 0.16);
+  --core: #a89eff;
+  --core-soft: rgba(168, 158, 255, 0.16);
   --watches: #e39d56;
   --watches-soft: rgba(227, 157, 86, 0.16);
   --japan: #52c7ab;
@@ -380,7 +380,7 @@ h1, h2, h3, p {
 }
 
 .pill.sm { padding: 3px 8px; font-size: 11px; }
-.pill.cat-vtuber { background: var(--vtuber-soft); color: var(--vtuber); }
+.pill.cat-core { background: var(--core-soft); color: var(--core); }
 .pill.cat-watches { background: var(--watches-soft); color: var(--watches); }
 .pill.cat-japan { background: var(--japan-soft); color: var(--japan); }
 
@@ -471,7 +471,7 @@ h1, h2, h3, p {
   gap: 12px;
 }
 
-.hero-card.cat-vtuber { border-top-color: var(--vtuber); }
+.hero-card.cat-core { border-top-color: var(--core); }
 .hero-card.cat-watches { border-top-color: var(--watches); }
 .hero-card.cat-japan { border-top-color: var(--japan); }
 
@@ -776,7 +776,7 @@ h1, h2, h3, p {
   box-shadow: var(--shadow);
 }
 
-.scene-card.cat-vtuber { border-left-color: var(--vtuber); }
+.scene-card.cat-core { border-left-color: var(--core); }
 .scene-card.cat-watches { border-left-color: var(--watches); }
 .scene-card.cat-japan { border-left-color: var(--japan); }
 
@@ -871,7 +871,7 @@ h1, h2, h3, p {
   box-shadow: var(--shadow);
 }
 
-.scene-banner.cat-vtuber { border-top-color: var(--vtuber); }
+.scene-banner.cat-core { border-top-color: var(--core); }
 .scene-banner.cat-watches { border-top-color: var(--watches); }
 .scene-banner.cat-japan { border-top-color: var(--japan); }
 

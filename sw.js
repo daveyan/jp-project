@@ -1,7 +1,7 @@
 // PeraPera Service Worker — atomic versioned shell + content-hashed audio cache with Range (206) support.
 
 // BEGIN GENERATED (tools/stamp_sw.py — do not edit)
-const VERSION = '7d76783c5d';
+const VERSION = '678fa6f5ca';
 const SHELL = [
   "./",
   "./audio/manifest.json",

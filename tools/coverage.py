@@ -19,7 +19,7 @@ from common import strip_ruby  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 LEVEL_ORDER = {'N5': 1, 'N4': 2, 'N3': 3, 'N2': 4}
-CATS = ['japan', 'watches', 'vtuber']
+CATS = ['japan', 'watches', 'core']
 MODES = ['vibes', 'speak']
 
 
@@ -207,7 +207,7 @@ def suggest_briefs(patterns: list[dict], scenes: list[dict], count: int, include
         print(f'--- Brief #{i + 1} ---')
         print(f'Mode: {mode} · Category: {cat} · Level: {scene_level}')
         print(f'Patterns: {pat_desc}')
-        print('Topic: <pick a natural Japan / Watch / VTuber scenario>')
+        print('Topic: <pick a natural Japan Trip / Watch / Core 1000 scenario>')
         print()
 
 

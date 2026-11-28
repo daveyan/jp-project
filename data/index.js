@@ -37,10 +37,10 @@ export const LOAD_ERROR = loadError;
 const PATTERN_BY_ID = new Map(PATTERNS.map(p => [p.id, p]));
 
 export const CATEGORIES = [
-  { id: 'all', label: 'All Vibes' },
-  { id: 'japan', label: 'Japan Talk' },
+  { id: 'all', label: 'All Scenes' },
+  { id: 'japan', label: 'Japan Trip' },
   { id: 'watches', label: 'Watches' },
-  { id: 'vtuber', label: 'VTuber / Stream' }
+  { id: 'core', label: 'Core 1000 Podcast' }
 ];
 
 export function getSceneById(id) {

@@ -5,7 +5,7 @@ import { esc } from '../jp.js';
 import { isInVault } from '../state.js';
 
 export function catClass(cat) {
-  if (cat === 'vtuber') return 'cat-vtuber';
+  if (cat === 'core') return 'cat-core';
   if (cat === 'watches') return 'cat-watches';
   return 'cat-japan';
 }

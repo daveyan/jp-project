@@ -689,158 +689,6 @@
     ]
   },
   {
-    "id": "speak-vtuber-event",
-    "mode": "speak",
-    "category": "vtuber",
-    "vibeTag": "VTuber Fan Talk",
-    "title": "Talking About Your Oshi",
-    "subtitle": "Natural fan-to-fan Japanese at a pop-up shop or collab café in Akihabara",
-    "minutes": 3,
-    "context": "You’re in line at a Hololive pop-up event in Tokyo and notice the fan next to you has a keychain of your favorite member.",
-    "turns": [
-      {
-        "speaker": "Fellow Fan",
-        "promptJp": "あ、そのグッズ！もしかして{同|おな}じ{推|お}しですか？",
-        "promptEn": "Oh, that merch! Wait—do we have the same oshi?!",
-        "promptBreakdown": [
-          {
-            "surface": "もしかして",
-            "reading": "もしかして",
-            "meaning": "by any chance / wait, could it be...",
-            "nuance": "Perfect conversational opener when you spot a shared interest."
-          },
-          {
-            "surface": "推し",
-            "reading": "おし",
-            "meaning": "favorite member / oshi",
-            "nuance": "Essential fandom word across VTubers, anime, and music."
-          }
-        ],
-        "replies": [
-          {
-            "id": "vt-1a",
-            "style": "Instant Connection",
-            "tone": "Sweet Spot",
-            "jp": "そうです！{配信|はいしん}いつも{見|み}てます！",
-            "en": "Yes! I’m always watching their streams!",
-            "nuance": "配信 (stream) is the core word for live broadcasts.",
-            "breakdown": [
-              {
-                "surface": "配信",
-                "reading": "はいしん",
-                "meaning": "livestream / broadcast",
-                "nuance": "Use 配信 for streams and 切り抜き for clips!"
-              }
-            ]
-          },
-          {
-            "id": "vt-1b",
-            "style": "Honest Clip Watcher",
-            "tone": "Casual-Polite",
-            "jp": "はい！{切|き}り{抜|ぬ}きからハマっちゃって、もう{最高|さいこう}ですよね！",
-            "en": "Yeah! I got hooked from clips—they’re seriously the best, right?!",
-            "nuance": "Honest, relatable, and instantly sounds like a real fan.",
-            "breakdown": [
-              {
-                "surface": "切り抜き",
-                "reading": "きりぬき",
-                "meaning": "stream clips",
-                "nuance": "Literally \"cut-outs\"—the exact word for VTuber clips!"
-              },
-              {
-                "surface": "ハマっちゃって",
-                "reading": "はまっちゃって",
-                "meaning": "ended up getting totally hooked",
-                "nuance": "Expressive and warm.",
-                "pattern": "chau"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "speaker": "Fellow Fan",
-        "promptJp": "わかります！{昨日|きのう}のコラボ{配信|はいしん}、{腹|はら}よじれるくらい{笑|わら}いませんでした？",
-        "promptEn": "I know, right! Didn’t yesterday’s collab stream make you laugh till your stomach hurt?",
-        "promptBreakdown": [
-          {
-            "surface": "コラボ配信",
-            "reading": "こらぼはいしん",
-            "meaning": "collab stream",
-            "nuance": "Loanword コラボ + 配信."
-          },
-          {
-            "surface": "腹よじれるくらい",
-            "reading": "はらよじれるくらい",
-            "meaning": "so hard my stomach twisted (dying laughing)",
-            "nuance": "Vivid native idiom for laughing uncontrollably!"
-          }
-        ],
-        "replies": [
-          {
-            "id": "vt-2a",
-            "style": "All-In Hype",
-            "tone": "Sweet Spot",
-            "jp": "あれ{神|かみ}{回|かい}でしたよね！もう{一回|いっかい}アーカイブ{見|み}ようと{思|おも}ってます！",
-            "en": "That was a legendary episode, right?! I’m planning to rewatch the VOD!",
-            "nuance": "神回 (\"god-tier episode/stream\") + アーカイブ (\"VOD/archive\") = instant fluency points.",
-            "breakdown": [
-              {
-                "surface": "神回",
-                "reading": "かみかい",
-                "meaning": "god-tier episode / legendary stream",
-                "nuance": "One of the best fandom words to have in your pocket."
-              },
-              {
-                "surface": "アーカイブ",
-                "reading": "あーかいぶ",
-                "meaning": "stream VOD / archive",
-                "nuance": "Used constantly in Japanese streaming culture."
-              },
-              {
-                "surface": "見ようと思ってます",
-                "reading": "みようとおもってます",
-                "meaning": "I'm thinking of watching",
-                "nuance": "Volitional + と思ってる expresses a casual plan.",
-                "pattern": "volitional"
-              }
-            ]
-          },
-          {
-            "id": "vt-2b",
-            "style": "Still Catching Up",
-            "tone": "Sweet Spot",
-            "jp": "まだ{見|み}れてないんですよ！ネタバレなしで、ヤバかったですか？",
-            "en": "I haven’t been able to watch it yet! Without spoilers, was it crazy?",
-            "nuance": "見れてない (\"haven’t been able to watch\") + ネタバレ (\"spoilers\") = super practical.",
-            "breakdown": [
-              {
-                "surface": "ネタバレなし",
-                "reading": "ねたばれなし",
-                "meaning": "no spoilers",
-                "nuance": "Works for manga, anime, games, and streams!"
-              },
-              {
-                "surface": "見れてないんですよ",
-                "reading": "みれてないんですよ",
-                "meaning": "I haven't been able to watch it",
-                "nuance": "Spoken potential (見られる → 見れる) + てない + んですよ.",
-                "pattern": "potential"
-              }
-            ]
-          }
-        ]
-      }
-    ],
-    "level": "N4",
-    "status": "live",
-    "patterns": [
-      "chau",
-      "volitional",
-      "potential"
-    ]
-  },
-  {
     "id": "speak-japan-ramen-line",
     "mode": "speak",
     "category": "japan",
@@ -1235,140 +1083,6 @@
     ]
   },
   {
-    "id": "speak-vtuber-live-concert",
-    "mode": "speak",
-    "category": "vtuber",
-    "vibeTag": "VTuber Event",
-    "title": "After a Live Concert at Makuhari",
-    "subtitle": "Gushing over the setlist and encore announcements with a fellow fan",
-    "minutes": 3,
-    "level": "N4",
-    "status": "live",
-    "patterns": [
-      "ta",
-      "shi",
-      "sou-hearsay",
-      "kana"
-    ],
-    "context": "Walking out of Makuhari Messe after a huge Hololive concert, you chat with the fan who sat next to you.",
-    "turns": [
-      {
-        "speaker": "Fellow Fan",
-        "promptJp": "いやー、{最高|さいこう}でしたね！あの{新曲|しんきょく}、{演出|えんしゅつ}もすごいし、{歌|うた}もうますぎませんでした？",
-        "promptEn": "Man, that was incredible! That new song—the staging was amazing, and wasn’t the singing unreal?!",
-        "promptBreakdown": [
-          {
-            "surface": "すごいし",
-            "reading": "すごいし",
-            "meaning": "it’s amazing, and on top of that...",
-            "nuance": "〜し stacks reasons enthusiastically.",
-            "pattern": "shi"
-          }
-        ],
-        "replies": [
-          {
-            "id": "vl-1a",
-            "style": "Full Hype",
-            "tone": "Sweet Spot",
-            "jp": "{鳥肌|とりはだ}{立|た}ちました！アンコールも{最高|さいこう}だったし、{本当|ほんとう}に{来|き}てよかった！",
-            "en": "I got goosebumps! The encore was amazing too—I’m so glad I came!",
-            "nuance": "鳥肌が立つ ('get goosebumps') is the ultimate live-concert reaction.",
-            "breakdown": [
-              {
-                "surface": "最高だったし",
-                "reading": "さいこうだったし",
-                "meaning": "was the best, and...",
-                "nuance": "Past tense + し piles on hype naturally.",
-                "pattern": "shi"
-              },
-              {
-                "surface": "来てよかった",
-                "reading": "きてよかった",
-                "meaning": "so glad I came",
-                "nuance": "Casual past 〜た exclamation of relief/joy.",
-                "pattern": "ta"
-              }
-            ]
-          },
-          {
-            "id": "vl-1b",
-            "style": "Talk About Setlist",
-            "tone": "Casual-Polite",
-            "jp": "{一番|いちばん}{好|す}きな{曲|きょく}を{聞|き}けたし、{声|こえ}が{枯|か}れるくらい{応援|おうえん}したよ！",
-            "en": "I got to hear my favorite song too, and I cheered till my voice went hoarse!",
-            "nuance": "Warm, casual fan-to-fan excitement.",
-            "breakdown": [
-              {
-                "surface": "聞けたし",
-                "reading": "きけたし",
-                "meaning": "got to hear it, and...",
-                "nuance": "Potential past + し.",
-                "pattern": "shi"
-              },
-              {
-                "surface": "応援した",
-                "reading": "おうえんした",
-                "meaning": "cheered / supported",
-                "nuance": "Plain past 〜た for completed action.",
-                "pattern": "ta"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "speaker": "Fellow Fan",
-        "promptJp": "{明日|あした}の{配信|はいしん}で、{裏話|うらばなし}を{話|はな}すそうですよ！{見|み}られますか？",
-        "promptEn": "I heard they’re going to share behind-the-scenes stories on tomorrow’s stream! Can you catch it?",
-        "promptBreakdown": [
-          {
-            "surface": "話すそうですよ",
-            "reading": "はなすそうですよ",
-            "meaning": "I heard they’re going to talk about...",
-            "nuance": "Plain verb + そうだ/そうです reports hearsay info.",
-            "pattern": "sou-hearsay"
-          }
-        ],
-        "replies": [
-          {
-            "id": "vl-2a",
-            "style": "Check Schedule",
-            "tone": "Sweet Spot",
-            "jp": "えっ、そうなんですか！{明日|あした}は{仕事|しごと}だけど、アーカイブで{見|み}られるかな…{絶対|ぜったい}チェックします！",
-            "en": "Whoa, really?! I have work tomorrow, so I wonder if I can catch it on the VOD… I’ll definitely check it out!",
-            "nuance": "〜かな softens wondering aloud naturally.",
-            "breakdown": [
-              {
-                "surface": "見られるかな",
-                "reading": "みられるかな",
-                "meaning": "I wonder if I can watch",
-                "nuance": "〜かな expresses gentle wondering.",
-                "pattern": "kana"
-              }
-            ]
-          },
-          {
-            "id": "vl-2b",
-            "style": "Mention News",
-            "tone": "Polite",
-            "jp": "グッズの{再販|さいはん}もあるそうですし、{明日|あした}も{楽|たの}しみですね！",
-            "en": "I heard there’s a merch restock too, so tomorrow’s gonna be fun as well!",
-            "nuance": "Combines hearsay 〜そうです with 〜し cleanly.",
-            "breakdown": [
-              {
-                "surface": "あるそうです",
-                "reading": "あるそうです",
-                "meaning": "I heard there is...",
-                "nuance": "Polite hearsay 〜そうです.",
-                "pattern": "sou-hearsay"
-              }
-            ]
-          }
-        ]
-      }
-    ]
-  },
-  {
     "id": "speak-watches-strap-shop",
     "mode": "speak",
     "category": "watches",
@@ -1607,147 +1321,6 @@
                 "meaning": "it’s famous, right?",
                 "nuance": "ですよね confirms shared knowledge warmly.",
                 "pattern": "yone"
-              }
-            ]
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "speak-vtuber-watchalong",
-    "mode": "speak",
-    "category": "vtuber",
-    "vibeTag": "VTuber Talk",
-    "title": "Collab Stream Watchalong with a Friend",
-    "subtitle": "Natural casual hedges and suggestions while watching a big Hololive event",
-    "minutes": 3,
-    "level": "N3",
-    "status": "live",
-    "patterns": [
-      "mitaina",
-      "n-ja-nai",
-      "toka",
-      "yone"
-    ],
-    "context": "You’re watching a big VTuber 3D collab stream with a Japanese friend and reacting to the chaos.",
-    "turns": [
-      {
-        "speaker": "Mika",
-        "promptJp": "ちょっと、このメンバーの{組|く}み{合|あ}わせ、{絶対|ぜったい}カオスになるんじゃない？",
-        "promptEn": "Wait, isn’t this combo of members 100% going to turn into chaos?",
-        "promptBreakdown": [
-          {
-            "surface": "なるんじゃない",
-            "reading": "なるんじゃない",
-            "meaning": "isn’t it going to become...?",
-            "nuance": "Casual 〜んじゃない？ (from 〜んです) voices a confident hunch.",
-            "pattern": "n-ja-nai"
-          }
-        ],
-        "replies": [
-          {
-            "id": "vw-1a",
-            "style": "Totally Agree",
-            "tone": "Casual",
-            "jp": "だよね！{誰|だれ}も{止|と}められないみたいな{感|かん}じになるよね！",
-            "en": "Right?! It’s gonna turn into like nobody can stop them!",
-            "nuance": "みたいな softens descriptions casually—heard constantly in modern Japanese.",
-            "breakdown": [
-              {
-                "surface": "みたいな",
-                "reading": "みたいな",
-                "meaning": "like ... / kind of ...",
-                "nuance": "Casual conversational hedge from 〜みたい.",
-                "pattern": "mitaina"
-              },
-              {
-                "surface": "なるよね",
-                "reading": "なるよね",
-                "meaning": "it really does become..., right?",
-                "nuance": "Casual よね agreement.",
-                "pattern": "yone"
-              }
-            ]
-          },
-          {
-            "id": "vw-1b",
-            "style": "Predict the Highlights",
-            "tone": "Casual",
-            "jp": "{歌|うた}とかゲームとか、{見|み}どころ{多|おお}すぎて{時間|じかん}{足|た}りないんじゃない？",
-            "en": "Between songs and games and stuff, there’s so much to see—won’t they run out of time?",
-            "nuance": "Combines 〜とか and 〜んじゃない？ smoothly.",
-            "breakdown": [
-              {
-                "surface": "歌とかゲームとか",
-                "reading": "うたとかげーむとか",
-                "meaning": "songs and games and stuff",
-                "nuance": "Casual 〜とか listing.",
-                "pattern": "toka"
-              },
-              {
-                "surface": "足りないんじゃない",
-                "reading": "たりないんじゃない",
-                "meaning": "won’t they run short (on time)?",
-                "nuance": "Casual 〜んじゃない？ guess from 〜んです.",
-                "pattern": "n-ja-nai"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "speaker": "Mika",
-        "promptJp": "あー、{今|いま}のシーン{最高|さいこう}すぎた！あとで{切|き}り{抜|ぬ}きめっちゃ{出|で}るよね。",
-        "promptEn": "Ooh, that scene just now was too good! Tons of clips are gonna come out later, right?",
-        "promptBreakdown": [
-          {
-            "surface": "出るよね",
-            "reading": "でるよね",
-            "meaning": "they’ll come out, right?",
-            "nuance": "Warm よね seeking agreement.",
-            "pattern": "yone"
-          }
-        ],
-        "replies": [
-          {
-            "id": "vw-2a",
-            "style": "Replay Vibe",
-            "tone": "Casual",
-            "jp": "{確実|かくじつ}に{出|で}るね！「ここ{神|かみ}シーン」みたいなコメントで{埋|う}まるんじゃない？",
-            "en": "100%! Won’t it get flooded with like 'legendary moment right here' comments?",
-            "nuance": "Natural, playful fandom Japanese.",
-            "breakdown": [
-              {
-                "surface": "みたいな",
-                "reading": "みたいな",
-                "meaning": "like ... (quoting a vibe)",
-                "nuance": "Conversational hedge from 〜みたい.",
-                "pattern": "mitaina"
-              },
-              {
-                "surface": "埋まるんじゃない",
-                "reading": "うまるんじゃない",
-                "meaning": "won’t it get filled up?",
-                "nuance": "Casual 〜んじゃない？ hunch from 〜んです.",
-                "pattern": "n-ja-nai"
-              }
-            ]
-          },
-          {
-            "id": "vw-2b",
-            "style": "Suggest Next",
-            "tone": "Casual",
-            "jp": "ほんとそれ！{終|お}わったら{感想|かんそう}とか{語|かた}ろうよ！",
-            "en": "Facts! Once it’s over, let’s talk about our reactions and stuff!",
-            "nuance": "感想を語る ('share impressions/reactions') is super natural after a stream or movie.",
-            "breakdown": [
-              {
-                "surface": "感想とか",
-                "reading": "かんそうとか",
-                "meaning": "reactions / impressions and stuff",
-                "nuance": "Casual 〜とか softens the suggestion.",
-                "pattern": "toka"
               }
             ]
           }
@@ -2001,73 +1574,446 @@
     ]
   },
   {
-    "id": "speak-vtuber-merch-shop",
+    "id": "speak-japan-shinkansen-ticket",
     "mode": "speak",
-    "category": "vtuber",
-    "vibeTag": "VTuber Talk",
-    "title": "Merch Hunting in Akihabara",
-    "subtitle": "Checking stock for acrylic stands and blind-box goods at a Tokyo hobby shop",
+    "category": "japan",
+    "vibeTag": "Japan Trip",
+    "title": "Booking Shinkansen Seats at the Station",
+    "subtitle": "Ask for a Mt. Fuji window seat and check luggage rules politely",
     "minutes": 3,
     "level": "N4",
     "status": "live",
+    "context": "You’re at the JR ticket counter in Tokyo Station booking a Shinkansen seat to Kyoto.",
     "patterns": [
-      "masu",
-      "ta",
-      "kamoshirenai",
-      "kana"
+      "n-desu",
+      "te-mo-ii",
+      "sou-hearsay"
     ],
-    "context": "You’re browsing the VTuber goods floor in Akihabara looking for an acrylic stand of your oshi.",
     "turns": [
       {
-        "speaker": "Shop Staff",
-        "promptJp": "いらっしゃいませ！お{探|さが}しのグッズはありますか？",
-        "promptEn": "Welcome! Are there any goods you’re looking for?",
+        "speaker": "Station Staff",
+        "promptJp": "いらっしゃいませ。どちらまでご{利用|りよう}でしょうか？",
+        "promptEn": "Welcome. Where will you be traveling to today?",
         "promptBreakdown": [
           {
-            "surface": "ありますか",
-            "reading": "ありますか",
-            "meaning": "is there ...? (polite)",
-            "nuance": "Polite 〜ます shop greeting.",
-            "pattern": "masu"
+            "surface": "ご利用",
+            "reading": "ごりよう",
+            "meaning": "using (polite)",
+            "nuance": "Polite station staff phrasing for riding/using a service."
           }
         ],
         "replies": [
           {
-            "id": "vm-1a",
-            "style": "Check Stock",
-            "tone": "Polite",
-            "jp": "すみません、このアクスタの{在庫|ざいこ}ってまだありますか？",
-            "en": "Excuse me, do you still have stock of this acrylic stand?",
-            "nuance": "アクスタ (acrylic stand) + 在庫 (stock) gets straight to the point.",
+            "id": "sh-1a",
+            "style": "Ask for Kyoto + Next Train",
+            "tone": "Sweet Spot",
+            "jp": "{京都|きょうと}まで{行|い}きたいんですが、{次|つぎ}ののぞみに{乗|の}れますか？",
+            "en": "I’d like to go to Kyoto — can I catch the next Nozomi?",
+            "nuance": "Opening with 〜たいんですが is the cleanest, politest way to make a counter request.",
             "breakdown": [
               {
-                "surface": "在庫",
-                "reading": "ざいこ",
-                "meaning": "stock / inventory",
-                "nuance": "Useful in every Tokyo shop from Akihabara to Ginza!"
+                "surface": "行きたいんですが",
+                "reading": "いきたいんですが",
+                "meaning": "I’d like to go, so...",
+                "nuance": "Explanatory 〜んです + が softens requests naturally.",
+                "pattern": "n-desu"
               }
             ]
           },
           {
-            "id": "vm-1b",
-            "style": "Ask About New Drop",
-            "tone": "Sweet Spot",
-            "jp": "{先週|せんしゅう}{出|で}た{新作|しんさく}グッズを{探|さが}してます。もう{売|う}り{切|き}れかな…",
-            "en": "I’m looking for the new merch that came out last week. I wonder if it’s already sold out…",
-            "nuance": "出た ('came out') + かな softens the check naturally.",
+            "id": "sh-1b",
+            "style": "Simple Reserved Seat",
+            "tone": "Polite",
+            "jp": "{京都|きょうと}{行|ゆ}きの{指定席|していせき}を{一枚|いちまい}お{願|ねが}いしたいんです。",
+            "en": "I’d like one reserved seat bound for Kyoto, please.",
+            "nuance": "Clear and polite when you already know you want a reserved seat (指定席).",
             "breakdown": [
               {
-                "surface": "先週出た",
-                "reading": "せんしゅうでた",
-                "meaning": "came out last week",
-                "nuance": "Plain past 〜た modifying a noun.",
-                "pattern": "ta"
-              },
+                "surface": "お願いしたいんです",
+                "reading": "おねがいしたいんです",
+                "meaning": "I’d like to request",
+                "nuance": "〜んです explains what you came to the counter for.",
+                "pattern": "n-desu"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "speaker": "Station Staff",
+        "promptJp": "はい、{次|つぎ}は{十時|じゅうじ}{発|はつ}でございます。お{席|せき}のご{希望|きぼう}はありますか？",
+        "promptEn": "Yes, the next one departs at 10:00. Do you have any seat preference?",
+        "promptBreakdown": [
+          {
+            "surface": "ご希望",
+            "reading": "ごきぼう",
+            "meaning": "preference / request (polite)",
+            "nuance": "Heard at ticket counters, hotels, and restaurants."
+          }
+        ],
+        "replies": [
+          {
+            "id": "sh-2a",
+            "style": "Request Mt. Fuji Side (E Seat)",
+            "tone": "Sweet Spot",
+            "jp": "{富士山|ふじさん}が{見|み}える{窓側|まどがわ}の{席|せき}にしてもいいですか？",
+            "en": "May I get a window seat where you can see Mt. Fuji?",
+            "nuance": "Staff know immediately you want an E seat on the right side heading west!",
+            "breakdown": [
               {
-                "surface": "売り切れかな",
-                "reading": "うりきれかな",
-                "meaning": "I wonder if it’s sold out",
-                "nuance": "Soft wondering with 〜かな.",
+                "surface": "にしてもいいですか",
+                "reading": "にしてもいいですか",
+                "meaning": "may I make it / go with...?",
+                "nuance": "〜てもいいですか politely asks permission/availability.",
+                "pattern": "te-mo-ii"
+              }
+            ]
+          },
+          {
+            "id": "sh-2b",
+            "style": "Mention Weather Forecast",
+            "tone": "Natural",
+            "jp": "{今日|きょう}は{晴|は}れるそうなので、{窓側|まどがわ}の{席|せき}をお{願|ねが}いします！",
+            "en": "I heard it’s going to be sunny today, so a window seat please!",
+            "nuance": "Adding a friendly detail makes the counter exchange feel warm and natural.",
+            "breakdown": [
+              {
+                "surface": "晴れるそうなので",
+                "reading": "はれるそうなので",
+                "meaning": "since I heard it’ll be sunny",
+                "nuance": "Plain verb + そうだ (hearsay) + ので.",
+                "pattern": "sou-hearsay"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "speaker": "Station Staff",
+        "promptJp": "かしこまりました。{大|おお}きいお{荷物|にもつ}はお{持|も}ちでしょうか？",
+        "promptEn": "Certainly. Do you have any oversized luggage?",
+        "promptBreakdown": [
+          {
+            "surface": "お荷物",
+            "reading": "おにもつ",
+            "meaning": "luggage (polite)",
+            "nuance": "JR requires reserved luggage seats for extra-large suitcases."
+          }
+        ],
+        "replies": [
+          {
+            "id": "sh-3a",
+            "style": "Overhead Rack Size",
+            "tone": "Sweet Spot",
+            "jp": "{小|ちい}さいバッグだけなので、{上|うえ}の{棚|たな}に{置|お}いてもいいですか？",
+            "en": "I only have a small bag, so is it fine to put it on the overhead rack?",
+            "nuance": "Confirms you don’t need a special oversized-luggage seat.",
+            "breakdown": [
+              {
+                "surface": "置いてもいいですか",
+                "reading": "おいてもいいですか",
+                "meaning": "is it okay if I put it...?",
+                "nuance": "Polite 〜てもいいですか confirmation.",
+                "pattern": "te-mo-ii"
+              }
+            ]
+          },
+          {
+            "id": "sh-3b",
+            "style": "Check IC Card / Ticket",
+            "tone": "Polite",
+            "jp": "{荷物|にもつ}は{大丈夫|だいじょうぶ}です。カードで{払|はら}ってもいいですか？",
+            "en": "My luggage is fine. May I pay by card?",
+            "nuance": "Quick, natural way to wrap up the purchase.",
+            "breakdown": [
+              {
+                "surface": "払ってもいいですか",
+                "reading": "はらってもいいですか",
+                "meaning": "may I pay (with...)?",
+                "nuance": "Essential travel 〜てもいいですか phrase.",
+                "pattern": "te-mo-ii"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "speak-japan-pharmacy-help",
+    "mode": "speak",
+    "category": "japan",
+    "vibeTag": "Japan Trip",
+    "title": "Asking for Help at a Japanese Drugstore",
+    "subtitle": "Explain tired feet or a scratchy throat and ask for a recommendation",
+    "minutes": 3,
+    "level": "N4",
+    "status": "live",
+    "context": "After walking 25,000 steps around Tokyo, you stop by a neighborhood drugstore (薬局) for relief.",
+    "patterns": [
+      "n-desu",
+      "passive",
+      "shi"
+    ],
+    "turns": [
+      {
+        "speaker": "Pharmacy Staff",
+        "promptJp": "いらっしゃいませ。{何|なに}かお{探|さが}しでしょうか？",
+        "promptEn": "Welcome. Are you looking for anything in particular?",
+        "promptBreakdown": [
+          {
+            "surface": "お探し",
+            "reading": "おさがし",
+            "meaning": "looking for (polite)",
+            "nuance": "Standard polite greeting from store staff."
+          }
+        ],
+        "replies": [
+          {
+            "id": "ph-1a",
+            "style": "Tired Feet Patches",
+            "tone": "Sweet Spot",
+            "jp": "{今日|きょう}たくさん{歩|ある}いて{足|あし}が{疲|つか}れたんですが、おすすめのシートはありますか？",
+            "en": "I walked a ton today and my feet are tired — do you have any recommended cooling sheets?",
+            "nuance": "Japanese drugstores have famous cooling foot patches (休足時間 etc.) — staff will walk you straight there!",
+            "breakdown": [
+              {
+                "surface": "疲れたんですが",
+                "reading": "つかれたんですが",
+                "meaning": "got tired, so...",
+                "nuance": "Explanatory 〜んです + が sets up your question politely.",
+                "pattern": "n-desu"
+              }
+            ]
+          },
+          {
+            "id": "ph-1b",
+            "style": "Scratchy Throat",
+            "tone": "Polite",
+            "jp": "ちょっとのどが{痛|いた}いんですが、のど{飴|あめ}かお{薬|くすり}はありますか？",
+            "en": "My throat hurts a bit — do you have throat lozenges or medicine?",
+            "nuance": "Super practical travel phrase when hotel AC dries out your throat.",
+            "breakdown": [
+              {
+                "surface": "痛いんですが",
+                "reading": "いたいんですが",
+                "meaning": "hurts, so...",
+                "nuance": "〜んです + が explains your symptom gently.",
+                "pattern": "n-desu"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "speaker": "Pharmacy Staff",
+        "promptJp": "こちらが{人気|にんき}ですよ。{眠|ねむ}くならないタイプもございます。",
+        "promptEn": "This one is popular. We also have a non-drowsy type.",
+        "promptBreakdown": [
+          {
+            "surface": "眠くならない",
+            "reading": "ねむくならない",
+            "meaning": "doesn’t make you sleepy",
+            "nuance": "Crucial phrase when buying daytime medicine in Japan."
+          }
+        ],
+        "replies": [
+          {
+            "id": "ph-2a",
+            "style": "Pick Non-Drowsy",
+            "tone": "Sweet Spot",
+            "jp": "{明日|あした}も{歩|ある}きますし、{眠|ねむ}くならない{方|ほう}にします！",
+            "en": "I’m walking tomorrow too, so I’ll go with the non-drowsy one!",
+            "nuance": "Polite 〜ますし gives a natural reason for your choice.",
+            "breakdown": [
+              {
+                "surface": "歩きますし",
+                "reading": "あるきますし",
+                "meaning": "I’ll be walking too, and...",
+                "nuance": "〜し adds context politely.",
+                "pattern": "shi"
+              }
+            ]
+          },
+          {
+            "id": "ph-2b",
+            "style": "Mention Friend’s Tip",
+            "tone": "Polite",
+            "jp": "{友達|ともだち}にもすすめられたんです！{人気|にんき}なんですね。",
+            "en": "A friend recommended this to me too! It really is popular.",
+            "nuance": "Passive すすめられた (\"was recommended to me\") sounds super natural here.",
+            "breakdown": [
+              {
+                "surface": "すすめられたんです",
+                "reading": "すすめられたんです",
+                "meaning": "it was recommended to me",
+                "nuance": "Passive 〜られる of すすめる + explanatory 〜んです.",
+                "pattern": "passive"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "speaker": "Pharmacy Staff",
+        "promptJp": "{夜|よる}に{貼|は}って{寝|ね}ると、{朝|あさ}すごくすっきりしますよ！",
+        "promptEn": "If you put them on at night and sleep, you’ll feel super refreshed in the morning!",
+        "promptBreakdown": [
+          {
+            "surface": "すっきりします",
+            "reading": "すっきりします",
+            "meaning": "feel refreshed / relieved",
+            "nuance": "Everyday onomatopoeia for feeling light and refreshed."
+          }
+        ],
+        "replies": [
+          {
+            "id": "ph-3a",
+            "style": "Warm Thanks",
+            "tone": "Sweet Spot",
+            "jp": "わかりやすいですし、{助|たす}かりました！これにします。",
+            "en": "That’s so clear, and you really helped me out! I’ll take this.",
+            "nuance": "助かりました (\"you saved me / that helped a lot\") always gets a warm smile.",
+            "breakdown": [
+              {
+                "surface": "わかりやすいですし",
+                "reading": "わかりやすいですし",
+                "meaning": "it’s easy to understand, and",
+                "nuance": "Polite 〜し listing appreciation.",
+                "pattern": "shi"
+              }
+            ]
+          },
+          {
+            "id": "ph-3b",
+            "style": "Buy Two Packs",
+            "tone": "Polite",
+            "jp": "{旅行|りょこう}{中|ちゅう}ずっと{使|つか}えそうですし、{二箱|ふたはこ}ください！",
+            "en": "Looks like I can use them all trip, so two boxes please!",
+            "nuance": "Natural enthusiastic wrap-up.",
+            "breakdown": [
+              {
+                "surface": "使えそうですし",
+                "reading": "つかえそうですし",
+                "meaning": "looks usable, and",
+                "nuance": "〜し giving a cheerful reason for buying two.",
+                "pattern": "shi"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "speak-watches-vintage-browse",
+    "mode": "speak",
+    "category": "watches",
+    "vibeTag": "Watch Talk",
+    "title": "Checking Out a Vintage Watch Shop",
+    "subtitle": "Ask a Tokyo vintage dealer about year, original parts, and box & papers",
+    "minutes": 3,
+    "level": "N4",
+    "status": "live",
+    "context": "You’re inside a small vintage watch shop in Nakano Broadway eyeing a classic 1970s mechanical watch in the glass case.",
+    "patterns": [
+      "sou-hearsay",
+      "kana",
+      "nagara"
+    ],
+    "turns": [
+      {
+        "speaker": "Vintage Dealer",
+        "promptJp": "いらっしゃいませ。{気|き}になる{時計|とけい}があれば、{出|だ}しますよ。",
+        "promptEn": "Welcome. If there’s any watch that catches your eye, I can take it out for you.",
+        "promptBreakdown": [
+          {
+            "surface": "気になる時計",
+            "reading": "きになるとけい",
+            "meaning": "a watch that catches your eye",
+            "nuance": "気になる is the go-to phrase for browsing shops."
+          }
+        ],
+        "replies": [
+          {
+            "id": "vw-1a",
+            "style": "Ask About Original Parts",
+            "tone": "Sweet Spot",
+            "jp": "この{七十年代|ななじゅうねんだい}のモデル、{文字盤|もじばん}はオリジナルかなと{思|おも}って。{見|み}せてもらえますか？",
+            "en": "I was wondering if the dial on this 70s model is original. Could I take a look?",
+            "nuance": "Natural collector question while keeping polite 〜てもらえますか with the dealer.",
+            "breakdown": [
+              {
+                "surface": "オリジナルかな",
+                "reading": "おりじなるかな",
+                "meaning": "I wonder if it’s original",
+                "nuance": "Internal thought with 〜かな + と思って sounds super natural.",
+                "pattern": "kana"
+              }
+            ]
+          },
+          {
+            "id": "vw-1b",
+            "style": "Mention Shop’s Reputation",
+            "tone": "Polite",
+            "jp": "ここのお{店|みせ}はヴィンテージの{状態|じょうたい}がすごくいいそうなので、{来|き}てみました！",
+            "en": "I heard the vintage condition at this shop is really great, so I stopped by!",
+            "nuance": "Dealers love hearing their curation has a good reputation.",
+            "breakdown": [
+              {
+                "surface": "いいそうなので",
+                "reading": "いいそうなので",
+                "meaning": "since I heard it’s great",
+                "nuance": "Hearsay 〜そうだ + ので.",
+                "pattern": "sou-hearsay"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "speaker": "Vintage Dealer",
+        "promptJp": "はい、オリジナル{文字盤|もじばん}ですよ。{去年|きょねん}オーバーホールも{済|す}んでいます。",
+        "promptEn": "Yes, it’s an original dial. It was also overhauled last year.",
+        "promptBreakdown": [
+          {
+            "surface": "済んでいます",
+            "reading": "すんでいます",
+            "meaning": "is already completed",
+            "nuance": "Polite way dealers confirm servicing is already done."
+          }
+        ],
+        "replies": [
+          {
+            "id": "vw-2a",
+            "style": "Inspect Under Light",
+            "tone": "Sweet Spot",
+            "jp": "{光|ひかり}に{当|あ}てながら{見|み}ると、{針|はり}の{色|いろ}がすごくきれいですね！",
+            "en": "Looking at it while tilting it in the light, the color of the hands is gorgeous!",
+            "nuance": "Instant watch-collector cred in Japan.",
+            "breakdown": [
+              {
+                "surface": "当てながら",
+                "reading": "あてながら",
+                "meaning": "while holding it to (the light)",
+                "nuance": "Verb stem + ながら for inspecting a watch closely.",
+                "pattern": "nagara"
+              }
+            ]
+          },
+          {
+            "id": "vw-2b",
+            "style": "Ask About Box & Papers",
+            "tone": "Polite",
+            "jp": "{箱|はこ}や{保証書|ほしょうしょ}も{付|つ}いてるのかなと{思|おも}ったんですが、いかがですか？",
+            "en": "I was wondering if the box and warranty papers are included too — how about those?",
+            "nuance": "保証書 (ほしょうしょ = warranty papers) is a must-know vintage shop word.",
+            "breakdown": [
+              {
+                "surface": "付いてるのかな",
+                "reading": "ついてるのかな",
+                "meaning": "I wonder if they’re included",
+                "nuance": "Softens a direct question with 〜のかなと思ったんですが.",
                 "pattern": "kana"
               }
             ]
@@ -2075,50 +2021,175 @@
         ]
       },
       {
-        "speaker": "Shop Staff",
-        "promptJp": "ちょっと{調|しら}べますね！{奥|おく}にまだ１つ{残|のこ}っているかもしれません。",
-        "promptEn": "Let me check for a second! There might still be one left in the back.",
+        "speaker": "Vintage Dealer",
+        "promptJp": "{箱|はこ}も{当時|とうじ}のものが{残|のこ}っていますよ。ぜひ{腕|うで}に{乗|の}せてみてください。",
+        "promptEn": "The original period box is still with it too. Please try placing it on your wrist.",
         "promptBreakdown": [
           {
-            "surface": "残っているかもしれません",
-            "reading": "のこっているかもしれません",
-            "meaning": "might still be left",
-            "nuance": "Polite 〜かもしれない possibility.",
-            "pattern": "kamoshirenai"
+            "surface": "当時のもの",
+            "reading": "とうじのもの",
+            "meaning": "original period piece",
+            "nuance": "当時 (at that time) is classic vintage Japanese vocabulary."
           }
         ],
         "replies": [
           {
-            "id": "vm-2a",
-            "style": "Fingers Crossed",
-            "tone": "Polite",
-            "jp": "{本当|ほんとう}ですか！ありがとうございます、ここで{待|ま}っています！",
-            "en": "Really?! Thank you so much, I’ll wait right here!",
-            "nuance": "Simple, grateful polite Japanese.",
+            "id": "vw-3a",
+            "style": "Compare While Trying On",
+            "tone": "Sweet Spot",
+            "jp": "ありがとうございます！{鏡|かがみ}を{見|み}ながらサイズ{感|かん}をチェックしてみます。",
+            "en": "Thank you! Let me check the sizing while looking in the mirror.",
+            "nuance": "サイズ感 (how a watch wears on the wrist) is universal Japanese watch talk.",
             "breakdown": [
               {
-                "surface": "待っています",
-                "reading": "まっています",
-                "meaning": "I’ll be waiting (polite)",
-                "nuance": "Polite 〜ます form.",
-                "pattern": "masu"
+                "surface": "見ながら",
+                "reading": "みながら",
+                "meaning": "while looking (in the mirror)",
+                "nuance": "Verb stem + ながら.",
+                "pattern": "nagara"
               }
             ]
           },
           {
-            "id": "vm-2b",
-            "style": "Grab a Blind Box Too",
-            "tone": "Sweet Spot",
-            "jp": "わー、{残|のこ}ってるといいな！ランダムの{缶|かん}バッジも１つ{買|か}ってみます！",
-            "en": "Ooh, hope it’s still there! I’ll try buying one random pin badge too!",
-            "nuance": "残ってるといいな ('hope it’s left!') sounds super genuine.",
+            "id": "vw-3b",
+            "style": "Think It Over Gracefully",
+            "tone": "Polite",
+            "jp": "すごくいい{出会|であ}いですね！ちょっと{考|かんが}えながらもう{少|すこ}し{見|み}てもいいですか？",
+            "en": "What a great find! May I browse a little more while thinking it over?",
+            "nuance": "Polite, zero-pressure way to keep looking in a boutique.",
             "breakdown": [
               {
-                "surface": "買ってみます",
-                "reading": "かってみます",
-                "meaning": "I’ll try buying one",
-                "nuance": "Polite 〜ます + 〜てみる.",
-                "pattern": "masu"
+                "surface": "考えながら",
+                "reading": "かんがえながら",
+                "meaning": "while thinking it over",
+                "nuance": "Verb stem + ながら.",
+                "pattern": "nagara"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "speak-watches-coffee-wristcheck",
+    "mode": "speak",
+    "category": "watches",
+    "vibeTag": "Watch Talk",
+    "title": "Wrist Check Over Coffee With a Watch Friend",
+    "subtitle": "Casual collector banter: recalling references, debating straps, and hedging naturally",
+    "minutes": 3,
+    "level": "N3",
+    "status": "live",
+    "context": "You’re grabbing iced coffee in Tokyo with a Japanese watch friend and doing a casual wrist check.",
+    "patterns": [
+      "kke",
+      "mitaina",
+      "n-ja-nai",
+      "jan"
+    ],
+    "turns": [
+      {
+        "speaker": "Watch Friend",
+        "promptJp": "おっ、{今日|きょう}その{時計|とけい}なんだ！それって{限定|げんてい}モデルだっけ？",
+        "promptEn": "Ooh, you’re wearing that watch today! Wait, was that a limited edition model again?",
+        "promptBreakdown": [
+          {
+            "surface": "限定モデルだっけ",
+            "reading": "げんていもでるだっけ",
+            "meaning": "was it a limited model again?",
+            "nuance": "Casual 〜っけ recalling a detail about your friend’s watch.",
+            "pattern": "kke"
+          }
+        ],
+        "replies": [
+          {
+            "id": "wc-1a",
+            "style": "Casual Collector Banter",
+            "tone": "Sweet Spot",
+            "jp": "そうそう、{去年|きょねん}のマイクロブランド{限定|げんてい}！よく{覚|おぼ}えてたじゃん！",
+            "en": "Yep, last year’s microbrand limited edition! You remembered really well!",
+            "nuance": "Casual 〜じゃん praises a friend warmly.",
+            "breakdown": [
+              {
+                "surface": "覚えてたじゃん",
+                "reading": "おぼえてたじゃん",
+                "meaning": "you remembered, nice!",
+                "nuance": "Casual 〜じゃん (from じゃないか).",
+                "pattern": "jan"
+              }
+            ]
+          },
+          {
+            "id": "wc-1b",
+            "style": "Describe the Vibe With みたいな",
+            "tone": "Casual",
+            "jp": "いや、{定番|ていばん}だよ！ヴィンテージ{風|ふう}みたいなデザインで、{毎日|まいにち}{使|つか}いやすいんだ。",
+            "en": "Nah, it’s a regular model! It’s got a vintage-style kind of design so it’s easy to wear daily.",
+            "nuance": "〜みたいな softens a stylistic description just like English \"kind of\".",
+            "breakdown": [
+              {
+                "surface": "みたいな",
+                "reading": "みたいな",
+                "meaning": "kind of / -ish",
+                "nuance": "Casual conversational hedge.",
+                "pattern": "mitaina"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "speaker": "Watch Friend",
+        "promptJp": "めっちゃ{似合|にあ}ってる！{夏|なつ}はブレスじゃなくてラバーに{変|か}えるのもアリかな？",
+        "promptEn": "Suits you so well! In summer, switching to rubber instead of a bracelet could be a move too?",
+        "promptBreakdown": [
+          {
+            "surface": "アリ",
+            "reading": "あり",
+            "meaning": "a good move / totally works",
+            "nuance": "Huge everyday Japanese slang for \"I’m into it / totally viable\"."
+          }
+        ],
+        "replies": [
+          {
+            "id": "wc-2a",
+            "style": "Suggest a Color Combo",
+            "tone": "Sweet Spot",
+            "jp": "それ{絶対|ぜったい}かっこいいんじゃない？{黒|くろ}かネイビーのラバーとか！",
+            "en": "Wouldn’t that look super cool? Like black or navy rubber!",
+            "nuance": "〜んじゃない？ gives an enthusiastic, laid-back recommendation.",
+            "breakdown": [
+              {
+                "surface": "かっこいいんじゃない",
+                "reading": "かっこいいんじゃない",
+                "meaning": "wouldn’t it be cool?",
+                "nuance": "Casual 〜んじゃない？ suggestion.",
+                "pattern": "n-ja-nai"
+              }
+            ]
+          },
+          {
+            "id": "wc-2b",
+            "style": "Recall a Strap Shop",
+            "tone": "Casual",
+            "jp": "いいじゃん！そういえば、{銀座|ぎんざ}のベルト{屋|や}って{何時|なんじ}までだっけ？",
+            "en": "Nice! Speaking of which, until what time was that strap shop in Ginza open again?",
+            "nuance": "Seamless casual transition using じゃん + 〜っけ!",
+            "breakdown": [
+              {
+                "surface": "いいじゃん",
+                "reading": "いいじゃん",
+                "meaning": "sounds great!",
+                "nuance": "Casual 〜じゃん approval.",
+                "pattern": "jan"
+              },
+              {
+                "surface": "何時までだっけ",
+                "reading": "なんじまでだっけ",
+                "meaning": "until what time was it again?",
+                "nuance": "Casual 〜っけ for recalling hours/details.",
+                "pattern": "kke"
               }
             ]
           }

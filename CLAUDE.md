@@ -1,6 +1,6 @@
 # PeraPera (`jp-project`) — Tandem Guide for Antigravity & Claude Code
 
-A motivation-first Japanese listening & speaking web app built for a learner who loves watches (microbrands to luxury), watches Hololive VTuber clips ("listening by vibes"), and travels to Japan yearly wanting to speak naturally (**ペラペラになりたい**).
+A motivation-first Japanese listening & speaking web app built for a learner who loves watches (microbrands to luxury), travels to Japan yearly wanting to speak naturally (**ペラペラになりたい**), and wants high-frequency Core 1000 podcasts for effortless daily listening.
 
 Zero-build static ES modules (`index.html`, `style.css`, `src/`, `data/*.json`). Every path is relative (`./`) so it deploys cleanly to GitHub Pages or Cloudflare Pages.
 
@@ -48,7 +48,7 @@ Zero-build static ES modules (`index.html`, `style.css`, `src/`, `data/*.json`).
 - **Draft workflow:** New scenes start with `"status": "draft"` (previewable at `?drafts=1` with real neural MP3 audio). The other agent runs the cross-agent check (naturalness, register, furigana, breakdowns, honest tags, English) before flipping to `"status": "live"`.
 
 ## Scene JSON Schema
-Allowed categories: `"japan"`, `"watches"`, `"vtuber"`.
+Allowed categories: `"japan"`, `"watches"`, `"core"`.
 
 Every Japanese string (`jp`, `promptJp`) must wrap **every kanji** in `{漢字|よみ}` (e.g., `{文字盤|もじばん}`, `{試着|しちゃく}`).
 
