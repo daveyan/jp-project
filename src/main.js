@@ -1,0 +1,532 @@
+import { SCENES, getSceneById } from '../data/index.js';
+import { getState, updateSettings, markSceneComplete, toggleVaultItem, removeVaultItem, pickTodaysScene } from './state.js';
+import {
+  audioKeys,
+  loadAudioManifest,
+  onVoicesReady,
+  speakJa,
+  playSequence,
+  runShadowOnce,
+  setMediaSession
+} from './audio.js';
+import { toPlain } from './jp.js';
+import { ui, clearPlaybackState, initSceneState, showToast } from './ui.js';
+import { createRouter } from './router.js';
+import { shadowLabel } from './views/components.js';
+import { renderHome } from './views/home.js';
+import { renderScenes } from './views/scenes.js';
+import { renderVibes, getVibesAudioItems } from './views/vibes.js';
+import { renderSpeak } from './views/speak.js';
+import { renderVault } from './views/vault.js';
+
+const mainEl = document.getElementById('main');
+const navEl = document.getElementById('nav');
+
+const FOCUS_ATTRS = ['idx', 'id', 'val', 'tokKey', 'replyId', 'view'];
+
+function captureFocus() {
+  const active = document.activeElement;
+  if (!active || !mainEl || !mainEl.contains(active)) return null;
+  const act = active.dataset?.act;
+  if (!act) return null;
+  const descriptor = { act };
+  for (const attr of FOCUS_ATTRS) {
+    if (active.dataset[attr] !== undefined) {
+      descriptor[attr] = active.dataset[attr];
+    }
+  }
+  return descriptor;
+}
+
+function restoreFocus(desc) {
+  if (!desc || !mainEl) return;
+  const parts = [`[data-act="${CSS.escape(desc.act)}"]`];
+  const attrMap = {
+    idx: 'data-idx',
+    id: 'data-id',
+    val: 'data-val',
+    tokKey: 'data-tok-key',
+    replyId: 'data-reply-id',
+    view: 'data-view'
+  };
+  for (const [k, attr] of Object.entries(attrMap)) {
+    if (desc[k] !== undefined) {
+      parts.push(`[${attr}="${CSS.escape(desc[k])}"]`);
+    }
+  }
+  const el = mainEl.querySelector(parts.join(''));
+  if (el && typeof el.focus === 'function') {
+    el.focus({ preventScroll: true });
+  }
+}
+
+function pickNextScene(currentId) {
+  const others = SCENES.filter(s => s.id !== currentId);
+  return pickTodaysScene(others) || others[0] || null;
+}
+
+function renderNav() {
+  const state = getState();
+  const vaultCount = state.vault.length;
+  const activeTab = ui.view === 'scene' ? ui.prevListView : ui.view;
+
+  navEl.innerHTML = [
+    ['home', 'Home'],
+    ['scenes', 'Scenes'],
+    ['vault', vaultCount ? `Vault (${vaultCount})` : 'Vault']
+  ]
+    .map(
+      ([id, label]) => `
+      <button type="button" class="nav-btn${activeTab === id ? ' is-active' : ''}" data-act="nav" data-view="${id}" aria-current="${activeTab === id ? 'page' : 'false'}">
+        ${label}
+      </button>
+    `
+    )
+    .join('');
+}
+
+function render() {
+  const savedFocus = typeof CSS !== 'undefined' && CSS.escape ? captureFocus() : null;
+  renderNav();
+
+  if (ui.view === 'home') {
+    mainEl.innerHTML = renderHome(SCENES, ui);
+    const prefsEl = mainEl.querySelector('#prefs-card');
+    if (prefsEl) {
+      prefsEl.addEventListener('toggle', () => {
+        ui.prefsOpen = prefsEl.open;
+      });
+    }
+  } else if (ui.view === 'scenes') {
+    mainEl.innerHTML = renderScenes(SCENES, ui);
+  } else if (ui.view === 'vault') {
+    mainEl.innerHTML = renderVault(ui);
+  } else if (ui.view === 'scene') {
+    const scene = getSceneById(ui.sceneId);
+    if (!scene) {
+      mainEl.innerHTML = renderHome(SCENES, ui);
+    } else {
+      const nextScene = pickNextScene(scene.id);
+      mainEl.innerHTML =
+        scene.mode === 'vibes'
+          ? renderVibes(scene, ui, nextScene)
+          : renderSpeak(scene, ui, nextScene);
+    }
+  }
+
+  if (savedFocus) restoreFocus(savedFocus);
+}
+
+const router = createRouter(render);
+
+function updateShadowDom(phaseInfo) {
+  if (!ui.shadow) return;
+  const prevPhase = ui.shadow.phase;
+  ui.shadow = { ...ui.shadow, ...phaseInfo };
+
+  // Re-render when transitioning to 'done' so the Shadow button immediately flips back from Stop -> Shadow.
+  if (phaseInfo.phase === 'done' && prevPhase !== 'done') {
+    render();
+    return;
+  }
+
+  const bar = document.querySelector('[data-shadow-bar]');
+  if (!bar) {
+    render();
+    return;
+  }
+  const label = bar.querySelector('[data-shadow-label]');
+  const fill = bar.querySelector('[data-shadow-fill]');
+  const doneText = bar.dataset.doneText || undefined;
+  if (label) label.textContent = shadowLabel(ui.shadow, doneText);
+  if (fill) fill.style.width = `${Math.round((phaseInfo.progress || 0) * 100)}%`;
+}
+
+function startShadow(targetKey, plainText, audioKey = '') {
+  // Toggle off only while actively running; after 'done', one click starts a fresh run.
+  if (ui.shadow && ui.shadow.targetKey === targetKey && ui.shadow.phase !== 'done') {
+    clearPlaybackState();
+    render();
+    return;
+  }
+  clearPlaybackState();
+  ui.shadow = { targetKey, phase: 'listen', progress: 0, remaining: 0 };
+  render();
+
+  const { rate, voiceURI } = getState().settings;
+  runShadowOnce(plainText, {
+    audioKey,
+    rate,
+    voiceURI,
+    onPhase: info => {
+      if (!ui.shadow || ui.shadow.targetKey !== targetKey) return;
+      updateShadowDom(info);
+    }
+  });
+}
+
+function getCurrentScene() {
+  return ui.sceneId ? getSceneById(ui.sceneId) : null;
+}
+
+function getActiveSpeakReply(scene) {
+  const turn = scene.turns[ui.speak.turnIdx];
+  if (!turn) return null;
+  const chosenId = ui.speak.chosenByTurn[ui.speak.turnIdx];
+  return turn.replies.find(r => r.id === chosenId) || turn.replies[0] || null;
+}
+
+const ACTIONS = {
+  /* ---- Navigation & Preferences ---- */
+  nav: el => router.navigate(el.dataset.view || 'home'),
+  openScene: el => router.openScene(el.dataset.id),
+  backFromScene: () => router.navigate(ui.prevListView || 'home'),
+
+  shuffleToday: () => {
+    const current = ui.todayOverrideId || pickTodaysScene(SCENES)?.id;
+    const pool = SCENES.filter(s => s.id !== current);
+    if (pool.length) {
+      ui.todayOverrideId = pool[Math.floor(Math.random() * pool.length)].id;
+      render();
+    }
+  },
+
+  setFuri: el => {
+    updateSettings({ furi: el.dataset.val === '1' });
+    render();
+  },
+  toggleFuri: () => {
+    updateSettings({ furi: !getState().settings.furi });
+    render();
+  },
+  setVibesFirst: el => {
+    updateSettings({ vibesAudioFirst: el.dataset.val === '1' });
+    render();
+  },
+  setRate: el => {
+    updateSettings({ rate: Number(el.dataset.val) || 1.0 });
+    render();
+  },
+  filterCat: el => {
+    ui.categoryFilter = el.dataset.val || 'all';
+    render();
+  },
+  filterMode: el => {
+    ui.modeFilter = el.dataset.val || 'all';
+    render();
+  },
+
+  /* ---- Shared Audio & Breakdowns ---- */
+  speakText: el => {
+    const { rate, voiceURI } = getState().settings;
+    clearPlaybackState();
+    speakJa(el.dataset.text || '', { rate, voiceURI });
+  },
+  stopAudio: () => {
+    clearPlaybackState();
+    render();
+  },
+  inspectToken: (el, event) => {
+    event.stopPropagation();
+    const key = el.dataset.tokKey;
+    ui.activeTokenKey = ui.activeTokenKey === key ? null : key;
+    render();
+  },
+  closeBreakdown: (_el, event) => {
+    event.stopPropagation();
+    ui.activeTokenKey = null;
+    render();
+  },
+
+  /* ---- Vault ---- */
+  toggleVaultToken: (el, event) => {
+    event.stopPropagation();
+    const res = toggleVaultItem({
+      surface: el.dataset.surface,
+      reading: el.dataset.reading || '',
+      meaning: el.dataset.meaning,
+      nuance: el.dataset.nuance || '',
+      sceneId: el.dataset.sceneId || '',
+      sceneTitle: el.dataset.sceneTitle || ''
+    });
+    showToast(res.saved ? `Saved "${el.dataset.surface}" to Vault` : 'Removed from Vault');
+    render();
+  },
+  removeVault: el => {
+    removeVaultItem(el.dataset.id);
+    showToast('Removed from Vault');
+    render();
+  },
+  shuffleVault: () => {
+    const state = getState();
+    const items = state.vault;
+    if (!items.length) return;
+    clearPlaybackState();
+    ui.isShufflingVault = true;
+    render();
+
+    const { rate, voiceURI } = state.settings;
+    setMediaSession({
+      title: 'Phrase Vault — Audio Shuffle',
+      artist: 'PeraPera',
+      onStop: () => {
+        clearPlaybackState();
+        render();
+      }
+    });
+
+    playSequence(
+      items.map(x => ({ text: x.surface, audioKey: audioKeys.textKey(x.surface) })),
+      {
+        rate,
+        voiceURI,
+        pauseMs: 1100,
+        mediaTitle: 'Phrase Vault — Audio Shuffle',
+        onIndex: idx => {
+          ui.playingVaultIdx = idx;
+          render();
+        },
+        onDone: ({ error } = {}) => {
+          ui.isShufflingVault = false;
+          ui.playingVaultIdx = -1;
+          if (error) showToast('Audio playback unavailable');
+          render();
+        }
+      }
+    );
+  },
+
+  /* ---- Mode 1: Vibes ---- */
+  playFullVibes: () => {
+    const scene = getCurrentScene();
+    if (!scene || scene.mode !== 'vibes') return;
+    const { rate, voiceURI } = getState().settings;
+    clearPlaybackState();
+    ui.isPlayingFull = true;
+    render();
+
+    setMediaSession({
+      title: scene.title,
+      artist: `${scene.vibeTag} · PeraPera`,
+      onStop: () => {
+        clearPlaybackState();
+        render();
+      }
+    });
+
+    playSequence(getVibesAudioItems(scene), {
+      rate,
+      voiceURI,
+      pauseMs: 420,
+      mediaTitle: scene.title,
+      onIndex: idx => {
+        ui.playingLineIdx = idx;
+        render();
+      },
+      onDone: ({ error } = {}) => {
+        ui.isPlayingFull = false;
+        ui.playingLineIdx = -1;
+        if (error) showToast('Audio playback unavailable');
+        render();
+      }
+    });
+  },
+  playVibesLine: el => {
+    const scene = getCurrentScene();
+    if (!scene || scene.mode !== 'vibes') return;
+    const idx = Number(el.dataset.idx);
+    const line = scene.lines[idx];
+    if (!line) return;
+    const { rate, voiceURI } = getState().settings;
+    clearPlaybackState();
+    ui.playingLineIdx = idx;
+    render();
+    speakJa(toPlain(line.jp), {
+      audioKey: audioKeys.lineKey(scene.id, idx),
+      rate,
+      voiceURI
+    }).then(() => {
+      if (ui.playingLineIdx === idx) {
+        ui.playingLineIdx = -1;
+        render();
+      }
+    });
+  },
+  shadowVibesLine: el => {
+    const scene = getCurrentScene();
+    if (!scene || scene.mode !== 'vibes') return;
+    const idx = Number(el.dataset.idx);
+    const line = scene.lines[idx];
+    if (!line) return;
+    ui.vibes.revealedJp.add(idx);
+    startShadow(`v:${idx}`, toPlain(line.jp), audioKeys.lineKey(scene.id, idx));
+  },
+  revealVibesJp: el => {
+    ui.vibes.revealedJp.add(Number(el.dataset.idx));
+    render();
+  },
+  revealVibesEn: el => {
+    ui.vibes.revealedEn.add(Number(el.dataset.idx));
+    render();
+  },
+  vibesToggleAll: () => {
+    const scene = getCurrentScene();
+    if (!scene || scene.mode !== 'vibes') return;
+    const allOpen = scene.lines.every((_, idx) => ui.vibes.revealedJp.has(idx));
+    if (allOpen) {
+      ui.vibes.revealedJp.clear();
+      ui.vibes.revealedEn.clear();
+      ui.activeTokenKey = null;
+    } else {
+      scene.lines.forEach((_, idx) => ui.vibes.revealedJp.add(idx));
+    }
+    render();
+  },
+  finishVibes: () => {
+    const scene = getCurrentScene();
+    if (!scene) return;
+    scene.lines.forEach((_, idx) => ui.vibes.revealedJp.add(idx));
+    ui.vibes.finished = true;
+    markSceneComplete(scene.id);
+    render();
+  },
+
+  /* ---- Mode 2: Speak ---- */
+  playSpeakPrompt: () => {
+    const scene = getCurrentScene();
+    if (!scene || scene.mode !== 'speak') return;
+    const turn = scene.turns[ui.speak.turnIdx];
+    if (!turn) return;
+    const { rate, voiceURI } = getState().settings;
+    clearPlaybackState();
+    speakJa(toPlain(turn.promptJp), {
+      audioKey: audioKeys.promptKey(scene.id, ui.speak.turnIdx),
+      rate,
+      voiceURI
+    });
+  },
+  togglePromptEn: () => {
+    ui.speak.showPromptEn = !ui.speak.showPromptEn;
+    render();
+  },
+  pickReply: el => {
+    const replyId = el.dataset.replyId;
+    if (!replyId) return;
+    ui.speak.chosenByTurn[ui.speak.turnIdx] = replyId;
+    clearPlaybackState();
+    render();
+  },
+  playSpeakReply: () => {
+    const scene = getCurrentScene();
+    if (!scene || scene.mode !== 'speak') return;
+    const rep = getActiveSpeakReply(scene);
+    if (!rep) return;
+    const { rate, voiceURI } = getState().settings;
+    clearPlaybackState();
+    speakJa(toPlain(rep.jp), {
+      audioKey: audioKeys.replyKey(scene.id, ui.speak.turnIdx, rep.id),
+      rate,
+      voiceURI
+    });
+  },
+  shadowSpeakReply: () => {
+    const scene = getCurrentScene();
+    if (!scene || scene.mode !== 'speak') return;
+    const rep = getActiveSpeakReply(scene);
+    if (!rep) return;
+    startShadow(
+      `sr:${ui.speak.turnIdx}:${rep.id}`,
+      toPlain(rep.jp),
+      audioKeys.replyKey(scene.id, ui.speak.turnIdx, rep.id)
+    );
+  },
+  speakPrev: () => {
+    if (ui.speak.turnIdx <= 0) return;
+    clearPlaybackState();
+    ui.speak.turnIdx--;
+    ui.speak.showPromptEn = false;
+    ui.activeTokenKey = null;
+    render();
+  },
+  speakNext: () => {
+    const scene = getCurrentScene();
+    if (!scene || scene.mode !== 'speak') return;
+    clearPlaybackState();
+    ui.activeTokenKey = null;
+    if (ui.speak.turnIdx < scene.turns.length - 1) {
+      ui.speak.turnIdx++;
+      ui.speak.showPromptEn = false;
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else {
+      ui.speak.finished = true;
+      markSceneComplete(scene.id);
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  },
+  restartSpeak: () => {
+    const scene = getCurrentScene();
+    if (!scene) return;
+    initSceneState(scene);
+    render();
+  }
+};
+
+document.addEventListener('click', event => {
+  const target = event.target.closest('[data-act]');
+  if (!target) return;
+  const handler = ACTIONS[target.dataset.act];
+  if (handler) handler(target, event);
+});
+
+document.addEventListener('change', event => {
+  const target = event.target.closest('[data-change]');
+  if (!target) return;
+  if (target.dataset.change === 'setVoice') {
+    updateSettings({ voiceURI: target.value });
+  }
+});
+
+document.addEventListener('keydown', event => {
+  if (event.metaKey || event.ctrlKey || event.altKey || event.repeat) return;
+  if (event.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(event.target.tagName)) return;
+
+  if (event.key === 'Escape') {
+    if (ui.activeTokenKey) {
+      ui.activeTokenKey = null;
+      render();
+    } else if (ui.isPlayingFull || ui.playingLineIdx !== -1 || ui.shadow || ui.isShufflingVault) {
+      clearPlaybackState();
+      render();
+    }
+  } else if (event.key.toLowerCase() === 'f' && ui.view === 'scene') {
+    updateSettings({ furi: !getState().settings.furi });
+    render();
+  }
+});
+
+window.addEventListener('hashchange', router.syncFromHash);
+
+// Pocket listening: keep Full Scene & Vault Audio Shuffle playing when screen locks,
+// only stopping visual shadowing (rAF pauses when hidden) and keeping UI in sync on return.
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) {
+    if (ui.shadow && ui.shadow.phase !== 'done') {
+      clearPlaybackState();
+      render();
+    }
+  } else {
+    render();
+  }
+});
+
+loadAudioManifest().then(() => {
+  if (ui.view === 'home' && ui.prefsOpen) render();
+});
+
+onVoicesReady(() => {
+  if (ui.view === 'home' && ui.prefsOpen) render();
+});
+
+router.syncFromHash();

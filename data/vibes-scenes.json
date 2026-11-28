@@ -1,0 +1,603 @@
+[
+  {
+    "id": "vibes-japan-ramen-recs",
+    "mode": "vibes",
+    "category": "japan",
+    "vibeTag": "Japan Talk",
+    "title": "Local Ramen & Neighborhood Recs",
+    "subtitle": "Natural everyday chat about food spots you’ll actually have in Tokyo",
+    "minutes": 2,
+    "context": "Catching up with a local friend at a café in Shibuya—they tip you off to their favorite ramen spot nearby.",
+    "lines": [
+      {
+        "speaker": "Kenji",
+        "jp": "ていうか、{今日|きょう}のお{昼|ひる}もう{決|き}めた？まだならめっちゃいい{店|みせ}あるよ。",
+        "en": "By the way, did you decide on lunch yet? If not, there’s an awesome spot nearby.",
+        "breakdown": [
+          {
+            "surface": "ていうか",
+            "reading": "ていうか",
+            "meaning": "By the way / Speaking of which",
+            "nuance": "Natural topic-shifter you hear constantly in everyday chats and streams."
+          },
+          {
+            "surface": "まだなら",
+            "reading": "まだなら",
+            "meaning": "if you haven’t yet",
+            "nuance": "Short, effortless conditional (\"if still not...\")."
+          },
+          {
+            "surface": "めっちゃいい店",
+            "reading": "めっちゃいいみせ",
+            "meaning": "a seriously great place",
+            "nuance": "店 (みせ) covers restaurants, cafés, bars, and shops."
+          }
+        ]
+      },
+      {
+        "speaker": "Yuki",
+        "jp": "え、まだ{決|き}めてない！どんな{感|かん}じの{店|みせ}？",
+        "en": "Oh, I haven’t decided yet! What kind of place is it?",
+        "breakdown": [
+          {
+            "surface": "決めてない",
+            "reading": "きめてない",
+            "meaning": "haven’t decided",
+            "nuance": "Natural spoken contraction of 決めていない."
+          },
+          {
+            "surface": "どんな感じ",
+            "reading": "どんなかんじ",
+            "meaning": "what kind of vibe / what’s it like?",
+            "nuance": "One of the most useful everyday questions in Japan."
+          }
+        ]
+      },
+      {
+        "speaker": "Kenji",
+        "jp": "{駅|えき}から{歩|ある}いて５{分|ふん}くらいのラーメン{屋|や}なんだけど、スープがマジで{濃厚|のうこう}なんだよね。",
+        "en": "It’s a ramen shop like 5 minutes from the station, and the broth is seriously rich.",
+        "breakdown": [
+          {
+            "surface": "歩いて５分くらい",
+            "reading": "あるいてごふんくらい",
+            "meaning": "about a 5-minute walk",
+            "nuance": "Standard way locals describe distance."
+          },
+          {
+            "surface": "なんだけど",
+            "reading": "なんだけど",
+            "meaning": "it is [X], and...",
+            "nuance": "Connects background context smoothly before the main point."
+          },
+          {
+            "surface": "濃厚なんだよね",
+            "reading": "のうこうなんだよね",
+            "meaning": "it’s rich/thick, you know",
+            "nuance": "濃厚 is the go-to foodie word for rich ramen broth, matcha, or desserts."
+          }
+        ]
+      },
+      {
+        "speaker": "Yuki",
+        "jp": "うわ、{聞|き}いただけでお{腹|なか}すいてきた！{並|なら}ぶかな？",
+        "en": "Whoa, just hearing about it made me hungry! Do you think there’ll be a line?",
+        "breakdown": [
+          {
+            "surface": "聞いただけで",
+            "reading": "きいただけで",
+            "meaning": "just from hearing about it",
+            "nuance": "〜ただけで = \"just by doing X...\""
+          },
+          {
+            "surface": "お腹すいてきた",
+            "reading": "おなかすいてきた",
+            "meaning": "starting to get hungry",
+            "nuance": "〜てきた shows a feeling coming on right now."
+          },
+          {
+            "surface": "並ぶかな",
+            "reading": "ならぶかな",
+            "meaning": "I wonder if there’s a wait/line",
+            "nuance": "並ぶ (\"line up\") is used everywhere for busy restaurants in Japan."
+          }
+        ]
+      },
+      {
+        "speaker": "Kenji",
+        "jp": "１２{時|じ}{前|まえ}ならすんなり{入|はい}れるはず！そろそろ{行|い}っちゃおうか。",
+        "en": "Before noon we should be able to get right in! Shall we head over now?",
+        "breakdown": [
+          {
+            "surface": "すんなり入れるはず",
+            "reading": "すんなりはいれるはず",
+            "meaning": "should be able to get in smoothly/easily",
+            "nuance": "すんなり (\"smoothly / without a hitch\") + はず (\"should be\") sounds super native."
+          },
+          {
+            "surface": "そろそろ行っちゃおうか",
+            "reading": "そろそろいっちゃおうか",
+            "meaning": "shall we head out soon?",
+            "nuance": "そろそろ (\"about time to...\") is the ultimate casual transition phrase."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "vibes-vtuber-horror",
+    "mode": "vibes",
+    "category": "vtuber",
+    "vibeTag": "VTuber Clip",
+    "title": "Horror Game Panic",
+    "subtitle": "Fast reactions, fillers, and contractions you hear in every stream clip",
+    "minutes": 2,
+    "context": "A streamer insists this horror game is totally fine—right before something moves in the dark.",
+    "lines": [
+      {
+        "speaker": "Streamer",
+        "jp": "いや、{全然|ぜんぜん}{怖|こわ}くないんだけど。{余裕|よゆう}っしょ！",
+        "en": "Nah, it’s not scary at all though. Piece of cake!",
+        "breakdown": [
+          {
+            "surface": "いや",
+            "reading": "いや",
+            "meaning": "Nah / I mean",
+            "nuance": "Super common conversational opener to push back lightly or react to chat."
+          },
+          {
+            "surface": "全然怖くないんだけど",
+            "reading": "ぜんぜんこわくないんだけど",
+            "meaning": "not scary at all, though",
+            "nuance": "〜んだけど at the end softens a statement or leaves room for chat to react."
+          },
+          {
+            "surface": "余裕っしょ",
+            "reading": "よゆうっしょ",
+            "meaning": "totally easy / piece of cake, right?",
+            "nuance": "っしょ is a very casual contraction of でしょう (\"right?\")."
+          }
+        ]
+      },
+      {
+        "speaker": "Streamer",
+        "jp": "え、{待|ま}って{待|ま}って、{今|いま}なんか{音|おと}しなかった？",
+        "en": "Wait, hold on—didn’t something just make a sound?",
+        "breakdown": [
+          {
+            "surface": "待って待って",
+            "reading": "まってまって",
+            "meaning": "Wait, hold on!",
+            "nuance": "Doubling て-form is instant panic/excitement energy in spoken Japanese."
+          },
+          {
+            "surface": "なんか",
+            "reading": "なんか",
+            "meaning": "like / something / somehow",
+            "nuance": "Contraction of なにか; also the #1 casual filler word (\"like...\")."
+          },
+          {
+            "surface": "音しなかった",
+            "reading": "おとしなかった",
+            "meaning": "didn’t a sound happen?",
+            "nuance": "音がする = \"to make a sound / a sound is heard\". Dropping が is natural in fast speech."
+          }
+        ]
+      },
+      {
+        "speaker": "Streamer",
+        "jp": "うわっ！{無理|むり}{無理|むり}{無理|むり}！{絶対|ぜったい}{後ろ|うしろ}にいるじゃん！",
+        "en": "Whoa! Nope, nope, nope! It’s totally right behind me!",
+        "breakdown": [
+          {
+            "surface": "無理無理無理",
+            "reading": "むりむりむり",
+            "meaning": "No way! / I can’t handle this!",
+            "nuance": "無理 literally means \"impossible\", but in casual speech it means \"nope, I’m out.\""
+          },
+          {
+            "surface": "絶対",
+            "reading": "ぜったい",
+            "meaning": "100% / definitely",
+            "nuance": "Used constantly for emphasis in streams and manga."
+          },
+          {
+            "surface": "いるじゃん",
+            "reading": "いるじゃん",
+            "meaning": "it’s right there, isn’t it!",
+            "nuance": "〜じゃん (contraction of じゃないか) calls out something obvious (\"see?!\")."
+          }
+        ]
+      },
+      {
+        "speaker": "Streamer",
+        "jp": "ちょっと、フラグ{回収|かいしゅう}{早|はや}すぎない！？",
+        "en": "Hey, wasn’t that jinx way too fast?!",
+        "breakdown": [
+          {
+            "surface": "フラグ回収",
+            "reading": "ふらぐかいしゅう",
+            "meaning": "paying off a flag / jinxing yourself",
+            "nuance": "Huge anime, manga, and VTuber slang: setting up a \"flag\" (like \"it’s easy!\") and immediately triggering the consequence."
+          },
+          {
+            "surface": "早すぎない",
+            "reading": "はやすぎない",
+            "meaning": "isn’t it too fast?",
+            "nuance": "Stem + すぎない？ = \"isn’t that way too ___?\" (rhetorical exclamation)."
+          }
+        ]
+      },
+      {
+        "speaker": "Streamer",
+        "jp": "いや{笑|わら}ってる{場合|ばあい}じゃないって！{心臓|しんぞう}{止|と}まるかと{思|おも}ったわ！",
+        "en": "Hey, this is no time to laugh! I thought my heart was gonna stop!",
+        "breakdown": [
+          {
+            "surface": "笑ってる場合じゃないって",
+            "reading": "わらってるばあいじゃないって",
+            "meaning": "it’s no time to be laughing, I’m telling you!",
+            "nuance": "笑っている contracts to 笑ってる; trailing って adds \"seriously / come on!\" to chat."
+          },
+          {
+            "surface": "止まるかと思ったわ",
+            "reading": "とまるかとおもったわ",
+            "meaning": "I thought it was going to stop, man",
+            "nuance": "〜かと思った = \"I almost thought...\"; casual trailing わ adds mild exclamation/exhaustion."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "vibes-vtuber-zatsudan",
+    "mode": "vibes",
+    "category": "vtuber",
+    "vibeTag": "VTuber Zatsudan",
+    "title": "Late-Night Chatting Tangent",
+    "subtitle": "Conversational connectors and slang from casual zatsudan streams",
+    "minutes": 2,
+    "context": "Mid-stream chatting: the streamer gets sidetracked talking about a new manga they binge-read at 3 AM.",
+    "lines": [
+      {
+        "speaker": "Streamer",
+        "jp": "ていうか、{昨日|きのう}ヤバい{漫画|まんが}{見|み}つけちゃってさ。",
+        "en": "Oh by the way, I stumbled onto an insane manga yesterday.",
+        "breakdown": [
+          {
+            "surface": "ていうか",
+            "reading": "ていうか",
+            "meaning": "Speaking of which / Actually / Wait",
+            "nuance": "Classic tangent-switcher in spoken Japanese (from というか)."
+          },
+          {
+            "surface": "ヤバい",
+            "reading": "やばい",
+            "meaning": "insane / crazy good / wild",
+            "nuance": "Context decides if it’s awesome or terrible—here it means \"dangerously good.\""
+          },
+          {
+            "surface": "見つけちゃってさ",
+            "reading": "みつけちゃってさ",
+            "meaning": "ended up finding, you know...",
+            "nuance": "〜ちゃう (〜てしまう) + さ sets up a story casually for the listener."
+          }
+        ]
+      },
+      {
+        "speaker": "Streamer",
+        "jp": "１{話|わ}だけ{読|よ}むつもりが、{気|き}づいたら{朝|あさ}だったんだよね。",
+        "en": "I only meant to read one chapter, and before I knew it, it was morning.",
+        "breakdown": [
+          {
+            "surface": "つもり",
+            "reading": "つもり",
+            "meaning": "intention / meant to",
+            "nuance": "〜つもりが = \"I intended to X, but instead...\""
+          },
+          {
+            "surface": "気づいたら",
+            "reading": "きづいたら",
+            "meaning": "before I realized it / next thing I knew",
+            "nuance": "Super natural storytelling phrase for losing track of time."
+          },
+          {
+            "surface": "だったんだよね",
+            "reading": "だったんだよね",
+            "meaning": "it turned out to be..., you know",
+            "nuance": "んだよね invites empathy—very warm, conversational stream cadence."
+          }
+        ]
+      },
+      {
+        "speaker": "Streamer",
+        "jp": "あー、コメントにも{知|し}ってる{人|ひと}いる！それな！めっちゃ{沼|ぬま}るよね！",
+        "en": "Ooh, people in chat know it too! Right?! It pulls you right down the rabbit hole!",
+        "breakdown": [
+          {
+            "surface": "それな",
+            "reading": "それな",
+            "meaning": "SO true! / Literally that!",
+            "nuance": "Ultra-common slang agreement (\"facts!\", \"right?!\")."
+          },
+          {
+            "surface": "めっちゃ",
+            "reading": "めっちゃ",
+            "meaning": "super / ridiculously",
+            "nuance": "Originally Kansai slang, now standard casual Japanese everywhere."
+          },
+          {
+            "surface": "沼る",
+            "reading": "ぬまる",
+            "meaning": "to fall deep into a rabbit hole / get obsessed",
+            "nuance": "From 沼 (swamp). Huge in anime, manga, and VTuber fandoms."
+          }
+        ]
+      },
+      {
+        "speaker": "Streamer",
+        "jp": "えーっと、{次|つぎ}の{巻|かん}いつ{出|で}るんだっけ？{来月|らいげつ}？",
+        "en": "Uhh, when does the next volume come out again? Next month?",
+        "breakdown": [
+          {
+            "surface": "えーっと",
+            "reading": "えーっと",
+            "meaning": "Uhh / Let’s see...",
+            "nuance": "Buying thinking time while recalling something."
+          },
+          {
+            "surface": "出るんだっけ",
+            "reading": "でるんだっけ",
+            "meaning": "does it come out again?",
+            "nuance": "〜だっけ is for recalling something you feel like you should remember."
+          }
+        ]
+      },
+      {
+        "speaker": "Streamer",
+        "jp": "もう{発売|はつばい}{日|び}まで{待|ま}てないんだけど！{助|たす}けて！",
+        "en": "I seriously can’t wait until release day! Save me!",
+        "breakdown": [
+          {
+            "surface": "待てないんだけど",
+            "reading": "まてないんだけど",
+            "meaning": "I can’t wait, seriously!",
+            "nuance": "Trailing んだけど expresses exasperated excitement."
+          },
+          {
+            "surface": "助けて",
+            "reading": "たすけて",
+            "meaning": "Help me! / Save me!",
+            "nuance": "Often used dramatically/playfully in fandoms (\"I can’t handle this!\")."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "vibes-watches-collector-chat",
+    "mode": "vibes",
+    "category": "watches",
+    "vibeTag": "Watch Talk",
+    "title": "Microbrands & Dial Details",
+    "subtitle": "Natural collector banter about case size, dials, and exhibition casebacks",
+    "minutes": 2,
+    "context": "Two watch fans meet for coffee and immediately spot what’s on each other’s wrist.",
+    "lines": [
+      {
+        "speaker": "Takumi",
+        "jp": "あれ、その{時計|とけい}めっちゃかっこいいね！どこのブランド？",
+        "en": "Whoa, that watch is super slick! What brand is it?",
+        "breakdown": [
+          {
+            "surface": "めっちゃかっこいいね",
+            "reading": "めっちゃかっこいいね",
+            "meaning": "super cool / sharp-looking",
+            "nuance": "Casual, genuine compliment—the easiest way to start watch talk."
+          },
+          {
+            "surface": "どこのブランド",
+            "reading": "どこのぶらんど",
+            "meaning": "what brand is it?",
+            "nuance": "In Japanese, asking \"what brand\" naturally uses どこの (\"from where\")."
+          }
+        ]
+      },
+      {
+        "speaker": "Haruto",
+        "jp": "これ、{最近|さいきん}{話題|わだい}のマイクロブランドなんだよね。{文字盤|もじばん}の{色|いろ}に{一目惚|ひとめぼ}れしちゃって。",
+        "en": "It’s a microbrand people have been talking about lately. I fell in love with the dial color at first sight.",
+        "breakdown": [
+          {
+            "surface": "最近話題の",
+            "reading": "さいきんわだいの",
+            "meaning": "getting buzz lately / trending",
+            "nuance": "Great way to describe an up-and-coming microbrand."
+          },
+          {
+            "surface": "文字盤",
+            "reading": "もじばん",
+            "meaning": "watch dial",
+            "nuance": "Essential watch vocabulary—comes up in every single watch conversation."
+          },
+          {
+            "surface": "一目惚れしちゃって",
+            "reading": "ひとめぼれしちゃって",
+            "meaning": "fell in love at first sight (couldn’t help it)",
+            "nuance": "一目惚れ + ちゃう = \"totally fell for it immediately.\""
+          }
+        ]
+      },
+      {
+        "speaker": "Takumi",
+        "jp": "ケース{径|けい}３８ミリくらい？{腕|うで}なじみめっちゃ{良|よ}さそうじゃん！",
+        "en": "Is the case around 38mm? Looks like it wears super nicely on the wrist!",
+        "breakdown": [
+          {
+            "surface": "ケース径",
+            "reading": "けーすけい",
+            "meaning": "case diameter",
+            "nuance": "Standard Japanese horology term (径 = diameter)."
+          },
+          {
+            "surface": "腕なじみ",
+            "reading": "うでなじみ",
+            "meaning": "how well it sits/wears on the wrist",
+            "nuance": "Pure watch-enthusiast Japanese—staff in Ginza use this word all the time!"
+          }
+        ]
+      },
+      {
+        "speaker": "Haruto",
+        "jp": "そう、３８ミリ！しかも{裏|うら}スケで{機械|きかい}{式|しき}の{動|うご}きが{見|み}えるんだよ。コスパえぐくない？",
+        "en": "Yeah, 38mm! Plus it has an exhibition caseback so you can see the mechanical movement. Insane value, right?",
+        "breakdown": [
+          {
+            "surface": "裏スケ",
+            "reading": "うらすけ",
+            "meaning": "exhibition / see-through caseback",
+            "nuance": "Short for 裏スケルトン—everyday Japanese watch collector slang!"
+          },
+          {
+            "surface": "機械式",
+            "reading": "きかいしき",
+            "meaning": "mechanical (watch)",
+            "nuance": "Contrast with クォーツ (quartz). Automatic is 自動巻き, hand-wound is 手巻き."
+          },
+          {
+            "surface": "コスパえぐくない",
+            "reading": "こすぱえぐくない",
+            "meaning": "isn’t the value-for-money insane?",
+            "nuance": "えぐい is casual slang for \"wild / crazy good.\""
+          }
+        ]
+      },
+      {
+        "speaker": "Takumi",
+        "jp": "ヤバい、ちょっと{欲|ほ}しくなってきたわ…{時計|とけい}{沼|ぬま}って{本当|ほんとう}に{深|ふか}いよね。",
+        "en": "Oh no, now I kind of want one… the watch rabbit hole really runs deep, huh.",
+        "breakdown": [
+          {
+            "surface": "欲しくなってきた",
+            "reading": "ほしくなってきた",
+            "meaning": "starting to want one",
+            "nuance": "〜なってくる = a feeling creeping up on you."
+          },
+          {
+            "surface": "時計沼",
+            "reading": "とけいぬま",
+            "meaning": "the watch rabbit hole",
+            "nuance": "Same 沼 (swamp/rabbit hole) slang used in anime and VTuber fandoms!"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "vibes-watches-nakano-hunt",
+    "mode": "vibes",
+    "category": "watches",
+    "vibeTag": "Watch Talk",
+    "title": "Vintage Hunting in Nakano Broadway",
+    "subtitle": "Window-shopping rare luxury & vintage pieces on Tokyo’s famous watch floor",
+    "minutes": 2,
+    "context": "Walking down the 3rd floor of Nakano Broadway, two collectors stop dead in front of a display case.",
+    "lines": [
+      {
+        "speaker": "Haruto",
+        "jp": "ちょ、{待|ま}って！あの{棚|たな}の{奥|おく}にあるの、ヴィンテージのグランドセイコーじゃない？",
+        "en": "Whoa, wait! In the back of that display case—isn’t that a vintage Grand Seiko?",
+        "breakdown": [
+          {
+            "surface": "棚の奥",
+            "reading": "たなのおく",
+            "meaning": "the back of the shelf / display case",
+            "nuance": "Super handy directional phrase when pointing something out in a shop."
+          },
+          {
+            "surface": "ヴィンテージ",
+            "reading": "びんてーじ",
+            "meaning": "vintage",
+            "nuance": "Used alongside アンティーク (antique) in Japanese watch shops."
+          }
+        ]
+      },
+      {
+        "speaker": "Takumi",
+        "jp": "うわ、マジだ！しかも{状態|じょうたい}めっちゃきれいじゃん！{箱|はこ}と{保証書|ほしょうしょ}もついてるっぽいよ。",
+        "en": "Whoa, for real! And the condition is super clean! Looks like it even has box and papers.",
+        "breakdown": [
+          {
+            "surface": "状態めっちゃきれい",
+            "reading": "じょうたいめっちゃきれい",
+            "meaning": "condition is super clean",
+            "nuance": "状態 (condition) is the #1 word when checking pre-owned watches in Japan."
+          },
+          {
+            "surface": "箱と保証書",
+            "reading": "はことほしょうしょ",
+            "meaning": "box and warranty papers (full set)",
+            "nuance": "Often called 付属品あり (accessories included) or ギャラ付き (with guarantee card)."
+          }
+        ]
+      },
+      {
+        "speaker": "Haruto",
+        "jp": "{最近|さいきん}この{年代|ねんだい}のモデル、どんどん{値上|ねあ}がりしてるんだよね。",
+        "en": "Models from this era have been climbing in price nonstop lately, you know.",
+        "breakdown": [
+          {
+            "surface": "この年代のモデル",
+            "reading": "このねんだいのもでる",
+            "meaning": "models from this era/decade",
+            "nuance": "Natural way to talk about 60s/70s/90s references."
+          },
+          {
+            "surface": "どんどん値上がりしてる",
+            "reading": "どんどんねあがりしてる",
+            "meaning": "steadily going up in price",
+            "nuance": "どんどん adds the feeling of steady, unstoppable momentum."
+          }
+        ]
+      },
+      {
+        "speaker": "Takumi",
+        "jp": "ヴィンテージって{本当|ほんとう}に{一期一会|いちごいちえ}だからね。とりあえず{見|み}せてもらうだけ{見|み}せてもらおうよ！",
+        "en": "Vintage watches really are once-in-a-lifetime finds. Let’s at least ask to take a look at it!",
+        "breakdown": [
+          {
+            "surface": "一期一会",
+            "reading": "いちごいちえ",
+            "meaning": "a once-in-a-lifetime encounter",
+            "nuance": "Classic Japanese four-character idiom—collectors love using it for rare finds!"
+          },
+          {
+            "surface": "見せてもらうだけ",
+            "reading": "みせてもらうだけ",
+            "meaning": "just ask to have a look",
+            "nuance": "Zero-pressure way to suggest browsing up close."
+          }
+        ]
+      },
+      {
+        "speaker": "Haruto",
+        "jp": "そう{言|い}って{試着|しちゃく}したら、{絶対|ぜったい}{買|か}っちゃうパターンなんだよなあ。",
+        "en": "Every time we say that and try it on, we totally end up buying it though…",
+        "breakdown": [
+          {
+            "surface": "試着したら",
+            "reading": "しちゃくしたら",
+            "meaning": "once you try it on",
+            "nuance": "試着 applies to watches just like clothes!"
+          },
+          {
+            "surface": "買っちゃうパターン",
+            "reading": "かっちゃうぱたーん",
+            "meaning": "the classic \"end up buying it\" pattern",
+            "nuance": "〜パターン is fun casual Japanese for a predictable outcome."
+          }
+        ]
+      }
+    ]
+  }
+]
