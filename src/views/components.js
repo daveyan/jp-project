@@ -3,6 +3,7 @@
 import { getPatternById } from '../../data/index.js';
 import { esc } from '../jp.js';
 import { isInVault } from '../state.js';
+import { renderPitchSection } from './pitch-view.js';
 
 export function catClass(cat) {
   if (cat === 'core') return 'cat-core';
@@ -75,6 +76,7 @@ export function renderBreakdownDrawer(item, scene) {
       </div>
       <p class="bd-meaning">${esc(item.meaning)}</p>
       <p class="bd-nuance">${esc(item.nuance)}</p>
+      ${renderPitchSection(item.surface)}
       ${renderPatternLink(item.pattern)}
     </div>
   `;

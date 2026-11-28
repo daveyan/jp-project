@@ -50,3 +50,49 @@ export function getSceneById(id) {
 export function getPatternById(id) {
   return PATTERN_BY_ID.get(id) || null;
 }
+
+/* ---------- Lazy Core 1000 Vocab & Pitch Links ---------- */
+
+let vocabPromise = null;
+let vocabLoaded = false;
+let vocabById = new Map();
+let vocabLinks = {};
+
+export function loadVocab() {
+  if (vocabPromise) return vocabPromise;
+  vocabPromise = Promise.all([loadJson('./vocab.json'), loadJson('./vocab-links.json')])
+    .then(([vocabList, linksObj]) => {
+      vocabById = new Map((vocabList || []).map(v => [v.id, v]));
+      vocabLinks = linksObj && typeof linksObj === 'object' ? linksObj : {};
+      vocabLoaded = true;
+      return true;
+    })
+    .catch(() => {
+      vocabLoaded = false;
+      vocabPromise = null;
+      return false;
+    });
+  return vocabPromise;
+}
+
+export function isVocabLoaded() {
+  return vocabLoaded;
+}
+
+export function getVocabById(id) {
+  return vocabById.get(id) || null;
+}
+
+export function getVocabEntriesForText(plainText) {
+  if (!vocabLoaded || !plainText) return [];
+  const ids = vocabLinks[plainText];
+  if (!Array.isArray(ids) || !ids.length) return [];
+  const out = [];
+  for (const id of ids) {
+    const entry = vocabById.get(id);
+    if (entry && Array.isArray(entry.accent) && entry.accent.length) {
+      out.push(entry);
+    }
+  }
+  return out;
+}

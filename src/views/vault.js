@@ -1,6 +1,7 @@
 import { SCENES, getSceneById, getPatternById } from '../../data/index.js';
 import { esc } from '../jp.js';
 import { getState, isSceneCompleted } from '../state.js';
+import { renderPitchSection } from './pitch-view.js';
 
 function getMetPatterns() {
   const counts = new Map();
@@ -62,6 +63,7 @@ export function renderVault(ui) {
                 </div>
                 <p class="bd-meaning">${esc(item.meaning)}</p>
                 ${item.nuance ? `<p class="bd-nuance">${esc(item.nuance)}</p>` : ''}
+                ${renderPitchSection(item.surface, { compact: true })}
                 ${
                   item.sceneId && getSceneById(item.sceneId)
                     ? `<button type="button" class="link-btn tiny" data-act="openScene" data-id="${esc(item.sceneId)}">From: ${esc(item.sceneTitle || item.sceneId)} →</button>`

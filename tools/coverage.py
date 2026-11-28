@@ -59,6 +59,50 @@ def scene_breakdown_surfaces(scene: dict) -> set[str]:
     return surfaces
 
 
+def load_vocab_data() -> tuple[list[dict], dict[str, list[str]]]:
+    vpath = ROOT / 'data' / 'vocab.json'
+    lpath = ROOT / 'data' / 'vocab-links.json'
+    if not vpath.exists() or not lpath.exists():
+        return [], {}
+    return json.loads(vpath.read_text(encoding='utf-8')), json.loads(lpath.read_text(encoding='utf-8'))
+
+
+def compute_core_vocab_stats(scenes: list[dict], vocab: list[dict], links: dict[str, list[str]]) -> tuple[dict[str, set[str]], dict[str, set[str]]]:
+    taught_in: dict[str, set[str]] = defaultdict(set)
+    met_in: dict[str, set[str]] = defaultdict(set)
+    for s in scenes:
+        sid = s['id']
+        for sf in scene_breakdown_surfaces(s):
+            for vid in links.get(sf, []):
+                taught_in[vid].add(sid)
+        for txt in scene_plain_texts(s):
+            for vid in links.get(txt, []):
+                met_in[vid].add(sid)
+    return taught_in, met_in
+
+
+def print_core_vocab_report(scenes: list[dict], include_drafts: bool) -> None:
+    vocab, links = load_vocab_data()
+    if not vocab:
+        return
+    pool = scenes if include_drafts else [s for s in scenes if s.get('status') == 'live']
+    taught_in, met_in = compute_core_vocab_stats(pool, vocab, links)
+    by_rank = sorted(vocab, key=lambda e: e['rank'])
+
+    untaught = [e for e in by_rank if not taught_in[e['id']]]
+    line_only = [e for e in by_rank if not taught_in[e['id']] and met_in[e['id']]]
+    never_met = [e for e in by_rank if not taught_in[e['id']] and not met_in[e['id']]]
+    taught = [e for e in by_rank if taught_in[e['id']]]
+
+    print('\n4. CORE 1000 VOCAB COVERAGE:')
+    print(f'   Taught in breakdowns: {len(taught)} / {len(vocab)}')
+    print(f'   Met in lines only:    {len(line_only)}')
+    print(f'   Not yet met:          {len(never_met)}')
+    if untaught:
+        top_next = ', '.join(f'{e["word"]} (#{e["rank"]})' for e in untaught[:15])
+        print(f'   Top untaught by rank: {top_next}')
+
+
 def print_report(patterns: list[dict], scenes: list[dict], include_drafts: bool) -> None:
     pool = scenes if include_drafts else [s for s in scenes if s.get('status') == 'live']
     drafts = [s for s in scenes if s.get('status') == 'draft']
@@ -121,6 +165,8 @@ def print_report(patterns: list[dict], scenes: list[dict], include_drafts: bool)
     if hints == 0:
         print('   (none)')
 
+    print_core_vocab_report(scenes, include_drafts)
+
 
 def suggest_briefs(patterns: list[dict], scenes: list[dict], count: int, include_drafts: bool) -> None:
     pool = scenes if include_drafts else [s for s in scenes if s.get('status') == 'live']
@@ -155,6 +201,11 @@ def suggest_briefs(patterns: list[dict], scenes: list[dict], count: int, include
             return None
         cands.sort(key=lambda p: (pat_counts[p['id']], p.get('priority', 3), p['id']))
         return cands[0]
+
+    vocab, links = load_vocab_data()
+    taught_in, _met_in = compute_core_vocab_stats(pool, vocab, links) if vocab else ({}, {})
+    untaught_vocab = [e for e in sorted(vocab, key=lambda x: x['rank']) if not taught_in.get(e['id'])]
+    vocab_cursor = 0
 
     print(f'=== Suggested Scene Briefs ({count}) ===\n')
     for i in range(count):
@@ -207,6 +258,12 @@ def suggest_briefs(patterns: list[dict], scenes: list[dict], count: int, include
         print(f'--- Brief #{i + 1} ---')
         print(f'Mode: {mode} · Category: {cat} · Level: {scene_level}')
         print(f'Patterns: {pat_desc}')
+        if untaught_vocab:
+            chunk = untaught_vocab[vocab_cursor : vocab_cursor + 4]
+            vocab_cursor += len(chunk)
+            if chunk:
+                vdesc = ', '.join(f"{e['id']} ({e['word']}, #{e['rank']})" for e in chunk)
+                print(f'Vocab: {vdesc}')
         print('Topic: <pick a natural Japan Trip / Watch / Core 1000 scenario>')
         print()
 

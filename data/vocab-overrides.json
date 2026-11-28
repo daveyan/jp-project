@@ -1,0 +1,122 @@
+{
+  "hashi-chopsticks": {
+    "word": "箸",
+    "reading": "はし",
+    "lemma": "箸",
+    "pos": "noun",
+    "accent": [1],
+    "accentSrc": "manual",
+    "register": "neutral",
+    "note": "Minimal pair with 橋 (2, bridge) and 端 (0, edge)."
+  },
+  "hashi-bridge": {
+    "word": "橋",
+    "reading": "はし",
+    "lemma": "橋",
+    "pos": "noun",
+    "accent": [2],
+    "accentSrc": "manual",
+    "register": "neutral",
+    "note": "Odaka (2): particle drops low, unlike 端 (0)."
+  },
+  "hashi-edge": {
+    "word": "端",
+    "reading": "はし",
+    "lemma": "端",
+    "pos": "noun",
+    "accent": [0],
+    "accentSrc": "manual",
+    "register": "neutral",
+    "note": "Heiban (0): particle stays high, unlike 橋 (2)."
+  },
+  "nanka": {
+    "word": "なんか",
+    "reading": "なんか",
+    "lemma": "なんか",
+    "pos": "adverb",
+    "accent": [1],
+    "accentSrc": "manual",
+    "register": "casual",
+    "note": "Everyday conversational filler (casual 何か)."
+  },
+  "etto": {
+    "word": "えっと",
+    "reading": "えっと",
+    "lemma": "えっと",
+    "pos": "interjection",
+    "accent": [0],
+    "accentSrc": "manual",
+    "register": "casual",
+    "note": "Natural thinking filler ('um...')."
+  },
+  "iu": {
+    "word": "言う",
+    "reading": "いう",
+    "lemma": "言う",
+    "pos": "verb",
+    "accent": [0],
+    "accentSrc": "checked",
+    "register": "neutral",
+    "note": "Spoken as ゆう in natural conversation."
+  },
+  "chotto": {
+    "word": "ちょっと",
+    "reading": "ちょっと",
+    "lemma": "一寸",
+    "pos": "adverb",
+    "accent": [1, 0, 3],
+    "accentSrc": "unidic",
+    "register": "casual",
+    "note": "Primary atamadaka (1); flat (0) is also common in casual speech."
+  },
+  "meccha": {
+    "word": "めっちゃ",
+    "reading": "めっちゃ",
+    "lemma": "目茶",
+    "pos": "adverb",
+    "accent": [1],
+    "accentSrc": "unidic",
+    "register": "casual",
+    "note": "Everyday casual 'super / really'."
+  },
+  "maji": {
+    "word": "マジ",
+    "reading": "まじ",
+    "lemma": "まじ",
+    "pos": "na-adj",
+    "accent": [1],
+    "accentSrc": "unidic",
+    "register": "casual",
+    "note": "Casual 'for real / seriously'."
+  },
+  "yabai": {
+    "word": "やばい",
+    "reading": "やばい",
+    "lemma": "やばい",
+    "pos": "i-adj",
+    "accent": [2],
+    "accentSrc": "unidic",
+    "register": "casual",
+    "note": "Context-driven 'crazy / awesome / oh no'."
+  },
+  "watashi": {
+    "word": "私",
+    "reading": "わたし",
+    "lemma": "私",
+    "pos": "pronoun",
+    "accent": [0],
+    "accentSrc": "checked",
+    "register": "neutral",
+    "note": "Everyday spoken reading (わたくし is formal)."
+  },
+  "kawaii": {
+    "word": "可愛い",
+    "reading": "かわいい",
+    "lemma": "可愛い",
+    "pos": "i-adj",
+    "accent": [3],
+    "accentSrc": "unidic",
+    "register": "neutral",
+    "note": ""
+  }
+}

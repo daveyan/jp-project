@@ -1,6 +1,6 @@
 // Delegated UI action handlers (Navigation, Prefs, Vault, Vibes/Radio, Speak, Mic Check).
 
-import { SCENES, getSceneById } from '../data/index.js';
+import { SCENES, getSceneById, isVocabLoaded, loadVocab } from '../data/index.js';
 import {
   getState,
   updateSettings,
@@ -264,6 +264,11 @@ export function createActions({ router, render, platform, backup }) {
       event.stopPropagation();
       const key = el.dataset.tokKey;
       ui.activeTokenKey = ui.activeTokenKey === key ? null : key;
+      if (ui.activeTokenKey && !isVocabLoaded()) {
+        loadVocab().then(ok => {
+          if (ok && ui.activeTokenKey) render();
+        });
+      }
       render();
     },
     closeBreakdown: (_el, event) => {

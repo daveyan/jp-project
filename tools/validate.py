@@ -25,6 +25,7 @@ from common import (  # noqa: E402
     ALLOWED_CATEGORIES,
     KANJI_RE,
     RUBY_RE,
+    count_morae,
     expected_audio_entries,
     strip_ruby,
 )
@@ -37,6 +38,12 @@ LEVEL_ORDER = {'N5': 1, 'N4': 2, 'N3': 3, 'N2': 4}
 ALLOWED_REGISTERS = {'polite', 'neutral', 'casual'}
 ALLOWED_KINDS = {'grammar', 'contraction', 'sentence-ending', 'filler', 'reaction'}
 ALLOWED_STATUSES = {'live', 'draft'}
+ALLOWED_VOCAB_POS = {
+    'noun', 'verb', 'i-adj', 'na-adj', 'adverb', 'pronoun',
+    'interjection', 'conjunction', 'prenominal', 'expression',
+}
+ALLOWED_ACCENT_SRCS = {'unidic', 'checked', 'manual'}
+HIRAGANA_READING_RE = re.compile(r'^[\u3041-\u3096ー]+$')
 RUBY_BASE_ONLY_KANJI_RE = re.compile(r'^[\u3400-\u4dbf\u4e00-\u9fff々ヶ]+$')
 
 
@@ -235,6 +242,134 @@ def check_audio_manifest(vibes: list, speak: list, errors: list[str]) -> None:
             errors.append(f'audio/sizes.json invalid JSON: {exc}')
 
 
+def check_vocab(vibes: list, speak: list, errors: list[str]) -> int:
+    vocab_path = ROOT / 'data' / 'vocab.json'
+    links_path = ROOT / 'data' / 'vocab-links.json'
+    overrides_path = ROOT / 'data' / 'vocab-overrides.json'
+
+    if not vocab_path.exists():
+        errors.append('data/vocab.json missing — run .venv/bin/python tools/build_vocab.py')
+        return 0
+
+    try:
+        vocab = json.loads(vocab_path.read_text(encoding='utf-8'))
+    except json.JSONDecodeError as exc:
+        errors.append(f'data/vocab.json invalid JSON: {exc}')
+        return 0
+
+    by_id: dict[str, dict] = {}
+    seen_ranks: set[int] = set()
+    for idx, entry in enumerate(vocab):
+        vid = entry.get('id', '')
+        where = f'vocab[{idx}]({vid})'
+        if not vid or not re.match(r'^[a-z0-9]+(?:-[a-z0-9]+)*$', vid):
+            errors.append(f'{where}: id must be kebab-case')
+        elif vid in by_id:
+            errors.append(f'{where}: duplicate vocab id "{vid}"')
+        else:
+            by_id[vid] = entry
+
+        rank = entry.get('rank')
+        if not isinstance(rank, int) or rank < 1:
+            errors.append(f'{where}: rank must be a positive integer')
+        elif rank in seen_ranks:
+            errors.append(f'{where}: duplicate rank {rank}')
+        else:
+            seen_ranks.add(rank)
+
+        reading = entry.get('reading', '')
+        if not reading or not HIRAGANA_READING_RE.match(reading):
+            errors.append(f'{where}: reading "{reading}" must be hiragana only')
+        mora_count = count_morae(reading) if reading else 0
+
+        if not entry.get('word') or not entry.get('lemma'):
+            errors.append(f'{where}: missing word or lemma')
+        if entry.get('pos') not in ALLOWED_VOCAB_POS:
+            errors.append(f'{where}: invalid pos "{entry.get("pos")}"')
+        if entry.get('accentSrc') not in ALLOWED_ACCENT_SRCS:
+            errors.append(f'{where}: invalid accentSrc "{entry.get("accentSrc")}"')
+        if entry.get('register') not in ALLOWED_REGISTERS:
+            errors.append(f'{where}: invalid register "{entry.get("register")}"')
+
+        acc = entry.get('accent')
+        if not isinstance(acc, list) or (not acc and not entry.get('note')):
+            errors.append(f'{where}: accent must be a non-empty list of integers')
+        else:
+            for n in acc:
+                if not isinstance(n, int) or not (0 <= n <= mora_count):
+                    errors.append(f'{where}: accent {n} out of range 0..{mora_count} for "{reading}"')
+
+    if overrides_path.exists():
+        overrides = json.loads(overrides_path.read_text(encoding='utf-8'))
+        for oid in overrides:
+            if oid not in by_id:
+                errors.append(f'vocab-overrides.json: override id "{oid}" not found in vocab.json')
+
+    if not links_path.exists():
+        errors.append('data/vocab-links.json missing — run .venv/bin/python tools/link_vocab.py')
+        return len(by_id)
+
+    try:
+        links = json.loads(links_path.read_text(encoding='utf-8'))
+    except json.JSONDecodeError as exc:
+        errors.append(f'data/vocab-links.json invalid JSON: {exc}')
+        return len(by_id)
+
+    for text_key, linked_ids in links.items():
+        if not isinstance(linked_ids, list):
+            errors.append(f'vocab-links.json["{text_key}"]: expected list')
+            continue
+        for lid in linked_ids:
+            if lid not in by_id:
+                errors.append(f'vocab-links.json["{text_key}"]: unknown vocab id "{lid}"')
+
+    # Verify every line, prompt, reply, and breakdown surface has an entry in vocab-links.json
+    # and enforce scene.vocab teach-what-you-tag when present.
+    for scene in vibes + speak:
+        sid = scene.get('id', '<missing>')
+        bd_linked: set[str] = set()
+
+        def check_text(plain_text: str, is_bd: bool = False) -> None:
+            if plain_text not in links:
+                errors.append(
+                    f'vocab-links.json stale: missing entry for "{plain_text}" in {sid} '
+                    '(run .venv/bin/python tools/link_vocab.py)'
+                )
+            elif is_bd:
+                bd_linked.update(links[plain_text])
+
+        if scene.get('mode') == 'vibes':
+            for line in scene.get('lines', []):
+                check_text(strip_ruby(line.get('jp', '')))
+                for bd in line.get('breakdown', []):
+                    if bd.get('surface'):
+                        check_text(bd['surface'], is_bd=True)
+        elif scene.get('mode') == 'speak':
+            for turn in scene.get('turns', []):
+                check_text(strip_ruby(turn.get('promptJp', '')))
+                for bd in turn.get('promptBreakdown', []):
+                    if bd.get('surface'):
+                        check_text(bd['surface'], is_bd=True)
+                for rep in turn.get('replies', []):
+                    check_text(strip_ruby(rep.get('jp', '')))
+                    for bd in rep.get('breakdown', []):
+                        if bd.get('surface'):
+                            check_text(bd['surface'], is_bd=True)
+
+        scene_vocab = scene.get('vocab')
+        if scene_vocab is not None:
+            if not isinstance(scene_vocab, list):
+                errors.append(f'{sid}: scene.vocab must be a list of vocab ids')
+            else:
+                for vid in scene_vocab:
+                    if vid not in by_id:
+                        errors.append(f'{sid}: unknown vocab id "{vid}" in scene.vocab')
+                    elif vid not in bd_linked:
+                        errors.append(f'{sid}: tagged vocab "{vid}" is not linked from any breakdown surface in this scene')
+
+    return len(by_id)
+
+
 def check_sw_stamp(errors: list[str]) -> None:
     sw_path = ROOT / 'sw.js'
     if not sw_path.exists():
@@ -377,6 +512,8 @@ def main() -> int:
                         f'{sid}: pattern "{pid}" is {pattern_map[pid]["level"]}, which exceeds scene level {level}'
                     )
 
+    vocab_count = check_vocab(vibes, speak, errors)
+
     if not skip_audio:
         check_audio_manifest(vibes, speak, errors)
 
@@ -390,7 +527,7 @@ def main() -> int:
         return 1
 
     print(
-        f'OK: {len(pattern_map)} patterns, {len(vibes)} vibes + {len(speak)} speak scenes '
+        f'OK: {len(pattern_map)} patterns, {vocab_count} Core vocab, {len(vibes)} vibes + {len(speak)} speak scenes '
         f'({live_count} live, {draft_count} draft), {total_lines} lines, {total_breakdowns} breakdowns'
         + ('' if (skip_audio or skip_sw) else ', audio manifest & sw.js stamp fresh.')
     )

@@ -1,4 +1,4 @@
-import { SCENES, LOAD_ERROR, getSceneById } from '../data/index.js';
+import { SCENES, LOAD_ERROR, getSceneById, isVocabLoaded, loadVocab } from '../data/index.js';
 import { STORAGE_KEY, getState, reloadState, updateSettings, pickTodaysScene } from './state.js';
 import {
   audioKeys,
@@ -148,6 +148,11 @@ function render() {
     mainEl.innerHTML = renderScenes(SCENES, ui);
   } else if (ui.view === 'vault') {
     mainEl.innerHTML = renderVault(ui);
+    if (!isVocabLoaded()) {
+      loadVocab().then(ok => {
+        if (ok && ui.view === 'vault') render();
+      });
+    }
   } else if (ui.view === 'scene') {
     const scene = getSceneById(ui.sceneId);
     if (!scene) {

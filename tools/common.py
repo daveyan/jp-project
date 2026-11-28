@@ -5,6 +5,43 @@ import re
 
 KANJI_RE = re.compile(r'[\u3400-\u4dbf\u4e00-\u9fff々]')
 RUBY_RE = re.compile(r'\{([^|{}]+)\|([^|{}]+)\}')
+SMALL_MORA_KANA = set('ゃゅょぁぃぅぇぉゎャュョァィゥェォヮ')
+
+MORA_TEST_TABLE: list[tuple[str, int]] = [
+    ('きょう', 2),
+    ('がっこう', 4),
+    ('ラーメン', 4),
+    ('しゅっぱつ', 4),
+    ('ヴァイオリン', 5),
+]
+
+
+def split_morae(reading: str) -> list[str]:
+    """Split a kana string into morae. Must match src/vocab.js splitMorae() identically."""
+    morae: list[str] = []
+    for ch in reading:
+        if ch in SMALL_MORA_KANA and morae:
+            morae[-1] += ch
+        else:
+            morae.append(ch)
+    return morae
+
+
+def count_morae(reading: str) -> int:
+    return len(split_morae(reading))
+
+
+def katakana_to_hiragana(text: str) -> str:
+    out: list[str] = []
+    for ch in text:
+        code = ord(ch)
+        if 0x30A1 <= code <= 0x30F6:
+            out.append(chr(code - 0x60))
+        elif ch == 'ヴ':
+            out.append('う')
+        else:
+            out.append(ch)
+    return ''.join(out)
 
 ALLOWED_CATEGORIES = {'japan', 'watches', 'core'}
 

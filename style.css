@@ -47,6 +47,8 @@
   --shadow-ink: #7a4b10;
   --shadow-track: #f0e3cf;
   --selected-bg: #fffdfb;
+  --pitch-line: #c84b31;
+  --pitch-ghost: #9a9085;
 
   --radius: 16px;
   --radius-sm: 10px;
@@ -96,6 +98,8 @@
   --shadow-ink: #f0c27b;
   --shadow-track: #3b2f1f;
   --selected-bg: #25201c;
+  --pitch-line: #e06247;
+  --pitch-ghost: #8a8278;
 
   --shadow: 0 2px 12px rgba(0, 0, 0, 0.32);
   --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.45);
@@ -1029,6 +1033,118 @@ rt {
   font-family: var(--font-jp);
   padding-top: 6px;
   border-top: 1px dashed var(--line);
+}
+
+/* ---------- Pitch Accent Diagrams (Tokyo standard) ---------- */
+.pitch-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--line);
+}
+
+.pitch-section.is-compact {
+  padding-top: 4px;
+  border-top-style: dotted;
+}
+
+.pitch-title {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.pitch-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pitch-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  font-size: 13px;
+}
+
+.pitch-word {
+  font-family: var(--font-jp);
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.pitch-diagram {
+  display: inline-flex;
+  align-items: flex-end;
+  font-family: var(--font-jp);
+  font-size: 14.5px;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+}
+
+.pitch-mora {
+  display: inline-block;
+  padding: 2px 2px 0;
+  border-top: 2px solid transparent;
+  border-right: 2px solid transparent;
+}
+
+.pitch-mora.is-high {
+  border-top-color: var(--pitch-line);
+}
+
+.pitch-mora.is-drop {
+  border-right-color: var(--pitch-line);
+  padding-right: 3px;
+  margin-right: 1px;
+}
+
+.pitch-ghost {
+  display: inline-block;
+  margin-left: 2px;
+  padding: 2px 2px 0;
+  font-size: 12px;
+  color: var(--pitch-ghost);
+  border-top: 2px dotted transparent;
+}
+
+.pitch-ghost.is-high {
+  border-top-color: var(--pitch-line);
+  color: var(--pitch-line);
+}
+
+.pitch-ghost.is-low {
+  transform: translateY(2px);
+}
+
+.pitch-meta {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.pitch-badge {
+  font-family: var(--font-jp);
+  font-weight: 600;
+}
+
+.pitch-alt {
+  font-size: 11px;
+}
+
+.pitch-dict-note {
+  font-size: 10.5px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--line);
+  color: var(--muted);
 }
 
 /* ---------- Mode 1: Vibes Lines ---------- */

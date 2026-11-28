@@ -19,7 +19,10 @@ Zero-build static ES modules (`index.html`, `style.css`, `src/`, `data/*.json`).
 - `data/vibes-scenes.json` — Mode 1 (`vibes`) scenes (pure JSON).
 - `data/speak-scenes.json` — Mode 2 (`speak`) scenes (pure JSON).
 - `data/patterns.json` — Behind-the-scenes curriculum spine (~69 N5/N4 + casual spoken patterns with `base` textbook links).
-- `data/index.js` — Loads both scene packs + `patterns.json` via top-level `await fetch(...)` with graceful `LOAD_ERROR` fallback; drops `status: "draft"` scenes unless `?drafts=1`; exports `SCENES`, `PATTERNS`, `LOAD_ERROR`, `CATEGORIES`, `getSceneById`, `getPatternById`.
+- `data/vocab.json`, `data/vocab-overrides.json`, `data/vocab-links.json`, `data/VOCAB_SOURCES.md` — Behind-the-scenes Core 1000 vocabulary with Tokyo-standard UniDic pitch accents (CC BY-SA 4.0) and scene/breakdown links.
+- `data/index.js` — Loads both scene packs + `patterns.json` via top-level `await fetch(...)` with graceful `LOAD_ERROR` fallback; lazily loads `vocab.json` + `vocab-links.json` via `loadVocab()`; drops `status: "draft"` scenes unless `?drafts=1`.
+- `src/vocab.js` — Shared mora splitter (`splitMorae`, `countMorae`) and Tokyo pitch pattern calculator (`pitchPattern`).
+- `src/views/pitch-view.js` — Accessible pitch accent diagrams (overline, downstep hook, ghost particle) rendered in breakdown drawers and Vault cards.
 - `src/state.js` — `localStorage` persistence (`perapera.state.v1`), `normalize()`, backup export/merge, cross-tab `reloadState()`, completed scenes, Vault CRUD, settings.
 - `src/ui.js` — Transient UI state, `clearPlaybackState`, `initSceneState`, toast notifications (including persistent action toasts).
 - `src/router.js` — Hash router (`#home`, `#scenes`, `#scene/<id>`, `#vault`) using `history.replaceState` for tab switches and pushState for opening scenes.
@@ -37,7 +40,10 @@ Zero-build static ES modules (`index.html`, `style.css`, `src/`, `data/*.json`).
 - `tools/gen_audio.py` — Generates content-hashed multi-speaker Japanese neural MP3s via `edge-tts` (atomic `.part` writes), writes `audio/manifest.json`, and prunes orphaned MP3s.
 - `tools/stamp_sw.py` — Zero-dependency script that stamps `sw.js` with `VERSION` (SHA-1 of shell files) and `SHELL`.
 - `tools/gen_icons.swift` — Generates `icons/icon.svg` (CoreText `ぺら` paths) and raster PNG icons.
-- `tools/coverage.py` — Behind-the-scenes coverage report & `--suggest N` gap-filling scene brief generator (plus optional `--vocab` check using `tools/vocab_allow.txt`).
+- `tools/build_vocab.py` — Builds `data/vocab.json` (1,000 Core spoken words with UniDic pitch accents + `data/vocab-overrides.json`).
+- `tools/link_vocab.py` — Links scene lines and breakdown surfaces to Core 1000 IDs in `data/vocab-links.json`.
+- `tools/vocab_golden.py` — Golden test table verifying mora counts and key pitch accents (`箸`/`橋`/`端`, `食べる`, `時計`, `ちょっと`, etc.).
+- `tools/coverage.py` — Behind-the-scenes coverage report (patterns + Core 1000 vocab) & `--suggest N` gap-filling scene brief generator (plus optional `--vocab` check using `tools/vocab_allow.txt`).
 
 ## Writing a New Scene
 - **Length:** `vibes` = 5 lines (or 20–25 lines for a 5-min podcast episode). `speak` = 2–3 turns with 2+ replies each.
@@ -122,7 +128,7 @@ Each turn must have **at least 2 replies**, and every reply `id` must be unique 
 
 `hash` is `sha1(f"{voice}|{pitch}|{text}")[:10]`. Always run the full check pipeline after editing app files or scenes:
 ```bash
-.venv/bin/python tools/gen_audio.py && python3 tools/stamp_sw.py && python3 tools/validate.py
+.venv/bin/python tools/gen_audio.py && .venv/bin/python tools/link_vocab.py && python3 tools/stamp_sw.py && python3 tools/validate.py
 ```
 
 ## Local Dev

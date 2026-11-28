@@ -1,7 +1,7 @@
 // PeraPera Service Worker — atomic versioned shell + content-hashed audio cache with Range (206) support.
 
 // BEGIN GENERATED (tools/stamp_sw.py — do not edit)
-const VERSION = '5863d063fb';
+const VERSION = '63f0bcbd54';
 const SHELL = [
   "./",
   "./audio/manifest.json",
@@ -10,6 +10,9 @@ const SHELL = [
   "./data/patterns.json",
   "./data/speak-scenes.json",
   "./data/vibes-scenes.json",
+  "./data/vocab-links.json",
+  "./data/vocab-overrides.json",
+  "./data/vocab.json",
   "./fonts/plus-jakarta-sans-latin.woff2",
   "./icons/apple-touch-icon.png",
   "./icons/icon-192.png",
@@ -30,10 +33,12 @@ const SHELL = [
   "./src/ui.js",
   "./src/views/components.js",
   "./src/views/home.js",
+  "./src/views/pitch-view.js",
   "./src/views/scenes.js",
   "./src/views/speak.js",
   "./src/views/vault.js",
   "./src/views/vibes.js",
+  "./src/vocab.js",
   "./style.css"
 ];
 // END GENERATED
