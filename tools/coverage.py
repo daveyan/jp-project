@@ -213,8 +213,9 @@ def suggest_briefs(patterns: list[dict], scenes: list[dict], count: int, include
 
 def run_vocab_report(scenes: list[dict]) -> int:
     try:
+        import math
         import fugashi
-        from wordfreq import zipf_frequency
+        from wordfreq import get_frequency_dict
     except ImportError:
         print(
             'Optional vocab check requires fugashi, unidic-lite, and wordfreq in .venv:\n'
@@ -222,6 +223,12 @@ def run_vocab_report(scenes: list[dict]) -> int:
             file=sys.stderr,
         )
         return 1
+
+    freq_dict = get_frequency_dict('ja')
+
+    def zipf(word: str) -> float:
+        f = freq_dict.get(word, 0.0)
+        return math.log10(f * 1e9) if f > 0 else 0.0
 
     allow_path = ROOT / 'tools' / 'vocab_allow.txt'
     allow = set()
@@ -248,7 +255,7 @@ def run_vocab_report(scenes: list[dict]) -> int:
                 if lemma in allow or tok.surface in allow or any(tok.surface in sf for sf in surfaces):
                     continue
                 total += 1
-                if zipf_frequency(lemma, 'ja') >= 4.0:
+                if max(zipf(lemma), zipf(tok.surface)) >= 4.0:
                     common += 1
                 else:
                     rare.append(lemma)

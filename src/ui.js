@@ -2,6 +2,7 @@
 
 import { getState } from './state.js';
 import { stopAudio } from './audio.js';
+import { stopRecording, stopMicPlayback, clearAllRecordings } from './mic.js';
 import { esc } from './jp.js';
 
 export const ui = {
@@ -13,6 +14,13 @@ export const ui = {
   modeFilter: 'all',
   patternFilter: null,
   prefsOpen: false,
+  genOpen: false,
+  genLoading: false,
+  genError: '',
+  genTopic: '',
+  genMode: 'vibes',
+  genCategory: 'watches',
+  genLevel: '',
   activeTokenKey: null,
   isPlayingFull: false,
   playingLineIdx: -1,
@@ -25,6 +33,9 @@ export const ui = {
   isShufflingVault: false,
   playingVaultIdx: -1,
   shadow: null, // { targetKey, phase: 'listen' | 'speak' | 'done', progress, remaining }
+  micRecordingKey: null,
+  micPlayingKey: null,
+  isComparingMic: false,
   storagePersisted: false,
   storageEstimateMb: null,
   canInstall: false,
@@ -87,6 +98,8 @@ export function hideToast() {
 
 export function clearPlaybackState() {
   stopAudio();
+  stopRecording();
+  stopMicPlayback();
   ui.isPlayingFull = false;
   ui.playingLineIdx = -1;
   ui.isPlayingRadio = false;
@@ -97,9 +110,13 @@ export function clearPlaybackState() {
   ui.isShufflingVault = false;
   ui.playingVaultIdx = -1;
   ui.shadow = null;
+  ui.micRecordingKey = null;
+  ui.micPlayingKey = null;
+  ui.isComparingMic = false;
 }
 
 export function initSceneState(scene) {
+  clearAllRecordings();
   clearPlaybackState();
   ui.activeTokenKey = null;
   const state = getState();

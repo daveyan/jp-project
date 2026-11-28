@@ -1,5 +1,6 @@
 import { esc, renderJp, toPlain } from '../jp.js';
 import { getState, isInVault } from '../state.js';
+import { isMicSupported, hasRecording } from '../mic.js';
 import { catClass, renderPlayerTop, renderBreakdownDrawer, renderShadowBar } from './components.js';
 
 const SPEAK_SHADOW_DONE = '✓ Smooth! Ready for the next turn.';
@@ -84,6 +85,11 @@ export function renderSpeak(scene, ui, nextScene) {
   const isShadowActive = showShadowBar && ui.shadow.phase !== 'done';
   const chosenPlain = toPlain(chosenReply.jp);
   const chosenSaved = isInVault(chosenPlain, '');
+  const micOk = isMicSupported();
+  const micKey = shadowKey;
+  const isRecThis = ui.micRecordingKey === micKey;
+  const hasRec = micOk && hasRecording(micKey);
+  const isPlayRec = ui.micPlayingKey === micKey;
 
   return `
     ${renderPlayerTop({ furiOn, rate: state.settings.rate })}
@@ -177,6 +183,25 @@ export function renderSpeak(scene, ui, nextScene) {
             ${isShadowActive ? '■ Stop Shadowing' : '🎙 Shadow This Reply'}
           </button>
           <button type="button" class="btn" data-act="playSpeakReply">🔊 Play Only</button>
+          ${
+            micOk
+              ? `<button type="button" class="btn mic-rec${isRecThis ? ' is-recording' : ''}" data-act="toggleMicSpeak">${
+                  isRecThis ? '■ Stop Rec' : '● Record Me'
+                }</button>`
+              : ''
+          }
+          ${
+            hasRec
+              ? `
+                <button type="button" class="btn${isPlayRec ? ' primary' : ''}" data-act="playMic" data-mic-key="${esc(micKey)}">
+                  ${isPlayRec ? '■ Playing Me' : '▶ Play Me'}
+                </button>
+                <button type="button" class="btn${ui.isComparingMic ? ' primary' : ''}" data-act="compareMicSpeak">
+                  ⇄ Compare
+                </button>
+              `
+              : ''
+          }
           <button type="button" class="btn ghost${chosenSaved ? ' saved' : ''}" data-act="toggleVaultToken"
             data-surface="${esc(chosenPlain)}"
             data-reading=""
@@ -199,6 +224,7 @@ export function renderSpeak(scene, ui, nextScene) {
           </button>
         </div>
       </section>
+      <p class="shortcut-hint muted tiny">Shortcuts: Space play · S shadow · ←/→ turns · F furigana · Esc stop</p>
     </div>
   `;
 }

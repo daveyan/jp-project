@@ -1,6 +1,7 @@
 import { esc, renderJp, toPlain } from '../jp.js';
 import { getState, isInVault } from '../state.js';
 import { audioKeys } from '../audio.js';
+import { isMicSupported, hasRecording } from '../mic.js';
 import { catClass, renderPlayerTop, renderBreakdownDrawer, renderShadowBar } from './components.js';
 
 const VIBES_SHADOW_DONE = '✓ Nice! Run it again if you want.';
@@ -9,6 +10,7 @@ export function renderVibes(scene, ui, nextScene) {
   const state = getState();
   const vs = ui.vibes;
   const furiOn = state.settings.furi;
+  const micOk = isMicSupported();
   const allRevealed = scene.lines.every((_, idx) => vs.revealedJp.has(idx));
 
   const highlights = [];
@@ -56,6 +58,10 @@ export function renderVibes(scene, ui, nextScene) {
           const showShadowBar = ui.shadow && ui.shadow.targetKey === shadowKey;
           const isShadowActive = showShadowBar && ui.shadow.phase !== 'done';
           const prefix = `v:${idx}`;
+          const micKey = shadowKey;
+          const isRecThis = ui.micRecordingKey === micKey;
+          const hasRec = micOk && hasRecording(micKey);
+          const isPlayRec = ui.micPlayingKey === micKey;
 
           let activeItem = null;
           if (ui.activeTokenKey && ui.activeTokenKey.startsWith(prefix + ':')) {
@@ -73,6 +79,13 @@ export function renderVibes(scene, ui, nextScene) {
                   <button type="button" class="btn xs${isShadowActive ? ' primary' : ''}" data-act="shadowVibesLine" data-idx="${idx}">
                     ${isShadowActive ? '■ Stop' : '🎙 Shadow'}
                   </button>
+                  ${
+                    micOk
+                      ? `<button type="button" class="btn xs mic-rec${isRecThis ? ' is-recording' : ''}" data-act="toggleMicVibes" data-idx="${idx}" aria-label="${
+                          isRecThis ? 'Stop recording' : `Record line ${idx + 1}`
+                        }">${isRecThis ? '■ Stop' : '● Rec'}</button>`
+                      : ''
+                  }
                 </div>
               </div>
 
@@ -90,6 +103,21 @@ export function renderVibes(scene, ui, nextScene) {
                       <button type="button" class="btn ghost sm" data-act="revealVibesJp" data-idx="${idx}">Reveal Japanese</button>
                     </div>
                   `
+              }
+
+              ${
+                hasRec
+                  ? `
+                    <div class="mic-playback-row">
+                      <button type="button" class="btn xs${isPlayRec ? ' primary' : ''}" data-act="playMic" data-mic-key="${esc(micKey)}">
+                        ${isPlayRec ? '■ Playing Me' : '▶ Play Me'}
+                      </button>
+                      <button type="button" class="btn xs${ui.isComparingMic && ui.playingLineIdx === idx ? ' primary' : ''}" data-act="compareMicVibes" data-idx="${idx}">
+                        ⇄ Compare (Native → Me)
+                      </button>
+                    </div>
+                  `
+                  : ''
               }
 
               ${showShadowBar ? renderShadowBar(ui.shadow, VIBES_SHADOW_DONE) : ''}
@@ -154,6 +182,8 @@ export function renderVibes(scene, ui, nextScene) {
           </div>
         `
     }
+
+    <p class="shortcut-hint muted tiny">Shortcuts: Space listen · S shadow · L loop · F furigana · Esc stop</p>
   `;
 }
 

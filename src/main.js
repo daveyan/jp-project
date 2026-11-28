@@ -1,4 +1,4 @@
-import { SCENES, LOAD_ERROR, getSceneById } from '../data/index.js';
+import { SCENES, PATTERNS, LOAD_ERROR, getSceneById } from '../data/index.js';
 import {
   STORAGE_KEY,
   getState,
@@ -8,6 +8,8 @@ import {
   markExported,
   buildBackupPayload,
   mergeBackupData,
+  addCustomScene,
+  deleteCustomScene,
   toggleVaultItem,
   removeVaultItem,
   pickTodaysScene
@@ -24,6 +26,8 @@ import {
   playSequence,
   runShadowOnce
 } from './audio.js';
+import { startRecording, stopRecording, playRecording, hasRecording } from './mic.js';
+import { generateCustomScene, setGeminiKey, setGeminiModel } from './generator.js';
 import { esc, toPlain } from './jp.js';
 import { ui, clearPlaybackState, initSceneState, showToast } from './ui.js';
 import { createRouter } from './router.js';
@@ -214,10 +218,12 @@ async function handleImportFile(inputEl) {
     return;
   }
 
-  const { totalPhrases, newPhrases, scenesMerged } = mergeBackupData(parsed.data);
+  const { totalPhrases, newPhrases, scenesMerged, customMerged } = mergeBackupData(parsed.data);
   requestPersistentStorageOnce();
   if (totalPhrases > 0) {
     showToast(`Imported ${totalPhrases} ${totalPhrases === 1 ? 'phrase' : 'phrases'} (${newPhrases} new)`);
+  } else if (customMerged > 0) {
+    showToast(`Imported ${customMerged} custom ${customMerged === 1 ? 'scene' : 'scenes'}`);
   } else if (scenesMerged > 0) {
     showToast(`Imported progress for ${scenesMerged} ${scenesMerged === 1 ? 'scene' : 'scenes'}`);
   } else {
@@ -311,7 +317,8 @@ const FOCUS_ATTR_MAP = {
   replyId: 'data-reply-id',
   view: 'data-view',
   surface: 'data-surface',
-  text: 'data-text'
+  text: 'data-text',
+  micKey: 'data-mic-key'
 };
 
 function buildFocusSelector(el) {
@@ -361,8 +368,19 @@ function restoreFocus(desc) {
 
 /* ---------- Render & Routing ---------- */
 
+function getAllScenes() {
+  const custom = getState().customScenes || [];
+  return custom.length ? [...custom, ...SCENES] : SCENES;
+}
+
+function findSceneById(id) {
+  if (!id) return null;
+  const custom = (getState().customScenes || []).find(s => s.id === id);
+  return custom || getSceneById(id);
+}
+
 function pickNextScene(currentId) {
-  const others = SCENES.filter(s => s.id !== currentId);
+  const others = getAllScenes().filter(s => s.id !== currentId);
   return pickTodaysScene(others) || others[0] || null;
 }
 
@@ -405,8 +423,10 @@ function render() {
     return;
   }
 
+  const allScenes = getAllScenes();
+
   if (ui.view === 'home') {
-    mainEl.innerHTML = renderHome(SCENES, ui);
+    mainEl.innerHTML = renderHome(allScenes, ui);
     const prefsEl = mainEl.querySelector('#prefs-card');
     if (prefsEl) {
       prefsEl.addEventListener('toggle', () => {
@@ -415,13 +435,19 @@ function render() {
       });
     }
   } else if (ui.view === 'scenes') {
-    mainEl.innerHTML = renderScenes(SCENES, ui);
+    mainEl.innerHTML = renderScenes(allScenes, ui);
+    const genEl = mainEl.querySelector('#gen-card');
+    if (genEl) {
+      genEl.addEventListener('toggle', () => {
+        ui.genOpen = genEl.open;
+      });
+    }
   } else if (ui.view === 'vault') {
-    mainEl.innerHTML = renderVault(ui);
+    mainEl.innerHTML = renderVault(ui, allScenes);
   } else if (ui.view === 'scene') {
-    const scene = getSceneById(ui.sceneId);
+    const scene = findSceneById(ui.sceneId);
     if (!scene) {
-      mainEl.innerHTML = renderHome(SCENES, ui);
+      mainEl.innerHTML = renderHome(allScenes, ui);
     } else {
       const nextScene = pickNextScene(scene.id);
       mainEl.innerHTML =
@@ -434,7 +460,7 @@ function render() {
   if (savedFocus) restoreFocus(savedFocus);
 }
 
-const router = createRouter(render, { onOpenScene: prefetchSceneAudio });
+const router = createRouter(render, { onOpenScene: prefetchSceneAudio, getScene: findSceneById });
 
 /* ---------- Shadowing ---------- */
 
@@ -483,7 +509,70 @@ function startShadow(targetKey, plainText, audioKey = '') {
 }
 
 function getCurrentScene() {
-  return ui.sceneId ? getSceneById(ui.sceneId) : null;
+  return ui.sceneId ? findSceneById(ui.sceneId) : null;
+}
+
+/* ---------- Local Mic Check & Compare (Phase 2) ---------- */
+
+let compareSeqToken = 0;
+
+function toggleMicForKey(micKey) {
+  if (ui.micRecordingKey === micKey) {
+    stopRecording();
+    return;
+  }
+  clearPlaybackState();
+  startRecording(micKey, {
+    onStart: key => {
+      ui.micRecordingKey = key;
+      render();
+    },
+    onStop: ({ targetKey, url }) => {
+      if (ui.micRecordingKey === targetKey) {
+        ui.micRecordingKey = null;
+      }
+      if (url) showToast('Recorded! Tap ▶ Play Me or ⇄ Compare.');
+      render();
+    },
+    onError: msg => {
+      ui.micRecordingKey = null;
+      showToast(msg);
+      render();
+    }
+  });
+}
+
+async function runCompareNativeThenMe(plainText, audioKey, micKey, { vibesIdx = -1 } = {}) {
+  if (!hasRecording(micKey)) return;
+  const myToken = ++compareSeqToken;
+  clearPlaybackState();
+  ui.isComparingMic = true;
+  if (vibesIdx >= 0) ui.playingLineIdx = vibesIdx;
+  render();
+
+  const { rate, voiceURI } = getState().settings;
+  const nativeRes = await speakJa(plainText, { audioKey, rate, voiceURI });
+  if (myToken !== compareSeqToken || !ui.isComparingMic || nativeRes?.cancelled) {
+    if (myToken === compareSeqToken) {
+      ui.isComparingMic = false;
+      ui.playingLineIdx = -1;
+      render();
+    }
+    return;
+  }
+
+  await new Promise(r => setTimeout(r, 320));
+  if (myToken !== compareSeqToken || !ui.isComparingMic) return;
+
+  ui.micPlayingKey = micKey;
+  render();
+  await playRecording(micKey);
+  if (myToken === compareSeqToken) {
+    ui.micPlayingKey = null;
+    ui.isComparingMic = false;
+    ui.playingLineIdx = -1;
+    render();
+  }
 }
 
 function getActiveSpeakReply(scene) {
@@ -503,8 +592,9 @@ const ACTIONS = {
   reloadPage: () => window.location.reload(),
 
   shuffleToday: () => {
-    const current = ui.todayOverrideId || pickTodaysScene(SCENES)?.id;
-    const pool = SCENES.filter(s => s.id !== current);
+    const all = getAllScenes();
+    const current = ui.todayOverrideId || pickTodaysScene(all)?.id;
+    const pool = all.filter(s => s.id !== current);
     if (pool.length) {
       ui.todayOverrideId = pool[Math.floor(Math.random() * pool.length)].id;
       render();
@@ -607,6 +697,7 @@ const ACTIONS = {
     speakJa(el.dataset.text || '', { rate, voiceURI });
   },
   stopAudio: () => {
+    compareSeqToken++;
     clearPlaybackState();
     render();
     if (ui.updateWaiting) maybeShowUpdateToast();
@@ -690,7 +781,7 @@ const ACTIONS = {
   playRadio: () => {
     const cat = ui.categoryFilter || 'all';
     const patId = ui.patternFilter || null;
-    const radioScenes = SCENES.filter(
+    const radioScenes = getAllScenes().filter(
       s =>
         s.mode === 'vibes' &&
         (cat === 'all' || s.category === cat) &&
@@ -933,6 +1024,98 @@ const ACTIONS = {
     if (!scene) return;
     initSceneState(scene);
     render();
+  },
+
+  /* ---- Local Mic Check (Phase 2) ---- */
+  toggleMicSpeak: () => {
+    const scene = getCurrentScene();
+    if (!scene || scene.mode !== 'speak') return;
+    const rep = getActiveSpeakReply(scene);
+    if (!rep) return;
+    toggleMicForKey(`sr:${ui.speak.turnIdx}:${rep.id}`);
+  },
+  toggleMicVibes: el => {
+    const scene = getCurrentScene();
+    if (!scene || scene.mode !== 'vibes') return;
+    const idx = Number(el.dataset.idx);
+    if (!scene.lines[idx]) return;
+    toggleMicForKey(`v:${idx}`);
+  },
+  playMic: async el => {
+    const key = el.dataset.micKey;
+    if (!key || !hasRecording(key)) return;
+    if (ui.micPlayingKey === key && !ui.isComparingMic) {
+      clearPlaybackState();
+      render();
+      return;
+    }
+    clearPlaybackState();
+    ui.micPlayingKey = key;
+    render();
+    await playRecording(key);
+    if (ui.micPlayingKey === key) {
+      ui.micPlayingKey = null;
+      render();
+    }
+  },
+  compareMicSpeak: () => {
+    const scene = getCurrentScene();
+    if (!scene || scene.mode !== 'speak') return;
+    const rep = getActiveSpeakReply(scene);
+    if (!rep) return;
+    const micKey = `sr:${ui.speak.turnIdx}:${rep.id}`;
+    runCompareNativeThenMe(
+      toPlain(rep.jp),
+      audioKeys.replyKey(scene.id, ui.speak.turnIdx, rep.id),
+      micKey
+    );
+  },
+  compareMicVibes: el => {
+    const scene = getCurrentScene();
+    if (!scene || scene.mode !== 'vibes') return;
+    const idx = Number(el.dataset.idx);
+    const line = scene.lines[idx];
+    if (!line) return;
+    runCompareNativeThenMe(toPlain(line.jp), audioKeys.lineKey(scene.id, idx), `v:${idx}`, {
+      vibesIdx: idx
+    });
+  },
+
+  /* ---- On-Demand AI Scene Generator (Phase 3) ---- */
+  generateScene: async () => {
+    if (ui.genLoading) return;
+    const level = ui.genLevel || getState().settings.level || 'N4';
+    ui.genLoading = true;
+    ui.genError = '';
+    render();
+    try {
+      const scene = await generateCustomScene({
+        topic: ui.genTopic,
+        mode: ui.genMode,
+        category: ui.genCategory,
+        level,
+        patterns: PATTERNS
+      });
+      addCustomScene(scene);
+      requestPersistentStorageOnce();
+      ui.genLoading = false;
+      ui.genTopic = '';
+      ui.genOpen = false;
+      showToast('Scene created! Saved on this device.');
+      router.openScene(scene.id);
+    } catch (err) {
+      ui.genLoading = false;
+      ui.genError = err?.message || 'Could not generate scene.';
+      render();
+    }
+  },
+  deleteCustomScene: el => {
+    const id = el.dataset.id;
+    if (!id) return;
+    deleteCustomScene(id);
+    if (ui.todayOverrideId === id) ui.todayOverrideId = null;
+    showToast('Custom scene deleted');
+    render();
   }
 };
 
@@ -952,13 +1135,35 @@ document.addEventListener('click', event => {
   }
 });
 
+document.addEventListener('input', event => {
+  const target = event.target.closest('[data-input]');
+  if (!target) return;
+  const kind = target.dataset.input;
+  if (kind === 'genTopic') {
+    ui.genTopic = target.value;
+    ui.genError = '';
+  } else if (kind === 'geminiKey') {
+    setGeminiKey(target.value);
+    ui.genError = '';
+  } else if (kind === 'geminiModel') {
+    setGeminiModel(target.value);
+  }
+});
+
 document.addEventListener('change', event => {
   const target = event.target.closest('[data-change]');
   if (!target) return;
-  if (target.dataset.change === 'setVoice') {
+  const kind = target.dataset.change;
+  if (kind === 'setVoice') {
     updateSettings({ voiceURI: target.value });
-  } else if (target.dataset.change === 'importBackup') {
+  } else if (kind === 'importBackup') {
     handleImportFile(target);
+  } else if (kind === 'genMode') {
+    ui.genMode = target.value;
+  } else if (kind === 'genCategory') {
+    ui.genCategory = target.value;
+  } else if (kind === 'genLevel') {
+    ui.genLevel = target.value;
   }
 });
 
@@ -966,20 +1171,106 @@ document.addEventListener('keydown', event => {
   if (event.metaKey || event.ctrlKey || event.altKey || event.repeat) return;
   if (event.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(event.target.tagName)) return;
 
-  if (event.key === 'Escape') {
+  const key = event.key;
+  const lower = key.toLowerCase();
+
+  if (key === 'Escape') {
     if (ui.activeTokenKey) {
       ui.activeTokenKey = null;
       render();
-    } else if (ui.isPlayingFull || ui.isPlayingRadio || ui.playingLineIdx !== -1 || ui.shadow || ui.isShufflingVault) {
+    } else if (
+      ui.isPlayingFull ||
+      ui.isPlayingRadio ||
+      ui.playingLineIdx !== -1 ||
+      ui.shadow ||
+      ui.isShufflingVault ||
+      ui.micRecordingKey ||
+      ui.micPlayingKey ||
+      ui.isComparingMic
+    ) {
+      compareSeqToken++;
       clearPlaybackState();
       render();
       if (ui.updateWaiting) maybeShowUpdateToast();
     }
-  } else if (event.key.toLowerCase() === 'f' && ui.view === 'scene') {
+    return;
+  }
+
+  if (ui.view !== 'scene') return;
+  const scene = getCurrentScene();
+  if (!scene) return;
+
+  if (lower === 'f') {
     updateSettings({ furi: !getState().settings.furi });
     render();
+  } else if (key === ' ' || event.code === 'Space') {
+    event.preventDefault();
+    if (scene.mode === 'vibes') {
+      if (ui.isPlayingFull) ACTIONS.stopAudio();
+      else ACTIONS.playFullVibes();
+    } else if (scene.mode === 'speak' && !ui.speak.finished) {
+      ACTIONS.playSpeakReply();
+    }
+  } else if (lower === 's') {
+    if (scene.mode === 'speak' && !ui.speak.finished) {
+      ACTIONS.shadowSpeakReply();
+    } else if (scene.mode === 'vibes') {
+      const idx =
+        ui.playingLineIdx >= 0
+          ? ui.playingLineIdx
+          : ui.vibes.revealedJp.size
+          ? [...ui.vibes.revealedJp][0]
+          : 0;
+      const line = scene.lines[idx];
+      if (line) {
+        ui.vibes.revealedJp.add(idx);
+        startShadow(`v:${idx}`, toPlain(line.jp), audioKeys.lineKey(scene.id, idx));
+      }
+    }
+  } else if (lower === 'l' && scene.mode === 'vibes') {
+    ACTIONS.toggleVibesLoop();
+  } else if (key === 'ArrowLeft' && scene.mode === 'speak' && !ui.speak.finished) {
+    ACTIONS.speakPrev();
+  } else if (key === 'ArrowRight' && scene.mode === 'speak' && !ui.speak.finished) {
+    ACTIONS.speakNext();
   }
 });
+
+// Phase 2: Horizontal touch swipe between Speak turns on mobile
+let touchStartX = 0;
+let touchStartY = 0;
+let touchTracking = false;
+
+if (mainEl && typeof mainEl.addEventListener === 'function') {
+  mainEl.addEventListener(
+    'touchstart',
+    event => {
+      if (ui.view !== 'scene' || event.touches.length !== 1) return;
+      const scene = getCurrentScene();
+      if (!scene || scene.mode !== 'speak' || ui.speak.finished) return;
+      if (event.target && event.target.closest('button, input, select, textarea, a, label')) return;
+      touchStartX = event.touches[0].clientX;
+      touchStartY = event.touches[0].clientY;
+      touchTracking = true;
+    },
+    { passive: true }
+  );
+
+  mainEl.addEventListener(
+    'touchend',
+    event => {
+      if (!touchTracking || !event.changedTouches.length) return;
+      touchTracking = false;
+      const dx = event.changedTouches[0].clientX - touchStartX;
+      const dy = event.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) >= 72 && Math.abs(dy) < 48) {
+        if (dx < 0) ACTIONS.speakNext();
+        else ACTIONS.speakPrev();
+      }
+    },
+    { passive: true }
+  );
+}
 
 window.addEventListener('hashchange', router.syncFromHash);
 
@@ -1008,7 +1299,8 @@ window.addEventListener('appinstalled', () => {
 
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) {
-    if (ui.shadow && ui.shadow.phase !== 'done') {
+    if ((ui.shadow && ui.shadow.phase !== 'done') || ui.micRecordingKey || ui.micPlayingKey || ui.isComparingMic) {
+      compareSeqToken++;
       clearPlaybackState();
       render();
     }

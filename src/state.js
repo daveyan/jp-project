@@ -7,6 +7,7 @@ const DEFAULT_STATE = {
   lastExportedAt: 0,
   completed: {}, // { [sceneId]: { count: number, lastAt: number } }
   vault: [],     // [{ id, surface, reading, meaning, nuance, sceneId, sceneTitle, savedAt }]
+  customScenes: [], // On-demand AI-generated scenes (Phase 3)
   settings: {
     furi: true,
     rate: 1.0,
@@ -61,6 +62,28 @@ export function normalize(raw) {
         sceneId: String(item.sceneId || ''),
         sceneTitle: String(item.sceneTitle || ''),
         savedAt: Number(item.savedAt) || Date.now()
+      });
+    }
+  }
+
+  if (Array.isArray(raw.customScenes)) {
+    const seenIds = new Set();
+    for (const s of raw.customScenes) {
+      if (!s || typeof s !== 'object' || !s.id || !s.title) continue;
+      if (s.mode !== 'vibes' && s.mode !== 'speak') continue;
+      const hasBody =
+        s.mode === 'vibes'
+          ? Array.isArray(s.lines) && s.lines.length > 0
+          : Array.isArray(s.turns) && s.turns.length > 0;
+      if (!hasBody) continue;
+      const id = String(s.id);
+      if (seenIds.has(id)) continue;
+      seenIds.add(id);
+      base.customScenes.push({
+        ...clone(s),
+        id,
+        status: 'live',
+        isCustom: true
       });
     }
   }
@@ -127,14 +150,15 @@ export function buildBackupPayload() {
     exportedAt: new Date().toISOString(),
     data: {
       vault: clone(state.vault),
-      completed: clone(state.completed)
+      completed: clone(state.completed),
+      customScenes: clone(state.customScenes)
     }
   };
 }
 
 /**
  * Merge normalized imported data into the current state without touching device settings.
- * Returns `{ totalPhrases, newPhrases, scenesMerged }`.
+ * Returns `{ totalPhrases, newPhrases, scenesMerged, customMerged }`.
  */
 export function mergeBackupData(rawData) {
   const incoming = normalize(rawData);
@@ -173,12 +197,35 @@ export function mergeBackupData(rawData) {
     }
   }
 
+  // Merge custom scenes by id (preserve existing, add new)
+  const existingCustom = new Set(state.customScenes.map(s => s.id));
+  let customMerged = 0;
+  for (const cs of incoming.customScenes) {
+    if (!existingCustom.has(cs.id)) {
+      state.customScenes.push(cs);
+      existingCustom.add(cs.id);
+      customMerged++;
+    }
+  }
+
   saveState();
   return {
     totalPhrases: incoming.vault.length,
     newPhrases,
-    scenesMerged
+    scenesMerged,
+    customMerged
   };
+}
+
+export function addCustomScene(scene) {
+  state.customScenes = [scene, ...state.customScenes.filter(s => s.id !== scene.id)];
+  saveState();
+  return scene;
+}
+
+export function deleteCustomScene(id) {
+  state.customScenes = state.customScenes.filter(s => s.id !== id);
+  saveState();
 }
 
 export function markSceneComplete(sceneId) {
