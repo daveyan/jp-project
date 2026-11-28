@@ -3141,5 +3141,2744 @@
         ]
       }
     ]
+  },
+  {
+    "id": "vibes-core-family-home-podcast",
+    "mode": "vibes",
+    "category": "core",
+    "vibeTag": "Core 1000 Podcast",
+    "title": "Core 1000 Podcast #4: Family, Home & Pets",
+    "subtitle": "5-minute everyday chat about family, home life, dogs, and cats",
+    "minutes": 5,
+    "level": "N5",
+    "status": "live",
+    "context": "Yuki and Kenji talk about their families, pets, and home life using high-frequency everyday Japanese words.",
+    "patterns": [
+      "kedo",
+      "dake",
+      "yone",
+      "te-iru",
+      "ta"
+    ],
+    "lines": [
+      {
+        "speaker": "Kenji",
+        "jp": "ユキの{家族|かぞく}って{何人|なんにん}だっけ？お{父|とう}さんとお{母|かあ}さんと、あと{兄妹|きょうだい}はいる？",
+        "en": "How many people are in your family, Yuki? Your dad and mom, and do you have siblings?",
+        "breakdown": [
+          {
+            "surface": "家族",
+            "reading": "かぞく",
+            "meaning": "family",
+            "nuance": "Core high-frequency family word."
+          }
+        ]
+      },
+      {
+        "speaker": "Yuki",
+        "jp": "{父|ちち}と{母|はは}と、あと{姉|あね}が{一人|ひとり}いるよ！{姉|あね}は{去年|きょねん}{結婚|けっこん}したんだ。",
+        "en": "My dad, my mom, and one older sister! My sister got married last year.",
+        "breakdown": [
+          {
+            "surface": "結婚した",
+            "reading": "けっこんした",
+            "meaning": "got married",
+            "nuance": "Plain past 〜た of 結婚する.",
+            "pattern": "ta"
+          }
+        ]
+      },
+      {
+        "speaker": "Kenji",
+        "jp": "おめでとう！じゃあもう{別|べつ}の{町|まち}で{生活|せいかつ}してるんだね。",
+        "en": "Congrats! So she’s already living in another town then.",
+        "breakdown": [
+          {
+            "surface": "生活してる",
+            "reading": "せいかつしてる",
+            "meaning": "is living (her life)",
+            "nuance": "Casual 〜ている of 生活する.",
+            "pattern": "te-iru"
+          }
+        ]
+      },
+      {
+        "speaker": "Yuki",
+        "jp": "うん、でも{電車|でんしゃ}で{近|ちか}いから、よく{連絡|れんらく}してるよ。",
+        "en": "Yeah, but she’s close by train, so we keep in touch a lot.",
+        "breakdown": [
+          {
+            "surface": "連絡してる",
+            "reading": "れんらくしてる",
+            "meaning": "keep in touch / stay in contact",
+            "nuance": "Everyday 〜ている habit.",
+            "pattern": "te-iru"
+          }
+        ]
+      },
+      {
+        "speaker": "Kenji",
+        "jp": "{姉|あね}さんのところに{子供|こども}はいるの？",
+        "en": "Does your sister have any kids?",
+        "breakdown": [
+          {
+            "surface": "子供",
+            "reading": "こども",
+            "meaning": "child / kids",
+            "nuance": "Core everyday word."
+          }
+        ]
+      },
+      {
+        "speaker": "Yuki",
+        "jp": "まだいないけど、{小|ちい}さい{犬|いぬ}を{一匹|いっぴき}{飼|か}ってるよ！すごくかわいいの！",
+        "en": "Not yet, though she has one little dog! It’s super cute!",
+        "breakdown": [
+          {
+            "surface": "いないけど",
+            "reading": "いないけど",
+            "meaning": "doesn’t have any, but...",
+            "nuance": "Casual けど contrasts smoothly.",
+            "pattern": "kedo"
+          }
+        ]
+      },
+      {
+        "speaker": "Kenji",
+        "jp": "いいね！{犬|いぬ}と{猫|ねこ}だと、ユキはどっちが{好|す}き？",
+        "en": "Nice! Between dogs and cats, which do you like better, Yuki?",
+        "breakdown": [
+          {
+            "surface": "犬と猫",
+            "reading": "いぬとねこ",
+            "meaning": "dogs and cats",
+            "nuance": "Two of the most common animal words in conversation."
+          }
+        ]
+      },
+      {
+        "speaker": "Yuki",
+        "jp": "{動物|どうぶつ}は{全|すべ}て{大好|だいす}きだけど、{家|いえ}では{猫|ねこ}と{一緒|いっしょ}に{住|す}みたいなあ。",
+        "en": "I love all animals, though at home I’d love to live with a cat.",
+        "breakdown": [
+          {
+            "surface": "大好きだけど",
+            "reading": "だいすきだけど",
+            "meaning": "I love them, but...",
+            "nuance": "な-adjective + だけど.",
+            "pattern": "kedo"
+          }
+        ]
+      },
+      {
+        "speaker": "Kenji",
+        "jp": "{猫|ねこ}は{静|しず}かだし、{部屋|へや}でのんびりしてる{姿|すがた}に{癒|いや}されるよね！",
+        "en": "Cats are quiet, and seeing them chilling in the room is so soothing, right!",
+        "breakdown": [
+          {
+            "surface": "癒されるよね",
+            "reading": "いやされるよね",
+            "meaning": "it’s soothing, right?",
+            "nuance": "Warm shared agreement with よね.",
+            "pattern": "yone"
+          }
+        ]
+      },
+      {
+        "speaker": "Yuki",
+        "jp": "そう！ケンジの{実家|じっか}は{誰|だれ}が{住|す}んでるの？",
+        "en": "Right! Who lives at your parents’ house, Kenji?",
+        "breakdown": [
+          {
+            "surface": "誰",
+            "reading": "だれ",
+            "meaning": "who",
+            "nuance": "Core question word."
+          }
+        ]
+      },
+      {
+        "speaker": "Kenji",
+        "jp": "{親|おや}と{弟|おとうと}だけだよ。{弟|おとうと}は{今|いま}{二十歳|はたち}で、{大学生|だいがくせい}なんだ。",
+        "en": "Just my parents and younger brother. My brother is twenty now and a college student.",
+        "breakdown": [
+          {
+            "surface": "弟だけ",
+            "reading": "おとうとだけ",
+            "meaning": "only my younger brother",
+            "nuance": "Noun + だけ = only / just.",
+            "pattern": "dake"
+          }
+        ]
+      },
+      {
+        "speaker": "Yuki",
+        "jp": "へえ、{声|こえ}とか{顔|かお}はケンジに{似|に}てるの？",
+        "en": "Oh, do his voice and face look/sound like you, Kenji?",
+        "breakdown": [
+          {
+            "surface": "似てる",
+            "reading": "にてる",
+            "meaning": "resembles / looks like",
+            "nuance": "Casual 〜ている of 似る (always used in 〜ている form).",
+            "pattern": "te-iru"
+          }
+        ]
+      },
+      {
+        "speaker": "Kenji",
+        "jp": "{顔|かお}は{父|ちち}に{似|に}てるけど、{性格|せいかく}は{母|はは}にそっくりだよ。すごく{優|やさ}しいんだ。",
+        "en": "His face looks like our dad, though his personality is just like our mom. He’s super kind.",
+        "breakdown": [
+          {
+            "surface": "似てるけど",
+            "reading": "にてるけど",
+            "meaning": "looks like him, but...",
+            "nuance": "Casual けど pivots to the next point.",
+            "pattern": "kedo"
+          }
+        ]
+      },
+      {
+        "speaker": "Yuki",
+        "jp": "すてきな{家族|かぞく}だね！お{正月|しょうがつ}にはみんな{集|あつ}まるの？",
+        "en": "What a lovely family! Does everyone get together for New Year’s?",
+        "breakdown": [
+          {
+            "surface": "集まる",
+            "reading": "あつまる",
+            "meaning": "to gather / get together",
+            "nuance": "Common intransitive verb for family/friends meeting up."
+          }
+        ]
+      },
+      {
+        "speaker": "Kenji",
+        "jp": "うん、{年|とし}に{一回|いっかい}だけでも{全員|ぜんいん}で{食|た}べるごはんは{特別|とくべつ}だよね！",
+        "en": "Yeah, even if it’s just once a year, eating together with everyone is special, right!",
+        "breakdown": [
+          {
+            "surface": "一回だけ",
+            "reading": "いっかいだけ",
+            "meaning": "just once",
+            "nuance": "〜だけ limits quantity cleanly.",
+            "pattern": "dake"
+          },
+          {
+            "surface": "特別だよね",
+            "reading": "とくべつだよね",
+            "meaning": "it’s special, right?",
+            "nuance": "Shared warmth with よね.",
+            "pattern": "yone"
+          }
+        ]
+      },
+      {
+        "speaker": "Yuki",
+        "jp": "ほんとそう！{私|わたし}も{先月|せんげつ}、{母|はは}の{誕生日|たんじょうび}に{花|はな}を{贈|おく}ったよ。",
+        "en": "So true! Last month I sent flowers for my mom’s birthday too.",
+        "breakdown": [
+          {
+            "surface": "贈った",
+            "reading": "おくった",
+            "meaning": "gave / sent (a gift)",
+            "nuance": "Plain past 〜た of 贈る.",
+            "pattern": "ta"
+          }
+        ]
+      },
+      {
+        "speaker": "Kenji",
+        "jp": "わあ、すごく{喜|よろこ}んだでしょ！{部屋|へや}に{花|はな}があると{綺麗|きれい}だよね。",
+        "en": "Whoa, she must have been so happy! Having flowers in a room makes it so pretty, right.",
+        "breakdown": [
+          {
+            "surface": "綺麗だよね",
+            "reading": "きれいだよね",
+            "meaning": "it’s pretty, right?",
+            "nuance": "な-adjective + だよね.",
+            "pattern": "yone"
+          }
+        ]
+      },
+      {
+        "speaker": "Yuki",
+        "jp": "うん！{写真|しゃしん}を{送|おく}ってくれたよ。{大切|たいせつ}な{人|ひと}が{笑|わら}うと{幸|しあわ}せな{気持|きも}ちになるね。",
+        "en": "Yeah! She sent me a photo. When people you care about smile, it makes you feel happy.",
+        "breakdown": [
+          {
+            "surface": "大切な人",
+            "reading": "たいせつなひと",
+            "meaning": "important person / loved one",
+            "nuance": "Core heartfelt expression."
+          }
+        ]
+      },
+      {
+        "speaker": "Kenji",
+        "jp": "{俺|おれ}も{今週末|こんしゅうまつ}、{久|ひさ}しぶりに{親|おや}に{電話|でんわ}しようかな。",
+        "en": "I think I’ll call my parents this weekend for the first time in a while too.",
+        "breakdown": [
+          {
+            "surface": "久しぶりに",
+            "reading": "ひさしぶりに",
+            "meaning": "for the first time in a while",
+            "nuance": "Essential everyday phrase."
+          }
+        ]
+      },
+      {
+        "speaker": "Yuki",
+        "jp": "いいと{思|おも}うよ！{声|こえ}を{聞|き}くだけでもきっと{安心|あんしん}するからね。",
+        "en": "I think that’s great! Just hearing your voice will surely make them feel reassured.",
+        "breakdown": [
+          {
+            "surface": "聞くだけ",
+            "reading": "きくだけ",
+            "meaning": "just hearing",
+            "nuance": "Verb + だけ = just doing X.",
+            "pattern": "dake"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "vibes-core-shopping-money-podcast",
+    "mode": "vibes",
+    "category": "core",
+    "vibeTag": "Core 1000 Podcast",
+    "title": "Core 1000 Podcast #5: Shopping, Money & Deals",
+    "subtitle": "5-minute everyday chat on supermarkets, prices, points, clothes, and smart buying",
+    "minutes": 5,
+    "level": "N4",
+    "status": "live",
+    "context": "Mika and Haruto chat about grocery shopping, saving money, loyalty points, and picking out clothes using core high-frequency vocabulary.",
+    "patterns": [
+      "koto-ni-suru",
+      "tara",
+      "sugiru",
+      "mitai",
+      "te-oku"
+    ],
+    "lines": [
+      {
+        "speaker": "Mika",
+        "jp": "{最近|さいきん}スーパーの{値段|ねだん}、ちょっと{高|たか}くなりすぎじゃない？",
+        "en": "Haven’t supermarket prices gotten a bit too high lately?",
+        "breakdown": [
+          {
+            "surface": "高くなりすぎ",
+            "reading": "たかくなりすぎ",
+            "meaning": "too high / gotten too expensive",
+            "nuance": "Verb stem + すぎる = too much.",
+            "pattern": "sugiru"
+          }
+        ]
+      },
+      {
+        "speaker": "Haruto",
+        "jp": "ほんとそれ！だから{俺|おれ}は{今週|こんしゅう}から{無駄|むだ}な{買|か}い{物|もの}を{減|へ}らすことにしたんだ。",
+        "en": "Seriously! So starting this week I decided to cut back on wasteful shopping.",
+        "breakdown": [
+          {
+            "surface": "減らすことにした",
+            "reading": "へらすことにした",
+            "meaning": "decided to reduce",
+            "nuance": "Verb + ことにする = make a personal decision.",
+            "pattern": "koto-ni-suru"
+          }
+        ]
+      },
+      {
+        "speaker": "Mika",
+        "jp": "えらいね！{私|わたし}も{必要|ひつよう}な{商品|しょうひん}だけメモしておくようにしてるよ。",
+        "en": "Good on you! I also try to jot down only the items I need in advance.",
+        "breakdown": [
+          {
+            "surface": "メモしておく",
+            "reading": "めもしておく",
+            "meaning": "write a note in advance",
+            "nuance": "〜ておく = do X ahead of time so you’re prepared.",
+            "pattern": "te-oku"
+          }
+        ]
+      },
+      {
+        "speaker": "Haruto",
+        "jp": "それ{賢|かしこ}い！お{店|みせ}に{行|い}ったら、つい{予定|よてい}{以外|いがい}のものも{買|か}っちゃうからね。",
+        "en": "That’s smart! Once you go to the store, you end up buying things outside your plan.",
+        "breakdown": [
+          {
+            "surface": "行ったら",
+            "reading": "いったら",
+            "meaning": "once you go / when you go",
+            "nuance": "Past 〜た + ら = when/if.",
+            "pattern": "tara"
+          }
+        ]
+      },
+      {
+        "speaker": "Mika",
+        "jp": "そうそう！あとポイントカードはちゃんと{使|つか}ってる？{結構|けっこう}{貯|た}まるよ！",
+        "en": "Totally! Also, do you actually use loyalty point cards? They add up quite a bit!",
+        "breakdown": [
+          {
+            "surface": "結構",
+            "reading": "けっこう",
+            "meaning": "quite / fairly",
+            "nuance": "Ultra-common everyday adverb for \"more than expected\"."
+          }
+        ]
+      },
+      {
+        "speaker": "Haruto",
+        "jp": "うん、{毎回|まいかい}アプリを{見|み}せてるよ。{無料|むりょう}で{登録|とうろく}できるし、いいサービスだよね。",
+        "en": "Yeah, I show the app every time. You can sign up for free, and it’s a nice service.",
+        "breakdown": [
+          {
+            "surface": "無料",
+            "reading": "むりょう",
+            "meaning": "free of charge",
+            "nuance": "Seen everywhere in shops, apps, and stations."
+          }
+        ]
+      },
+      {
+        "speaker": "Mika",
+        "jp": "{銀行|ぎんこう}の{口座|こうざ}も{見直|みなお}した？{海外|かいがい}{旅行|りょこう}のときドルの{両替|りょうがえ}とか{高|たか}いよね。",
+        "en": "Have you reviewed your bank account too? When traveling abroad, exchanging dollars gets expensive.",
+        "breakdown": [
+          {
+            "surface": "銀行",
+            "reading": "ぎんこう",
+            "meaning": "bank",
+            "nuance": "Core money/everyday noun."
+          }
+        ]
+      },
+      {
+        "speaker": "Haruto",
+        "jp": "うん、{手数料|てすうりょう}が{安|やす}いカードを{一枚|いちまい}{作|つく}っておいたんだ。すごく{便利|べんり}だよ！",
+        "en": "Yeah, I made one card with low fees ahead of time. It’s super handy!",
+        "breakdown": [
+          {
+            "surface": "作っておいた",
+            "reading": "つくっておいた",
+            "meaning": "made in advance",
+            "nuance": "〜ておく in past tense = got it ready beforehand.",
+            "pattern": "te-oku"
+          }
+        ]
+      },
+      {
+        "speaker": "Mika",
+        "jp": "いいね！そういえば{昨日|きのう}、{服|ふく}を{見|み}に{行|い}ったんだけど、すごく{安|やす}いセールをやってたよ！",
+        "en": "Nice! By the way, yesterday I went to look at clothes and they were having a super cheap sale!",
+        "breakdown": [
+          {
+            "surface": "服",
+            "reading": "ふく",
+            "meaning": "clothes",
+            "nuance": "Core everyday noun."
+          }
+        ]
+      },
+      {
+        "speaker": "Haruto",
+        "jp": "へえ、どんな{色|いろ}や{形|かたち}の{服|ふく}を{買|か}ったの？",
+        "en": "Oh, what color and style of clothes did you buy?",
+        "breakdown": [
+          {
+            "surface": "色や形",
+            "reading": "いろやかたち",
+            "meaning": "color and shape/style",
+            "nuance": "Everyday shopping pair."
+          }
+        ]
+      },
+      {
+        "speaker": "Mika",
+        "jp": "{白|しろ}いシャツと{赤|あか}いバッグ！{普通|ふつう}なら{一万円|いちまんえん}ぐらいするのに、{半額|はんがく}だったんだ！",
+        "en": "A white shirt and a red bag! Normally it’d cost around 10,000 yen, but it was half off!",
+        "breakdown": [
+          {
+            "surface": "普通なら",
+            "reading": "ふつうなら",
+            "meaning": "normally / usually",
+            "nuance": "普通 + なら contrasts normal price with a deal."
+          }
+        ]
+      },
+      {
+        "speaker": "Haruto",
+        "jp": "それは{買|か}いすぎないようにするのが{難|むずか}しいね！でも{試|ため}してから{買|か}った？",
+        "en": "That makes it hard not to overbuy! Did you try them on before buying though?",
+        "breakdown": [
+          {
+            "surface": "買いすぎない",
+            "reading": "かいすぎない",
+            "meaning": "not buy too much",
+            "nuance": "Negative of 〜すぎる.",
+            "pattern": "sugiru"
+          }
+        ]
+      },
+      {
+        "speaker": "Mika",
+        "jp": "もちろん！バッグは{重|おも}すぎると{疲|つか}れるから、{実際|じっさい}に{持|も}って{確|たし}かめたよ。",
+        "en": "Of course! If a bag is too heavy you get tired, so I held it in person to check.",
+        "breakdown": [
+          {
+            "surface": "重すぎる",
+            "reading": "おもすぎる",
+            "meaning": "too heavy",
+            "nuance": "い-adjective stem + すぎる.",
+            "pattern": "sugiru"
+          }
+        ]
+      },
+      {
+        "speaker": "Haruto",
+        "jp": "ネットでの{購入|こうにゅう}は{簡単|かんたん}だけど、サイズが{合|あ}わない{場合|ばあい}もあるもんね。",
+        "en": "Buying online is easy, though there are cases where the size doesn’t fit.",
+        "breakdown": [
+          {
+            "surface": "場合",
+            "reading": "ばあい",
+            "meaning": "case / situation",
+            "nuance": "High-frequency noun used in almost every explanation."
+          }
+        ]
+      },
+      {
+        "speaker": "Mika",
+        "jp": "そうなんだよね！レビューを{読|よ}んだら、みんな「{写真|しゃしん}と{違|ちが}う」って{書|か}いてあることもあるし。",
+        "en": "Exactly! Sometimes when you read the reviews, everyone wrote \"looks different from the photo\".",
+        "breakdown": [
+          {
+            "surface": "読んだら",
+            "reading": "よんだら",
+            "meaning": "when you read",
+            "nuance": "〜たら showing what you discover after doing X.",
+            "pattern": "tara"
+          }
+        ]
+      },
+      {
+        "speaker": "Haruto",
+        "jp": "{最近|さいきん}は{安|やす}いだけじゃなくて、{長|なが}く{使|つか}える{品|しな}を{選|えら}ぶ{人|ひと}が{増|ふ}えたみたいだよ。",
+        "en": "It seems lately more people are choosing goods that last a long time, not just cheap ones.",
+        "breakdown": [
+          {
+            "surface": "増えたみたいだよ",
+            "reading": "ふえたみたいだよ",
+            "meaning": "it seems they’ve increased",
+            "nuance": "Plain clause + みたいだ = it seems / appears that.",
+            "pattern": "mitai"
+          }
+        ]
+      },
+      {
+        "speaker": "Mika",
+        "jp": "たしかに！いいものを{一|ひと}つ{買|か}った{方|ほう}が、{結果|けっか}としてお{金|かね}も{浮|う}くもんね。",
+        "en": "True! Buying one good item ends up saving you money in the end.",
+        "breakdown": [
+          {
+            "surface": "結果として",
+            "reading": "けっかとして",
+            "meaning": "as a result / in the end",
+            "nuance": "Natural everyday phrase using 結果."
+          }
+        ]
+      },
+      {
+        "speaker": "Haruto",
+        "jp": "じゃあ{次|つぎ}に{大|おお}きいものを{買|か}うときは、{一日|いちにち}{考|かんが}えてから{決|き}めることにしよう！",
+        "en": "Then next time we buy something big, let’s decide to think for a day first!",
+        "breakdown": [
+          {
+            "surface": "決めることにしよう",
+            "reading": "きめることにしよう",
+            "meaning": "let’s decide to...",
+            "nuance": "Volitional of 〜ことにする.",
+            "pattern": "koto-ni-suru"
+          }
+        ]
+      },
+      {
+        "speaker": "Mika",
+        "jp": "いいルールだね！{本当|ほんとう}にほしかったら、{次|つぎ}の{日|ひ}もやっぱりほしいはずだもんね。",
+        "en": "Great rule! If you really wanted it, you’ll still want it the next day too.",
+        "breakdown": [
+          {
+            "surface": "ほしかったら",
+            "reading": "ほしかったら",
+            "meaning": "if you wanted it",
+            "nuance": "い-adjective past + ら conditional.",
+            "pattern": "tara"
+          }
+        ]
+      },
+      {
+        "speaker": "Haruto",
+        "jp": "そうそう！お{金|かね}を{上手|じょうず}に{使|つか}えると、{毎日|まいにち}がもっと{楽|たの}しくなるみたいだよ。",
+        "en": "Yep! It seems when you use money wisely, everyday life gets even more fun.",
+        "breakdown": [
+          {
+            "surface": "なるみたいだよ",
+            "reading": "なるみたいだよ",
+            "meaning": "seems it becomes",
+            "nuance": "Softens a takeaway with 〜みたいだ.",
+            "pattern": "mitai"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "vibes-core-directions-transit-podcast",
+    "mode": "vibes",
+    "category": "core",
+    "vibeTag": "Core 1000 Podcast",
+    "title": "Core 1000 Podcast #6: Directions, Transit & Places",
+    "subtitle": "5-minute everyday conversation on cars, buses, maps, towns, and getting around Japan",
+    "minutes": 5,
+    "level": "N4",
+    "status": "live",
+    "context": "Takumi and Sora talk about driving vs taking trains and buses, navigating cities and rural towns, and staying safe on the road.",
+    "patterns": [
+      "to-cond",
+      "potential",
+      "nakereba",
+      "tari",
+      "te-shimau"
+    ],
+    "lines": [
+      {
+        "speaker": "Takumi",
+        "jp": "ソラって{車|くるま}の{運転|うんてん}できる？{地方|ちほう}に{行|い}くと{車|くるま}があると{便利|べんり}だよね。",
+        "en": "Can you drive a car, Sora? When you go to regional areas, having a car is super handy.",
+        "breakdown": [
+          {
+            "surface": "運転できる",
+            "reading": "うんてんできる",
+            "meaning": "can drive",
+            "nuance": "Potential form できる of 運転する.",
+            "pattern": "potential"
+          }
+        ]
+      },
+      {
+        "speaker": "Sora",
+        "jp": "{免許|めんきょ}はあるけど、{都心|としん}は{道|みち}が{狭|せま}くて{緊張|きんちょう}するから、{普段|ふだん}は{電車|でんしゃ}かバスかな！",
+        "en": "I have a license, though central city streets are narrow and make me nervous, so normally I take trains or buses!",
+        "breakdown": [
+          {
+            "surface": "電車かバス",
+            "reading": "でんしゃかばす",
+            "meaning": "train or bus",
+            "nuance": "Core everyday transit pair."
+          }
+        ]
+      },
+      {
+        "speaker": "Takumi",
+        "jp": "わかる！{東京|とうきょう}の{中心|ちゅうしん}は{車|くるま}だと{駐車場|ちゅうしゃじょう}を{探|さが}すのが{大変|たいへん}だよね。",
+        "en": "I get that! In central Tokyo, finding parking by car is a hassle.",
+        "breakdown": [
+          {
+            "surface": "中心",
+            "reading": "ちゅうしん",
+            "meaning": "center / downtown",
+            "nuance": "High-frequency spatial noun."
+          }
+        ]
+      },
+      {
+        "speaker": "Sora",
+        "jp": "でも{海|うみ}の{近|ちか}くの{小|ちい}さい{町|まち}や{島|しま}に{行|い}くと、バスが{一時間|いちじかん}に{一本|いっぽん}しかないこともあるよね。",
+        "en": "Though when you go to small towns or islands near the sea, sometimes the bus only runs once an hour.",
+        "breakdown": [
+          {
+            "surface": "行くと",
+            "reading": "いくと",
+            "meaning": "when you go (generally)",
+            "nuance": "Dictionary verb + と expresses a general/inevitable pattern.",
+            "pattern": "to-cond"
+          }
+        ]
+      },
+      {
+        "speaker": "Takumi",
+        "jp": "そうなんだよね！{乗|の}り{遅|おく}れると、{次|つぎ}までずっと{待|ま}たなければいけないんだ。",
+        "en": "Right! If you miss it, you have to wait a long time until the next one.",
+        "breakdown": [
+          {
+            "surface": "乗り遅れると",
+            "reading": "のりおくれると",
+            "meaning": "if you miss (your ride)",
+            "nuance": "〜と conditional for natural consequence.",
+            "pattern": "to-cond"
+          },
+          {
+            "surface": "待たなければいけない",
+            "reading": "またなければいけない",
+            "meaning": "have to wait",
+            "nuance": "Textbook 〜なければいけない obligation.",
+            "pattern": "nakereba"
+          }
+        ]
+      },
+      {
+        "speaker": "Sora",
+        "jp": "{前|まえ}に{北|きた}の{県|けん}を{旅行|りょこう}したとき、{道|みち}を{間違|まちが}えて{反対|はんたい}{方向|ほうこう}のバスに{乗|の}ってしまったよ！",
+        "en": "When I traveled to a northern prefecture before, I made a mistake and got on a bus going the opposite direction!",
+        "breakdown": [
+          {
+            "surface": "乗ってしまった",
+            "reading": "のってしまった",
+            "meaning": "ended up getting on (oops)",
+            "nuance": "Full 〜てしまう expressing regret/accident.",
+            "pattern": "te-shimau"
+          }
+        ]
+      },
+      {
+        "speaker": "Takumi",
+        "jp": "うわ、それはあせるね！どうやって{戻|もど}れたの？",
+        "en": "Whoa, that’s stressful! How were you able to get back?",
+        "breakdown": [
+          {
+            "surface": "戻れた",
+            "reading": "もどれた",
+            "meaning": "was able to return",
+            "nuance": "Potential past of 戻る.",
+            "pattern": "potential"
+          }
+        ]
+      },
+      {
+        "speaker": "Sora",
+        "jp": "{途中|とちゅう}の{村|むら}で{降|お}りて、{地図|ちず}を{見|み}たり{近|ちか}くの{人|ひと}に{聞|き}いたりしてなんとか{駅|えき}に{着|つ}いたよ。",
+        "en": "I got off at a village along the way, checked the map and asked locals, and somehow reached the station.",
+        "breakdown": [
+          {
+            "surface": "見たり近くの人に聞いたりして",
+            "reading": "みたりちかくのひとにきいたりして",
+            "meaning": "looking at the map and asking locals, etc.",
+            "nuance": "〜たり〜たりする lists representative actions.",
+            "pattern": "tari"
+          }
+        ]
+      },
+      {
+        "speaker": "Takumi",
+        "jp": "{地元|じもと}の{人|ひと}って{親切|しんせつ}だよね！「{右|みぎ}に{曲|ま}がって、{左|ひだり}の{通|とお}りだよ」ってすぐ{教|おし}えてくれる！",
+        "en": "Locals are so kind! They immediately tell you \"turn right, then take the street on the left!\"",
+        "breakdown": [
+          {
+            "surface": "右に曲がって",
+            "reading": "みぎにまがって",
+            "meaning": "turn right and...",
+            "nuance": "Essential direction phrase (右 right / 左 left)."
+          }
+        ]
+      },
+      {
+        "speaker": "Sora",
+        "jp": "うん！{今|いま}はスマホで{現在|げんざい}{位置|いち}がすぐわかるから、{昔|むかし}より{移動|いどう}が{楽|らく}になったよね。",
+        "en": "Yeah! Nowadays you can immediately see your current location on your phone, so getting around is easier than before.",
+        "breakdown": [
+          {
+            "surface": "移動",
+            "reading": "いどう",
+            "meaning": "moving / transit / getting around",
+            "nuance": "Core everyday word for travel/movement."
+          }
+        ]
+      },
+      {
+        "speaker": "Takumi",
+        "jp": "ほんとそうだね。{船|ふね}で{島|しま}に{渡|わた}るのも{気持|きも}ちいいよ！{風|かぜ}が{最高|さいこう}なんだ。",
+        "en": "So true. Crossing to an island by ferry/boat feels amazing too! The breeze is the best.",
+        "breakdown": [
+          {
+            "surface": "船",
+            "reading": "ふね",
+            "meaning": "ship / boat / ferry",
+            "nuance": "Core transport noun."
+          }
+        ]
+      },
+      {
+        "speaker": "Sora",
+        "jp": "いいね！でも{車|くるま}を{運転|うんてん}するときは、{安全|あんぜん}に{注意|ちゅうい}しなければいけないよね。",
+        "en": "Nice! Though when driving a car, you really have to pay attention to safety.",
+        "breakdown": [
+          {
+            "surface": "注意しなければいけない",
+            "reading": "ちゅういしなければいけない",
+            "meaning": "must pay attention / be careful",
+            "nuance": "〜なければいけない for important rules.",
+            "pattern": "nakereba"
+          }
+        ]
+      },
+      {
+        "speaker": "Takumi",
+        "jp": "もちろん！{雨|あめ}の{夜|よる}は{見|み}えにくくて{危険|きけん}だから、スピードを{落|お}とすようにしてるよ。",
+        "en": "Of course! Rainy nights have poor visibility and are dangerous, so I make sure to slow down.",
+        "breakdown": [
+          {
+            "surface": "危険",
+            "reading": "きけん",
+            "meaning": "dangerous / hazard",
+            "nuance": "Important safety word seen on signs everywhere."
+          }
+        ]
+      },
+      {
+        "speaker": "Sora",
+        "jp": "{事故|じこ}が{起|お}きると{大変|たいへん}だもんね。{警察|けいさつ}を{呼|よ}んだり{時間|じかん}がかかったりするし。",
+        "en": "If an accident happens it’s a huge ordeal. You end up calling the police and losing hours.",
+        "breakdown": [
+          {
+            "surface": "呼んだり時間がかかったりする",
+            "reading": "よんだりじかんがかかったりする",
+            "meaning": "calling (police), taking lots of time, etc.",
+            "nuance": "〜たり〜たりする.",
+            "pattern": "tari"
+          }
+        ]
+      },
+      {
+        "speaker": "Takumi",
+        "jp": "そうそう。あと{外国|がいこく}の{道|みち}は{日本|にほん}と{左右|さゆう}が{逆|ぎゃく}の{国|くに}もあるから、{最初|さいしょ}はびっくりするよ！",
+        "en": "Right. Also in some foreign countries the left/right side of the road is opposite from Japan, so it surprises you at first!",
+        "breakdown": [
+          {
+            "surface": "逆",
+            "reading": "ぎゃく",
+            "meaning": "opposite / reverse",
+            "nuance": "Super common everyday word."
+          }
+        ]
+      },
+      {
+        "speaker": "Sora",
+        "jp": "わかる！{道路|どうろ}を{渡|わた}るとき、つい{逆|ぎゃく}の{側|がわ}を{見|み}てしまうんだよね。",
+        "en": "I get that! When crossing the street, I always accidentally look the opposite way.",
+        "breakdown": [
+          {
+            "surface": "見てしまう",
+            "reading": "みてしまう",
+            "meaning": "accidentally / unintentionally look",
+            "nuance": "〜てしまう for an automatic habit you can’t help.",
+            "pattern": "te-shimau"
+          }
+        ]
+      },
+      {
+        "speaker": "Takumi",
+        "jp": "{全国|ぜんこく}どこの{市|し}や{地域|ちいき}にも、それぞれいい{景色|けしき}があるよね。",
+        "en": "Every city and region across the whole country has its own great scenery.",
+        "breakdown": [
+          {
+            "surface": "全国",
+            "reading": "ぜんこく",
+            "meaning": "nationwide / all over the country",
+            "nuance": "Heard constantly on weather and travel shows."
+          }
+        ]
+      },
+      {
+        "speaker": "Sora",
+        "jp": "うん！{電車|でんしゃ}の{窓|まど}から{外|そと}を{見|み}ると、{旅行|りょこう}に{来|き}たって{感|かん}じがするよ。",
+        "en": "Yeah! When you look outside from the train window, it really feels like you’re on a trip.",
+        "breakdown": [
+          {
+            "surface": "見ると",
+            "reading": "みると",
+            "meaning": "when you look",
+            "nuance": "〜と triggering an instant feeling.",
+            "pattern": "to-cond"
+          }
+        ]
+      },
+      {
+        "speaker": "Takumi",
+        "jp": "{今度|こんど}は{二人|ふたり}で{海|うみ}の{見|み}える{駅|えき}まで{行|い}ってみない？{写真|しゃしん}もたくさん{撮|と}れるよ！",
+        "en": "Next time, wanna go to a station overlooking the ocean? You can take tons of photos too!",
+        "breakdown": [
+          {
+            "surface": "撮れる",
+            "reading": "とれる",
+            "meaning": "can take (photos)",
+            "nuance": "Potential form of 撮る.",
+            "pattern": "potential"
+          }
+        ]
+      },
+      {
+        "speaker": "Sora",
+        "jp": "いいね！{出発|しゅっぱつ}の{時間|じかん}と{番号|ばんごう}は、{前|まえ}の{日|ひ}にちゃんと{調|しら}べておこうね！",
+        "en": "Sounds great! Let’s make sure we check the departure time and platform number the day before!",
+        "breakdown": [
+          {
+            "surface": "番号",
+            "reading": "ばんごう",
+            "meaning": "number (platform/phone/seat)",
+            "nuance": "Essential everyday word."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "vibes-core-health-body-podcast",
+    "mode": "vibes",
+    "category": "core",
+    "vibeTag": "Core 1000 Podcast",
+    "title": "Core 1000 Podcast #7: Health, Body & Sleep",
+    "subtitle": "5-minute everyday conversation on staying healthy, exercise, hospitals, and sleep habits",
+    "minutes": 5,
+    "level": "N4",
+    "status": "live",
+    "context": "Kenji and Mika chat about keeping up their health, morning runs, doctor visits, and getting better sleep using high-frequency words.",
+    "patterns": [
+      "nakya",
+      "cha-dame",
+      "noni",
+      "volitional",
+      "kamoshirenai"
+    ],
+    "lines": [
+      {
+        "speaker": "Kenji",
+        "jp": "ミカって{最近|さいきん}、すごく{元気|げんき}そうだよね！{何|なに}か{健康|けんこう}のためにやってるの？",
+        "en": "Mika, you look super energetic lately! Are you doing anything for your health?",
+        "breakdown": [
+          {
+            "surface": "健康",
+            "reading": "けんこう",
+            "meaning": "health",
+            "nuance": "Core everyday noun."
+          }
+        ]
+      },
+      {
+        "speaker": "Mika",
+        "jp": "ありがとう！{先月|せんげつ}から{週|しゅう}に{三回|さんかい}{運動|うんどう}しようと{決|き}めたんだ。{軽|かる}く{走|はし}ったりしてるよ！",
+        "en": "Thanks! Last month I decided to work out three times a week. I go for light jogs and stuff!",
+        "breakdown": [
+          {
+            "surface": "運動しよう",
+            "reading": "うんどうしよう",
+            "meaning": "let’s / I’ll exercise",
+            "nuance": "Volitional form expressing personal intent.",
+            "pattern": "volitional"
+          }
+        ]
+      },
+      {
+        "speaker": "Kenji",
+        "jp": "すごい！{俺|おれ}も{体|からだ}を{動|うご}かさなきゃと{思|おも}ってるのに、なかなか{続|つづ}かないんだよね。",
+        "en": "Awesome! Even though I keep thinking I gotta move my body, I can hardly keep it up.",
+        "breakdown": [
+          {
+            "surface": "動かさなきゃ",
+            "reading": "うごかさなきゃ",
+            "meaning": "gotta move (my body)",
+            "nuance": "Casual 〜なきゃ (contraction of 〜なければいけない).",
+            "pattern": "nakya"
+          },
+          {
+            "surface": "思ってるのに",
+            "reading": "おもってるのに",
+            "meaning": "even though I think so",
+            "nuance": "〜のに expresses frustration/contrast.",
+            "pattern": "noni"
+          }
+        ]
+      },
+      {
+        "speaker": "Mika",
+        "jp": "{最初|さいしょ}から{無理|むり}しちゃダメだよ！{十分|じゅっぷん}{歩|ある}くだけでも{十分|じゅうぶん}{効果|こうか}があるって！",
+        "en": "You mustn’t push too hard from the start! They say even walking ten minutes has plenty of effect!",
+        "breakdown": [
+          {
+            "surface": "無理しちゃダメ",
+            "reading": "むりしちゃだめ",
+            "meaning": "don’t overdo it",
+            "nuance": "Casual 〜ちゃダメ (contraction of 〜てはいけない).",
+            "pattern": "cha-dame"
+          }
+        ]
+      },
+      {
+        "speaker": "Kenji",
+        "jp": "たしかにね。{前|まえ}に{一時間|いちじかん}も{走|はし}ったら、{次|つぎ}の{日|ひ}{足|あし}が{痛|いた}くて{歩|ある}けなくなったよ。",
+        "en": "True. Once when I ran for a whole hour, the next day my legs hurt so much I couldn’t walk.",
+        "breakdown": [
+          {
+            "surface": "歩けなくなった",
+            "reading": "あるけなくなった",
+            "meaning": "became unable to walk",
+            "nuance": "Negative potential + なる = became unable to do X."
+          }
+        ]
+      },
+      {
+        "speaker": "Mika",
+        "jp": "あはは、それは{頑張|がんば}りすぎ！{食事|しょくじ}と{水|みず}もすごく{大切|たいせつ}だよ。",
+        "en": "Haha, that’s trying too hard! Diet and water are super important too.",
+        "breakdown": [
+          {
+            "surface": "食事",
+            "reading": "しょくじ",
+            "meaning": "meal / diet",
+            "nuance": "Core everyday word."
+          }
+        ]
+      },
+      {
+        "speaker": "Kenji",
+        "jp": "{仕事|しごと}が{忙|いそが}しいと、つい{夜|よる}{遅|おそ}くに{食|た}べちゃうんだよね。{体|からだ}に{悪|わる}いかもしれないな。",
+        "en": "When work is busy, I end up eating late at night. That might be bad for my body.",
+        "breakdown": [
+          {
+            "surface": "悪いかもしれない",
+            "reading": "わるいかもしれない",
+            "meaning": "might be bad",
+            "nuance": "Plain form + かもしれない = might / maybe.",
+            "pattern": "kamoshirenai"
+          }
+        ]
+      },
+      {
+        "speaker": "Mika",
+        "jp": "{寝|ね}る{前|まえ}に{重|おも}いものを{食|た}べちゃダメだよ！{眠|ねむ}りが{浅|あさ}くなるからね。",
+        "en": "You shouldn’t eat heavy food before bed! Because it makes your sleep shallow.",
+        "breakdown": [
+          {
+            "surface": "食べちゃダメ",
+            "reading": "たべちゃだめ",
+            "meaning": "mustn’t eat (that)",
+            "nuance": "Casual 〜ちゃダメ (from 〜てはいけない).",
+            "pattern": "cha-dame"
+          }
+        ]
+      },
+      {
+        "speaker": "Kenji",
+        "jp": "うわ、{耳|みみ}が{痛|いた}い！{最近|さいきん}{目|め}も{疲|つか}れて{頭|あたま}が{重|おも}い{日|ひ}があるんだよね。",
+        "en": "Oof, that hits close to home! Lately there are days when my eyes feel tired and my head feels heavy.",
+        "breakdown": [
+          {
+            "surface": "目も疲れて",
+            "reading": "めもつかれて",
+            "meaning": "my eyes get tired too and...",
+            "nuance": "Common screen-fatigue phrase."
+          }
+        ]
+      },
+      {
+        "speaker": "Mika",
+        "jp": "パソコンやスマホを{見|み}すぎてるのかもしれないね。{一時間|いちじかん}ごとに{手|て}を{止|と}めて{休|やす}まなきゃ！",
+        "en": "Maybe you’re looking at your PC and phone too much. You gotta stop your hands and rest every hour!",
+        "breakdown": [
+          {
+            "surface": "見すぎてるのかもしれない",
+            "reading": "みすぎてるのかもしれない",
+            "meaning": "might be looking too much",
+            "nuance": "〜かもしれない for a gentle guess.",
+            "pattern": "kamoshirenai"
+          },
+          {
+            "surface": "休まなきゃ",
+            "reading": "やすまなきゃ",
+            "meaning": "gotta rest",
+            "nuance": "Casual 〜なきゃ (from 〜なければいけない).",
+            "pattern": "nakya"
+          }
+        ]
+      },
+      {
+        "speaker": "Kenji",
+        "jp": "そうだね。そういえば、{今年|ことし}の{健康|けんこう}{診断|しんだん}で{病院|びょういん}には{行|い}った？",
+        "en": "Good point. By the way, did you go to the clinic for this year’s health checkup?",
+        "breakdown": [
+          {
+            "surface": "病院",
+            "reading": "びょういん",
+            "meaning": "hospital / clinic",
+            "nuance": "Used in Japan for both small clinics and large hospitals."
+          }
+        ]
+      },
+      {
+        "speaker": "Mika",
+        "jp": "うん、{先月|せんげつ}{行|い}ったよ！{問題|もんだい}なしって{言|い}われてすごく{安心|あんしん}した！",
+        "en": "Yeah, I went last month! They told me no issues, so I was super relieved!",
+        "breakdown": [
+          {
+            "surface": "安心した",
+            "reading": "あんしんした",
+            "meaning": "felt relieved",
+            "nuance": "Everyday verb 安心する."
+          }
+        ]
+      },
+      {
+        "speaker": "Kenji",
+        "jp": "{俺|おれ}は{去年|きょねん}から{予約|よやく}しようと{思|おも}ってるのに、まだ{電話|でんわ}してないんだ。",
+        "en": "Even though I’ve been meaning to book it since last year, I still haven’t called.",
+        "breakdown": [
+          {
+            "surface": "予約しよう",
+            "reading": "よやくしよう",
+            "meaning": "I’ll book / let’s book",
+            "nuance": "Volitional + と思ってる = been meaning to.",
+            "pattern": "volitional"
+          },
+          {
+            "surface": "思ってるのに",
+            "reading": "おもってるのに",
+            "meaning": "even though I’ve been meaning to",
+            "nuance": "〜のに highlights the gap between intention and action.",
+            "pattern": "noni"
+          }
+        ]
+      },
+      {
+        "speaker": "Mika",
+        "jp": "ダメだよ！{早|はや}く{予約|よやく}しなきゃ！{若|わか}いからって{油断|ゆだん}しちゃダメだよ。",
+        "en": "No way! You gotta book it soon! You mustn’t get careless just because you’re young.",
+        "breakdown": [
+          {
+            "surface": "予約しなきゃ",
+            "reading": "よやくしなきゃ",
+            "meaning": "gotta book it",
+            "nuance": "Casual 〜なきゃ (from 〜なければいけない).",
+            "pattern": "nakya"
+          },
+          {
+            "surface": "油断しちゃダメ",
+            "reading": "ゆだんしちゃだめ",
+            "meaning": "mustn’t let your guard down",
+            "nuance": "Casual 〜ちゃダメ (from 〜てはいけない).",
+            "pattern": "cha-dame"
+          }
+        ]
+      },
+      {
+        "speaker": "Kenji",
+        "jp": "はい、{明日|あした}すぐ{電話|でんわ}します！{体|からだ}だけじゃなくて、{心|こころ}の{休|やす}みも{大事|だいじ}だよね。",
+        "en": "Yes ma’am, I’ll call right away tomorrow! Not just the body—mental rest matters too.",
+        "breakdown": [
+          {
+            "surface": "心",
+            "reading": "こころ",
+            "meaning": "heart / mind",
+            "nuance": "Core noun paired often with 体 (body)."
+          }
+        ]
+      },
+      {
+        "speaker": "Mika",
+        "jp": "ほんとそう！{強|つよ}いストレスが{続|つづ}くと、{睡眠|すいみん}の{質|しつ}も{落|お}ちるからね。",
+        "en": "So true! When strong stress continues, sleep quality drops too.",
+        "breakdown": [
+          {
+            "surface": "落ちる",
+            "reading": "おちる",
+            "meaning": "to drop / fall",
+            "nuance": "Used for both physical falling and quality/grades dropping."
+          }
+        ]
+      },
+      {
+        "speaker": "Kenji",
+        "jp": "{深|ふか}く{息|いき}を{吸|す}って、{週末|しゅうまつ}は{自然|しぜん}の{中|なか}を{歩|ある}こうかな！",
+        "en": "Maybe I’ll take a deep breath and go walk in nature this weekend!",
+        "breakdown": [
+          {
+            "surface": "歩こう",
+            "reading": "あるこう",
+            "meaning": "I’ll walk / let’s walk",
+            "nuance": "Volitional + かな = thinking about doing X.",
+            "pattern": "volitional"
+          }
+        ]
+      },
+      {
+        "speaker": "Mika",
+        "jp": "それ{最高|さいこう}！{太陽|たいよう}の{光|ひかり}を{浴|あ}びると、{夜|よる}もぐっすり{眠|ねむ}れるかもしれないよ。",
+        "en": "That’s the best! Getting some sunlight might help you sleep soundly at night too.",
+        "breakdown": [
+          {
+            "surface": "眠れるかもしれない",
+            "reading": "ねむれるかもしれない",
+            "meaning": "might be able to sleep",
+            "nuance": "Potential + かもしれない.",
+            "pattern": "kamoshirenai"
+          }
+        ]
+      },
+      {
+        "speaker": "Kenji",
+        "jp": "いい{話|はなし}を{聞|き}いたな！{今夜|こんや}はスマホを{早|はや}く{置|お}いて{寝|ね}るよ。",
+        "en": "Glad I heard that! Tonight I’ll put my phone down early and go to sleep.",
+        "breakdown": [
+          {
+            "surface": "置いて",
+            "reading": "おいて",
+            "meaning": "put down and...",
+            "nuance": "て-form of 置く (to put/place)."
+          }
+        ]
+      },
+      {
+        "speaker": "Mika",
+        "jp": "うん！{元気|げんき}な{体|からだ}と{力|ちから}があれば、{何|なん}でも{楽|たの}しめるからね！",
+        "en": "Yeah! As long as you have a healthy body and energy, you can enjoy anything!",
+        "breakdown": [
+          {
+            "surface": "力",
+            "reading": "ちから",
+            "meaning": "strength / energy / power",
+            "nuance": "Core high-frequency noun."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "vibes-core-feelings-advice-podcast",
+    "mode": "vibes",
+    "category": "core",
+    "vibeTag": "Core 1000 Podcast",
+    "title": "Core 1000 Podcast #8: Feelings, Opinions & Advice",
+    "subtitle": "5-minute real talk on honesty, solving problems, dreams, and supporting friends",
+    "minutes": 5,
+    "level": "N4",
+    "status": "live",
+    "context": "Haruto and Yuki have a thoughtful, warm conversation about sharing honest opinions, dealing with tough problems, and chasing personal goals.",
+    "patterns": [
+      "n-desu",
+      "ba",
+      "nara",
+      "kamo",
+      "sou-looks"
+    ],
+    "lines": [
+      {
+        "speaker": "Haruto",
+        "jp": "ねえユキ、ちょっと{相談|そうだん}があるんだけど、{正直|しょうじき}な{意見|いけん}を{聞|き}かせてくれる？",
+        "en": "Hey Yuki, I have something I want advice on — will you give me your honest opinion?",
+        "breakdown": [
+          {
+            "surface": "あるんだけど",
+            "reading": "あるんだけど",
+            "meaning": "I have (something), so...",
+            "nuance": "Explanatory 〜んだ + けど opens a conversation gently.",
+            "pattern": "n-desu"
+          }
+        ]
+      },
+      {
+        "speaker": "Yuki",
+        "jp": "もちろん！どうしたの？{何|なに}か{問題|もんだい}でもあったの？",
+        "en": "Of course! What’s up? Did some kind of problem come up?",
+        "breakdown": [
+          {
+            "surface": "問題",
+            "reading": "もんだい",
+            "meaning": "problem / issue",
+            "nuance": "Top-frequency noun in both work and daily life."
+          }
+        ]
+      },
+      {
+        "speaker": "Haruto",
+        "jp": "{新|あたら}しいプロジェクトに{挑戦|ちょうせん}したいんだけど、{失敗|しっぱい}したらちょっと{怖|こわ}いなと{思|おも}って。",
+        "en": "I want to try a new project, though I’m thinking it’s a bit scary if I fail.",
+        "breakdown": [
+          {
+            "surface": "怖い",
+            "reading": "こわい",
+            "meaning": "scary / afraid",
+            "nuance": "Core feeling adjective."
+          }
+        ]
+      },
+      {
+        "speaker": "Yuki",
+        "jp": "なるほどね。でもハルトが{本気|ほんき}なら、やってみた{方|ほう}がいいと{思|おも}うよ！",
+        "en": "I see. Though if you’re serious about it, Haruto, I think you should give it a shot!",
+        "breakdown": [
+          {
+            "surface": "本気なら",
+            "reading": "ほんきなら",
+            "meaning": "if you’re serious",
+            "nuance": "Noun + なら = if it’s the case that...",
+            "pattern": "nara"
+          }
+        ]
+      },
+      {
+        "speaker": "Haruto",
+        "jp": "そうかな？{最初|さいしょ}は{大変|たいへん}そうだし、{自分|じぶん}にできるか{不安|ふあん}なんだよね。",
+        "en": "You think so? It looks tough at first, and I’m nervous about whether I can pull it off.",
+        "breakdown": [
+          {
+            "surface": "大変そう",
+            "reading": "たいへんそう",
+            "meaning": "looks tough",
+            "nuance": "Adjective stem + そう = looks/seems like.",
+            "pattern": "sou-looks"
+          },
+          {
+            "surface": "不安なんだよね",
+            "reading": "ふあんなんだよね",
+            "meaning": "I’m just anxious, you know",
+            "nuance": "Explanatory 〜んだ sharing honest feelings.",
+            "pattern": "n-desu"
+          }
+        ]
+      },
+      {
+        "speaker": "Yuki",
+        "jp": "{誰|だれ}でも{最初|さいしょ}は{不安|ふあん}だよ！{行動|こうどう}すれば、だんだん{方法|ほうほう}が{見|み}えてくるよ。",
+        "en": "Everyone feels nervous at first! If you take action, the way forward gradually becomes clear.",
+        "breakdown": [
+          {
+            "surface": "行動すれば",
+            "reading": "こうどうすれば",
+            "meaning": "if you take action",
+            "nuance": "Conditional 〜ば of 行動する.",
+            "pattern": "ba"
+          }
+        ]
+      },
+      {
+        "speaker": "Haruto",
+        "jp": "たしかにね。{頭|あたま}の{中|なか}だけで{考|かんが}えてると、{心配|しんぱい}ばかり{大|おお}きくなるかも。",
+        "en": "True. When you only think inside your head, maybe worries just keep getting bigger.",
+        "breakdown": [
+          {
+            "surface": "大きくなるかも",
+            "reading": "おおきくなるかも",
+            "meaning": "might get bigger",
+            "nuance": "Casual 〜かも (contraction of 〜かもしれない).",
+            "pattern": "kamo"
+          }
+        ]
+      },
+      {
+        "speaker": "Yuki",
+        "jp": "そうそう！もし{困|こま}ったことがあれば、{相手|あいて}や{仲間|なかま}に{素直|すなお}に{聞|き}けば{解決|かいけつ}できるよ。",
+        "en": "Exactly! If you run into trouble, if you ask your partner or teammates openly, you can solve it.",
+        "breakdown": [
+          {
+            "surface": "あれば",
+            "reading": "あれば",
+            "meaning": "if there is",
+            "nuance": "Conditional 〜ば of ある.",
+            "pattern": "ba"
+          },
+          {
+            "surface": "聞けば",
+            "reading": "きけば",
+            "meaning": "if you ask",
+            "nuance": "Conditional 〜ば of 聞く.",
+            "pattern": "ba"
+          }
+        ]
+      },
+      {
+        "speaker": "Haruto",
+        "jp": "ユキに{話|はな}すと、なんか{気持|きも}ちがすごく{軽|かる}くなるよ！{本当|ほんとう}に{感謝|かんしゃ}してる。",
+        "en": "Whenever I talk to you, Yuki, my mind feels so much lighter! I really appreciate it.",
+        "breakdown": [
+          {
+            "surface": "感謝",
+            "reading": "かんしゃ",
+            "meaning": "gratitude / appreciation",
+            "nuance": "Warm, sincere word for thanking someone."
+          }
+        ]
+      },
+      {
+        "speaker": "Yuki",
+        "jp": "えへへ、{何|なん}でも{話|はな}してよ！{人間|にんげん}って、{一人|ひとり}で{抱|かか}え{込|こ}むと{辛|つら}いもんね。",
+        "en": "Hehe, tell me anything! Humans have a rough time when they bottle everything up alone.",
+        "breakdown": [
+          {
+            "surface": "人間",
+            "reading": "にんげん",
+            "meaning": "human / people",
+            "nuance": "High-frequency noun for talking about human nature."
+          }
+        ]
+      },
+      {
+        "speaker": "Haruto",
+        "jp": "{周|まわ}りには{反対|はんたい}する{人|ひと}もいるかもって{思|おも}ったけど、ちゃんと{説明|せつめい}すれば{理解|りかい}してくれるよね。",
+        "en": "I thought there might be people around who oppose it, though if I explain properly they’ll understand.",
+        "breakdown": [
+          {
+            "surface": "いるかも",
+            "reading": "いるかも",
+            "meaning": "there might be",
+            "nuance": "Casual 〜かも (from 〜かもしれない).",
+            "pattern": "kamo"
+          },
+          {
+            "surface": "説明すれば",
+            "reading": "せつめいすれば",
+            "meaning": "if I explain",
+            "nuance": "Conditional 〜ば.",
+            "pattern": "ba"
+          }
+        ]
+      },
+      {
+        "speaker": "Yuki",
+        "jp": "うん！{目的|もくてき}と{理由|りゆう}がはっきりしていれば、きっとみんな{応援|おうえん}してくれるよ。",
+        "en": "Yeah! As long as your goal and reasons are clear, everyone will surely cheer you on.",
+        "breakdown": [
+          {
+            "surface": "はっきりしていれば",
+            "reading": "はっきりしていれば",
+            "meaning": "if it’s clear",
+            "nuance": "Conditional 〜ば of はっきりしている.",
+            "pattern": "ba"
+          }
+        ]
+      },
+      {
+        "speaker": "Haruto",
+        "jp": "{結果|けっか}がすぐ{出|で}なくても、{経験|けいけん}そのものに{意味|いみ}があるもんね。",
+        "en": "Even if results don’t show up right away, the experience itself has meaning.",
+        "breakdown": [
+          {
+            "surface": "意味",
+            "reading": "いみ",
+            "meaning": "meaning / point",
+            "nuance": "Core everyday word."
+          }
+        ]
+      },
+      {
+        "speaker": "Yuki",
+        "jp": "その{通|とお}り！{人生|じんせい}で{一番|いちばん}{残念|ざんねん}なのは、{挑戦|ちょうせん}しないで{後悔|こうかい}することだよね。",
+        "en": "Exactly! The biggest regret in life is regretting not trying at all.",
+        "breakdown": [
+          {
+            "surface": "残念",
+            "reading": "ざんねん",
+            "meaning": "unfortunate / a shame",
+            "nuance": "Top-frequency emotional adjective."
+          }
+        ]
+      },
+      {
+        "speaker": "Haruto",
+        "jp": "うわ、すごく{素敵|すてき}な{言葉|ことば}だね！なんか{元気|げんき}が{湧|わ}いてきた！",
+        "en": "Whoa, what wonderful words! Somehow I’m feeling energized again!",
+        "breakdown": [
+          {
+            "surface": "言葉",
+            "reading": "ことば",
+            "meaning": "words / language",
+            "nuance": "Core everyday word."
+          }
+        ]
+      },
+      {
+        "speaker": "Yuki",
+        "jp": "{自分|じぶん}の{判断|はんだん}を{信|しん}じていいんだよ。ハルトならきっとうまくいくよ！",
+        "en": "You can trust your own judgment. If it’s you, Haruto, it’ll surely go well!",
+        "breakdown": [
+          {
+            "surface": "ハルトなら",
+            "reading": "はるとなら",
+            "meaning": "if it’s you, Haruto",
+            "nuance": "Name + なら (\"coming from you / knowing you\") is a classic encouraging phrase.",
+            "pattern": "nara"
+          }
+        ]
+      },
+      {
+        "speaker": "Haruto",
+        "jp": "{自由|じゆう}に{夢|ゆめ}を{追|お}いかけるのって、{大変|たいへん}だけどやっぱり{楽|たの}しそうだよね！",
+        "en": "Chasing a dream freely is hard work, yet it really does look fun!",
+        "breakdown": [
+          {
+            "surface": "楽しそう",
+            "reading": "たのしそう",
+            "meaning": "looks fun",
+            "nuance": "い-adjective stem + そう.",
+            "pattern": "sou-looks"
+          }
+        ]
+      },
+      {
+        "speaker": "Yuki",
+        "jp": "うん！{成功|せいこう}したら、お{祝|いわ}いにおいしいごちそうを{食|た}べに{行|い}こうね！",
+        "en": "Yeah! Once it succeeds, let’s go eat a great celebratory meal!",
+        "breakdown": [
+          {
+            "surface": "成功",
+            "reading": "せいこう",
+            "meaning": "success",
+            "nuance": "Core noun paired with 失敗 (failure)."
+          }
+        ]
+      },
+      {
+        "speaker": "Haruto",
+        "jp": "もちろん！{今日|きょう}は{時間|じかん}を{作|つく}ってくれてごめんね、そしてありがとう！",
+        "en": "Of course! Sorry for taking your time today, and thank you!",
+        "breakdown": [
+          {
+            "surface": "ごめんね",
+            "reading": "ごめんね",
+            "meaning": "sorry (casual)",
+            "nuance": "Warm casual apology between friends."
+          }
+        ]
+      },
+      {
+        "speaker": "Yuki",
+        "jp": "いいよいいよ！{友達|ともだち}なんだから{当然|とうぜん}だよ。{応援|おうえん}してるからね！",
+        "en": "Don’t mention it! We’re friends, so of course. I’m rooting for you!",
+        "breakdown": [
+          {
+            "surface": "当然",
+            "reading": "とうぜん",
+            "meaning": "naturally / of course",
+            "nuance": "Common confident everyday word."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "vibes-core-cooking-dining-podcast",
+    "mode": "vibes",
+    "category": "core",
+    "vibeTag": "Core 1000 Podcast",
+    "title": "Core 1000 Podcast #9: Cooking, Kitchen & Eating Out",
+    "subtitle": "5-minute everyday conversation on cooking at home, flavors, and dining out",
+    "minutes": 5,
+    "level": "N5",
+    "status": "live",
+    "context": "Sora and Kenji talk about simple home cooking, rice, dishes, flavors, and eating out at neighborhood restaurants using core vocabulary.",
+    "patterns": [
+      "te-request",
+      "tai",
+      "mou-mada",
+      "te-mo-ii",
+      "adj-past"
+    ],
+    "lines": [
+      {
+        "speaker": "Sora",
+        "jp": "ケンジ、{最近|さいきん}{家|いえ}で{作|つく}った{料理|りょうり}で{一番|いちばん}おいしかったのは{何|なに}？",
+        "en": "Kenji, what’s the tastiest dish you’ve cooked at home lately?",
+        "breakdown": [
+          {
+            "surface": "おいしかった",
+            "reading": "おいしかった",
+            "meaning": "was delicious",
+            "nuance": "Past tense of い-adjective おいしい.",
+            "pattern": "adj-past"
+          }
+        ]
+      },
+      {
+        "speaker": "Kenji",
+        "jp": "{昨日|きのう}の{夜|よる}、{卵|たまご}と{野菜|やさい}を{炒|いた}めてご{飯|はん}に{乗|の}せたんだ。{簡単|かんたん}ですごくおいしかったよ！",
+        "en": "Last night I stir-fried eggs and veggies and put them over rice. Simple and super tasty!",
+        "breakdown": [
+          {
+            "surface": "卵と野菜",
+            "reading": "たまごとやさい",
+            "meaning": "eggs and vegetables",
+            "nuance": "Core kitchen ingredients."
+          }
+        ]
+      },
+      {
+        "speaker": "Sora",
+        "jp": "わあ、それ{作|つく}ってみたい！{今度|こんど}{作|つく}り{方|かた}を{教|おし}えてくれる？",
+        "en": "Whoa, I want to try making that! Will you teach me how to make it next time?",
+        "breakdown": [
+          {
+            "surface": "作ってみたい",
+            "reading": "つくってみたい",
+            "meaning": "want to try making",
+            "nuance": "〜たい expressing desire.",
+            "pattern": "tai"
+          }
+        ]
+      },
+      {
+        "speaker": "Kenji",
+        "jp": "いいよ！まず{材料|ざいりょう}を{小|ちい}さく{切|き}って、{熱|あつ}いフライパンで{焼|や}くだけだよ。",
+        "en": "Sure! First you just cut the ingredients small and cook them in a hot pan.",
+        "breakdown": [
+          {
+            "surface": "材料",
+            "reading": "ざいりょう",
+            "meaning": "ingredients / materials",
+            "nuance": "Core cooking and project noun."
+          }
+        ]
+      },
+      {
+        "speaker": "Sora",
+        "jp": "{味|あじ}つけは{塩|しお}としょうゆ？{辛|から}くしてもいい？",
+        "en": "Is the seasoning salt and soy sauce? Is it okay to make it spicy?",
+        "breakdown": [
+          {
+            "surface": "辛くしてもいい",
+            "reading": "からくしてもいい",
+            "meaning": "is it okay to make it spicy?",
+            "nuance": "Casual 〜てもいい？ asking permission/preference.",
+            "pattern": "te-mo-ii"
+          }
+        ]
+      },
+      {
+        "speaker": "Kenji",
+        "jp": "うん、{少|すこ}し{辛|から}くしてもおいしいよ！{米|こめ}がいっぱい{進|すす}む{味|あじ}なんだ。",
+        "en": "Yeah, making it a bit spicy is delicious too! It’s the kind of flavor that makes you eat tons of rice.",
+        "breakdown": [
+          {
+            "surface": "米",
+            "reading": "こめ",
+            "meaning": "rice (grain)",
+            "nuance": "Core staple food word."
+          }
+        ]
+      },
+      {
+        "speaker": "Sora",
+        "jp": "{私|わたし}はまだ{魚|さかな}をうまく{焼|や}けないんだよね。{前|まえ}は{焦|こ}がしちゃってすごく{悔|くや}しかった！",
+        "en": "I still can’t grill fish well yet. Last time I burnt it and was so frustrated!",
+        "breakdown": [
+          {
+            "surface": "まだ",
+            "reading": "まだ",
+            "meaning": "still / not yet",
+            "nuance": "Paired with negative for \"not yet\".",
+            "pattern": "mou-mada"
+          },
+          {
+            "surface": "悔しかった",
+            "reading": "くやしかった",
+            "meaning": "was frustrated",
+            "nuance": "Past tense of い-adjective 悔しい.",
+            "pattern": "adj-past"
+          }
+        ]
+      },
+      {
+        "speaker": "Kenji",
+        "jp": "{弱|よわ}い{火|ひ}でゆっくり{焼|や}いてみて！そうすれば{失敗|しっぱい}しないよ。",
+        "en": "Try cooking it slowly over low heat! That way you won’t mess it up.",
+        "breakdown": [
+          {
+            "surface": "焼いてみて",
+            "reading": "やいてみて",
+            "meaning": "try cooking/grilling it",
+            "nuance": "Casual 〜て request/suggestion.",
+            "pattern": "te-request"
+          }
+        ]
+      },
+      {
+        "speaker": "Sora",
+        "jp": "なるほど！{器|うつわ}やお{皿|さら}も{可愛|かわい}いのを{揃|そろ}えたいなあ。",
+        "en": "Got it! I want to collect cute bowls and plates too.",
+        "breakdown": [
+          {
+            "surface": "揃えたい",
+            "reading": "そろえたい",
+            "meaning": "want to collect/match",
+            "nuance": "Verb stem + たい.",
+            "pattern": "tai"
+          }
+        ]
+      },
+      {
+        "speaker": "Kenji",
+        "jp": "いいね！お{皿|さら}が{綺麗|きれい}だと、{普通|ふつう}の{料理|りょうり}もお{店|みせ}みたいになるよね。",
+        "en": "Nice! When the plates are pretty, even ordinary food looks like a restaurant.",
+        "breakdown": [
+          {
+            "surface": "お皿",
+            "reading": "おさら",
+            "meaning": "plate / dish",
+            "nuance": "Everyday dining noun."
+          }
+        ]
+      },
+      {
+        "speaker": "Sora",
+        "jp": "そういえば、{駅|えき}の{近|ちか}くの{新|あたら}しい{定食屋|ていしょくや}にはもう{行|い}った？",
+        "en": "By the way, have you already been to the new set-meal restaurant near the station?",
+        "breakdown": [
+          {
+            "surface": "もう行った",
+            "reading": "もういった",
+            "meaning": "already went?",
+            "nuance": "もう + past asks \"already?\".",
+            "pattern": "mou-mada"
+          }
+        ]
+      },
+      {
+        "speaker": "Kenji",
+        "jp": "まだ{行|い}ってないんだ！いつも{昼|ひる}は{満席|まんせき}で{座|すわ}れないって{聞|き}いたよ。",
+        "en": "I haven’t gone yet! I heard it’s always full at lunch so you can’t get a seat.",
+        "breakdown": [
+          {
+            "surface": "まだ行ってない",
+            "reading": "まだいってない",
+            "meaning": "haven’t gone yet",
+            "nuance": "まだ + negative 〜てない.",
+            "pattern": "mou-mada"
+          }
+        ]
+      },
+      {
+        "speaker": "Sora",
+        "jp": "{私|わたし}{先週|せんしゅう}{行|い}ったけど、メニューが{多|おお}くてどれを{注文|ちゅうもん}するか{迷|まよ}ったよ！",
+        "en": "I went last week, and there were so many items on the menu I couldn’t decide what to order!",
+        "breakdown": [
+          {
+            "surface": "注文",
+            "reading": "ちゅうもん",
+            "meaning": "order (food/goods)",
+            "nuance": "Core restaurant and shopping noun."
+          }
+        ]
+      },
+      {
+        "speaker": "Kenji",
+        "jp": "へえ、{何|なに}を{食|た}べたの？{量|りょう}は{多|おお}かった？",
+        "en": "Oh, what did you eat? Were the portions big?",
+        "breakdown": [
+          {
+            "surface": "多かった",
+            "reading": "おおかった",
+            "meaning": "was a lot / were big",
+            "nuance": "Past tense of い-adjective 多い.",
+            "pattern": "adj-past"
+          }
+        ]
+      },
+      {
+        "speaker": "Sora",
+        "jp": "{焼|や}き{魚|ざかな}とみそ{汁|しる}のセット！{熱|あつ}くてすごくおいしかったよ！",
+        "en": "The grilled fish and miso soup set! It was piping hot and super delicious!",
+        "breakdown": [
+          {
+            "surface": "熱くて",
+            "reading": "あつくて",
+            "meaning": "hot and...",
+            "nuance": "て-form of 熱い (hot to the touch/eat)."
+          }
+        ]
+      },
+      {
+        "speaker": "Kenji",
+        "jp": "いいなあ、{明日|あした}の{昼|ひる}、{一緒|いっしょ}に{行|い}ってもいい？",
+        "en": "Sounds great — can I come along tomorrow for lunch?",
+        "breakdown": [
+          {
+            "surface": "行ってもいい",
+            "reading": "いってもいい",
+            "meaning": "is it okay if I go?",
+            "nuance": "Friendly 〜てもいい？.",
+            "pattern": "te-mo-ii"
+          }
+        ]
+      },
+      {
+        "speaker": "Sora",
+        "jp": "もちろん！{混|こ}む{前|まえ}に{十一時半|じゅういちじはん}ごろ{行|い}こうよ。{席|せき}が{空|あ}いてるうちに！",
+        "en": "Of course! Let’s go around 11:30 before it gets crowded, while seats are still open!",
+        "breakdown": [
+          {
+            "surface": "席",
+            "reading": "せき",
+            "meaning": "seat",
+            "nuance": "Essential restaurant & transit noun."
+          }
+        ]
+      },
+      {
+        "speaker": "Kenji",
+        "jp": "わかった！{食|た}べ{終|お}わったら、{冷|つめ}たいコーヒーも{飲|の}みたいね。",
+        "en": "Got it! Once we finish eating, I want to drink iced coffee too.",
+        "breakdown": [
+          {
+            "surface": "飲みたい",
+            "reading": "のみたい",
+            "meaning": "want to drink",
+            "nuance": "Verb stem + たい.",
+            "pattern": "tai"
+          }
+        ]
+      },
+      {
+        "speaker": "Sora",
+        "jp": "うん！{先|さき}にお{店|みせ}の{場所|ばしょ}をメッセージで{送|おく}ってね。",
+        "en": "Yeah! Send me the shop’s location by message beforehand, okay?",
+        "breakdown": [
+          {
+            "surface": "送ってね",
+            "reading": "おくってね",
+            "meaning": "send it, okay?",
+            "nuance": "Casual 〜て request + warm ね.",
+            "pattern": "te-request"
+          }
+        ]
+      },
+      {
+        "speaker": "Kenji",
+        "jp": "オッケー、すぐ{送|おく}るよ！{明日|あした}のランチがもう{楽|たの}しみだ！",
+        "en": "Okay, sending it right now! I’m already looking forward to tomorrow’s lunch!",
+        "breakdown": [
+          {
+            "surface": "もう楽しみ",
+            "reading": "もうたのしみ",
+            "meaning": "already looking forward to it",
+            "nuance": "もう (\"already\") expressing excitement.",
+            "pattern": "mou-mada"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "vibes-core-phone-tech-podcast",
+    "mode": "vibes",
+    "category": "core",
+    "vibeTag": "Core 1000 Podcast",
+    "title": "Core 1000 Podcast #10: Phone, Internet & Tech",
+    "subtitle": "5-minute everyday conversation on phones, photos, videos, apps, and online info",
+    "minutes": 5,
+    "level": "N4",
+    "status": "live",
+    "context": "Takumi and Mika chat about smartphones, taking photos, watching videos, checking news, and managing phone notifications.",
+    "patterns": [
+      "tte-quote",
+      "te-miru",
+      "node",
+      "teru",
+      "chau"
+    ],
+    "lines": [
+      {
+        "speaker": "Takumi",
+        "jp": "ミカ、{新|あたら}しい{携帯|けいたい}に{変|か}えたんだって？カメラの{画質|がしつ}どう？",
+        "en": "I heard you switched to a new phone, Mika? How’s the camera quality?",
+        "breakdown": [
+          {
+            "surface": "変えたんだって",
+            "reading": "かえたんだって",
+            "meaning": "I heard you changed it?",
+            "nuance": "Casual 〜って (from 〜と聞く) for confirming hearsay.",
+            "pattern": "tte-quote"
+          }
+        ]
+      },
+      {
+        "speaker": "Mika",
+        "jp": "すごくいいよ！{夜|よる}の{撮影|さつえい}でも{画像|がぞう}がすごく{綺麗|きれい}なので、{毎日|まいにち}{写真|しゃしん}を{撮|と}ってる！",
+        "en": "It’s super good! Even shooting at night the images are super clear, so I’m taking photos every day!",
+        "breakdown": [
+          {
+            "surface": "綺麗なので",
+            "reading": "きれいなので",
+            "meaning": "since it’s clean/clear",
+            "nuance": "な-adjective + なので soft reason.",
+            "pattern": "node"
+          },
+          {
+            "surface": "撮ってる",
+            "reading": "とってる",
+            "meaning": "I’m taking (photos)",
+            "nuance": "Casual 〜てる (contraction of 〜ている).",
+            "pattern": "teru"
+          }
+        ]
+      },
+      {
+        "speaker": "Takumi",
+        "jp": "いいね！{動画|どうが}や{映像|えいぞう}も{撮|と}ってみた？",
+        "en": "Nice! Have you tried shooting videos and clips too?",
+        "breakdown": [
+          {
+            "surface": "撮ってみた",
+            "reading": "とってみた",
+            "meaning": "tried shooting/recording",
+            "nuance": "〜てみる = try doing X to see how it goes.",
+            "pattern": "te-miru"
+          }
+        ]
+      },
+      {
+        "speaker": "Mika",
+        "jp": "うん、{旅行|りょこう}の{動画|どうが}を{撮|と}ってみたら、{音|おと}までクリアだったよ！ただデータがすぐいっぱいになっちゃう！",
+        "en": "Yeah, when I tried filming travel videos, even the audio was crystal clear! Only downside is storage fills up fast!",
+        "breakdown": [
+          {
+            "surface": "撮ってみたら",
+            "reading": "とってみたら",
+            "meaning": "when I tried filming",
+            "nuance": "〜てみる + たら.",
+            "pattern": "te-miru"
+          },
+          {
+            "surface": "なっちゃう",
+            "reading": "なっちゃう",
+            "meaning": "ends up becoming (oops)",
+            "nuance": "Casual 〜ちゃう (contraction of 〜てしまう).",
+            "pattern": "chau"
+          }
+        ]
+      },
+      {
+        "speaker": "Takumi",
+        "jp": "わかる！クラウドに{保存|ほぞん}する{設定|せってい}にしておくと{安心|あんしん}だよ。",
+        "en": "I get that! Keeping your settings on cloud backup gives peace of mind.",
+        "breakdown": [
+          {
+            "surface": "設定",
+            "reading": "せってい",
+            "meaning": "settings / configuration",
+            "nuance": "Seen in every Japanese app and device."
+          }
+        ]
+      },
+      {
+        "speaker": "Mika",
+        "jp": "そうしようかな！タクミは{普段|ふだん}、ニュースや{情報|じょうほう}ってどうやって{調|しら}べてる？",
+        "en": "Maybe I’ll do that! How do you usually look up news and info, Takumi?",
+        "breakdown": [
+          {
+            "surface": "調べてる",
+            "reading": "しらべてる",
+            "meaning": "do you look up / research",
+            "nuance": "Casual 〜てる (from 〜ている).",
+            "pattern": "teru"
+          }
+        ]
+      },
+      {
+        "speaker": "Takumi",
+        "jp": "{朝|あさ}はテレビの{番組|ばんぐみ}を{見|み}るけど、{昼|ひる}はネットで{検索|けんさく}したり{記事|きじ}を{読|よ}んだりしてるよ。",
+        "en": "In the morning I watch TV shows, and during the day I search online and read articles.",
+        "breakdown": [
+          {
+            "surface": "検索",
+            "reading": "けんさく",
+            "meaning": "search (online)",
+            "nuance": "Core internet verb 検索する."
+          }
+        ]
+      },
+      {
+        "speaker": "Mika",
+        "jp": "{面白|おもしろ}いブログや{記事|きじ}を{見|み}つけたら、すぐ{友達|ともだち}にリンクを{送|おく}っちゃうんだよね。",
+        "en": "Whenever I find an interesting blog or article, I immediately end up sending the link to friends.",
+        "breakdown": [
+          {
+            "surface": "送っちゃう",
+            "reading": "おくっちゃう",
+            "meaning": "end up sending right away",
+            "nuance": "Casual 〜ちゃう (from 〜てしまう).",
+            "pattern": "chau"
+          }
+        ]
+      },
+      {
+        "speaker": "Takumi",
+        "jp": "いいじゃん！{便利|べんり}な{機能|きのう}とか{新|あたら}しいソフトの{情報|じょうほう}は{助|たす}かるもんね。",
+        "en": "That’s great! Info on handy features and new software really helps out.",
+        "breakdown": [
+          {
+            "surface": "機能",
+            "reading": "きのう",
+            "meaning": "feature / function",
+            "nuance": "High-frequency tech and product word."
+          }
+        ]
+      },
+      {
+        "speaker": "Mika",
+        "jp": "でも{最近|さいきん}、メールや{通知|つうち}が{多|おお}すぎるので、{夜|よる}はオフにしてるんだ。",
+        "en": "Lately though, there are too many emails and notifications, so I turn them off at night.",
+        "breakdown": [
+          {
+            "surface": "多すぎるので",
+            "reading": "おおすぎるので",
+            "meaning": "because there are too many",
+            "nuance": "Smooth reason with 〜ので.",
+            "pattern": "node"
+          }
+        ]
+      },
+      {
+        "speaker": "Takumi",
+        "jp": "それ{大正解|だいせいかい}！{画面|がめん}ばかり{見|み}てると、あっという{間|ま}に{一時間|いちじかん}{過|す}ぎちゃうからね。",
+        "en": "Totally the right move! When you only stare at screens, an hour flies by in a flash.",
+        "breakdown": [
+          {
+            "surface": "過ぎちゃう",
+            "reading": "すぎちゃう",
+            "meaning": "ends up passing by",
+            "nuance": "Casual 〜ちゃう (from 〜てしまう).",
+            "pattern": "chau"
+          }
+        ]
+      },
+      {
+        "speaker": "Mika",
+        "jp": "{友達|ともだち}も「{寝|ね}る{前|まえ}のスマホをやめたら{楽|らく}になった」って{言|い}ってたよ！",
+        "en": "A friend also said \"once I stopped using my phone before bed, it got so much better!\"",
+        "breakdown": [
+          {
+            "surface": "って言ってた",
+            "reading": "っていってた",
+            "meaning": "said that \"...\"",
+            "nuance": "Casual 〜って quoting speech (from 〜と).",
+            "pattern": "tte-quote"
+          }
+        ]
+      },
+      {
+        "speaker": "Takumi",
+        "jp": "{俺|おれ}も{今夜|こんや}から{試|ため}してみようかな。{充電|じゅうでん}する{場所|ばしょ}をベッドから{離|はな}すといいって{聞|き}くよね。",
+        "en": "Maybe I’ll try that starting tonight too. You hear it helps to charge it away from the bed.",
+        "breakdown": [
+          {
+            "surface": "試してみよう",
+            "reading": "ためしてみよう",
+            "meaning": "let’s / I’ll try testing it",
+            "nuance": "Volitional of 〜てみる.",
+            "pattern": "te-miru"
+          }
+        ]
+      },
+      {
+        "speaker": "Mika",
+        "jp": "うん！あと{最近|さいきん}、お{気|き}に{入|い}りのポッドキャスト{配信|はいしん}を{聞|き}くのがマイブームなんだ！",
+        "en": "Yeah! Also lately listening to my favorite podcast broadcasts is my personal obsession!",
+        "breakdown": [
+          {
+            "surface": "配信",
+            "reading": "はいしん",
+            "meaning": "broadcast / stream / podcast release",
+            "nuance": "Everyday modern media word."
+          }
+        ]
+      },
+      {
+        "speaker": "Takumi",
+        "jp": "おお、{画面|がめん}を{見|み}なくていいので、{歩|ある}きながらでも{聞|き}けるよね！",
+        "en": "Ooh, since you don’t have to look at a screen, you can even listen while walking!",
+        "breakdown": [
+          {
+            "surface": "いいので",
+            "reading": "いいので",
+            "meaning": "since it’s fine not to",
+            "nuance": "Reason with 〜ので.",
+            "pattern": "node"
+          }
+        ]
+      },
+      {
+        "speaker": "Mika",
+        "jp": "そうなの！{面白|おもしろ}かった{回|かい}にはコメントを{投稿|とうこう}することもあるよ。",
+        "en": "Exactly! Sometimes I even post a comment on episodes I really enjoyed.",
+        "breakdown": [
+          {
+            "surface": "投稿",
+            "reading": "とうこう",
+            "meaning": "post / upload",
+            "nuance": "Core social media / web noun."
+          }
+        ]
+      },
+      {
+        "speaker": "Takumi",
+        "jp": "いいな！そのページ、あとで{俺|おれ}にも{教|おし}えてよ。システムの{更新|こうしん}が{終|お}わったら{見|み}てみる！",
+        "en": "Nice! Share that page with me later too. Once my system update finishes, I’ll check it out!",
+        "breakdown": [
+          {
+            "surface": "見てみる",
+            "reading": "みてみる",
+            "meaning": "check it out / try looking",
+            "nuance": "〜てみる for giving something a look.",
+            "pattern": "te-miru"
+          }
+        ]
+      },
+      {
+        "speaker": "Mika",
+        "jp": "{了解|りょうかい}！{無料|むりょう}で{全|すべ}て{聞|き}けるから、すぐ{送|おく}るね！",
+        "en": "Copy that! You can listen to all of them for free, so I’ll send it right over!",
+        "breakdown": [
+          {
+            "surface": "了解",
+            "reading": "りょうかい",
+            "meaning": "got it / roger that",
+            "nuance": "Very common casual/work acknowledgment."
+          }
+        ]
+      },
+      {
+        "speaker": "Takumi",
+        "jp": "ありがとう！{技術|ぎじゅつ}のおかげで、{毎日|まいにち}の{勉強|べんきょう}もすごく{手軽|てがる}になったよね。",
+        "en": "Thanks! Thanks to technology, daily learning has become super accessible too.",
+        "breakdown": [
+          {
+            "surface": "技術",
+            "reading": "ぎじゅつ",
+            "meaning": "technology / skill",
+            "nuance": "Core high-frequency noun."
+          }
+        ]
+      },
+      {
+        "speaker": "Mika",
+        "jp": "ほんとそうだね！うまく{使|つか}えば{生活|せいかつ}がもっと{楽|たの}しくなるって{思|おも}うよ！",
+        "en": "So true! I think if you use it well, life gets way more fun!",
+        "breakdown": [
+          {
+            "surface": "って思う",
+            "reading": "っておもう",
+            "meaning": "I think that...",
+            "nuance": "Casual quoting 〜って + 思う (from 〜と思う).",
+            "pattern": "tte-quote"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "vibes-core-hobbies-sports-podcast",
+    "mode": "vibes",
+    "category": "core",
+    "vibeTag": "Core 1000 Podcast",
+    "title": "Core 1000 Podcast #11: Hobbies, Sports & Movies",
+    "subtitle": "5-minute lively chat on baseball, games, music, live concerts, and favorite hobbies",
+    "minutes": 5,
+    "level": "N4",
+    "status": "live",
+    "context": "Haruto and Kenji talk enthusiastically about sports matches, movies, music, games, and hobbies with friends using high-frequency words.",
+    "patterns": [
+      "hazu",
+      "rashii",
+      "tara",
+      "shi",
+      "jan"
+    ],
+    "lines": [
+      {
+        "speaker": "Haruto",
+        "jp": "ケンジ、{昨日|きのう}の{野球|やきゅう}の{試合|しあい}{見|み}た？{最後|さいご}の{逆転|ぎゃくてん}すごくなかった？",
+        "en": "Kenji, did you watch yesterday’s baseball game? Wasn’t that final comeback insane?",
+        "breakdown": [
+          {
+            "surface": "野球の試合",
+            "reading": "やきゅうのしあい",
+            "meaning": "baseball game/match",
+            "nuance": "Core sports vocabulary in Japan."
+          }
+        ]
+      },
+      {
+        "speaker": "Kenji",
+        "jp": "{見|み}た{見|み}た！{負|ま}けるかと{思|おも}ったら、{九回|きゅうかい}に{勝|か}つなんてすごすぎじゃん！",
+        "en": "I saw it! Just when I thought they’d lose, winning in the ninth was unreal!",
+        "breakdown": [
+          {
+            "surface": "思ったら",
+            "reading": "おもったら",
+            "meaning": "just when I thought...",
+            "nuance": "〜たら setting up a surprising twist.",
+            "pattern": "tara"
+          },
+          {
+            "surface": "すごすぎじゃん",
+            "reading": "すごすぎじゃん",
+            "meaning": "way too awesome!",
+            "nuance": "Casual 〜じゃん (from じゃないか).",
+            "pattern": "jan"
+          }
+        ]
+      },
+      {
+        "speaker": "Haruto",
+        "jp": "あの{若|わか}い{選手|せんしゅ}、まだプロ{二年目|にねんめ}らしいよ！{監督|かんとく}もすごく{期待|きたい}してるんだって。",
+        "en": "Apparently that young player is only in his second pro year! They say the manager has huge hopes for him.",
+        "breakdown": [
+          {
+            "surface": "二年目らしいよ",
+            "reading": "にねんめらしいよ",
+            "meaning": "apparently his second year",
+            "nuance": "〜らしい reports info you heard/read.",
+            "pattern": "rashii"
+          }
+        ]
+      },
+      {
+        "speaker": "Kenji",
+        "jp": "チーム{全体|ぜんたい}の{雰囲気|ふんいき}もいいし、{今年|ことし}の{大会|たいかい}は{優勝|ゆうしょう}できるはずだよ！",
+        "en": "The whole team’s atmosphere is great too, so they ought to be able to win this year’s tournament!",
+        "breakdown": [
+          {
+            "surface": "いいし",
+            "reading": "いいし",
+            "meaning": "is good, and besides",
+            "nuance": "〜し adds a supporting reason.",
+            "pattern": "shi"
+          },
+          {
+            "surface": "できるはずだよ",
+            "reading": "できるはずだよ",
+            "meaning": "should be able to",
+            "nuance": "〜はずだ = ought to / bound to.",
+            "pattern": "hazu"
+          }
+        ]
+      },
+      {
+        "speaker": "Haruto",
+        "jp": "{今度|こんど}{球場|きゅうじょう}で{直接|ちょくせつ}{応援|おうえん}したいね！{声|こえ}を{出|だ}したら{絶対|ぜったい}{楽|たの}しいよ！",
+        "en": "Next time I want to cheer in person at the stadium! If we cheer out loud it’ll definitely be fun!",
+        "breakdown": [
+          {
+            "surface": "出したら",
+            "reading": "だしたら",
+            "meaning": "if we let out (our voices)",
+            "nuance": "〜たら conditional.",
+            "pattern": "tara"
+          }
+        ]
+      },
+      {
+        "speaker": "Kenji",
+        "jp": "いいね！スポーツ{以外|いがい}だと、ハルトって{最近|さいきん}どんな{趣味|しゅみ}にハマってるの？",
+        "en": "Nice! Outside of sports, what hobbies have you been into lately, Haruto?",
+        "breakdown": [
+          {
+            "surface": "趣味",
+            "reading": "しゅみ",
+            "meaning": "hobby",
+            "nuance": "Core get-to-know-you noun."
+          }
+        ]
+      },
+      {
+        "speaker": "Haruto",
+        "jp": "{週末|しゅうまつ}に{映画|えいが}やドラマを{見|み}るのと、あと{久|ひさ}しぶりにゲームを{始|はじ}めたんだ！",
+        "en": "Watching movies and dramas on weekends, plus I started playing games again after a long break!",
+        "breakdown": [
+          {
+            "surface": "映画やドラマ",
+            "reading": "えいがやどらま",
+            "meaning": "movies and dramas",
+            "nuance": "Everyday entertainment pair."
+          }
+        ]
+      },
+      {
+        "speaker": "Kenji",
+        "jp": "おお、いいね！{新|あたら}しい{作品|さくひん}って{絵|え}も{音楽|おんがく}もレベルが{高|たか}いよね。",
+        "en": "Ooh, nice! New titles have such a high level of art and music too.",
+        "breakdown": [
+          {
+            "surface": "作品",
+            "reading": "さくひん",
+            "meaning": "work / title (film, book, art, game)",
+            "nuance": "High-frequency noun covering all creative works."
+          }
+        ]
+      },
+      {
+        "speaker": "Haruto",
+        "jp": "そうなんだよ！{登場|とうじょう}するキャラも{魅力的|みりょくてき}だし、ストーリーが{面白|おもしろ}すぎる！",
+        "en": "Right! The characters that appear are super appealing too, and the story is way too good!",
+        "breakdown": [
+          {
+            "surface": "魅力的だし",
+            "reading": "みりょくてきだし",
+            "meaning": "appealing, and besides",
+            "nuance": "〜だし listing reasons.",
+            "pattern": "shi"
+          }
+        ]
+      },
+      {
+        "speaker": "Kenji",
+        "jp": "{俺|おれ}は{最近|さいきん}、{漫画|まんが}とアニメを{一気|いっき}に{見|み}てハマった{作品|さくひん}があるよ！",
+        "en": "Lately I binge-watched an anime and manga series and got totally hooked!",
+        "breakdown": [
+          {
+            "surface": "漫画とアニメ",
+            "reading": "まんがとあにめ",
+            "meaning": "manga and anime",
+            "nuance": "Classic everyday pop-culture pair."
+          }
+        ]
+      },
+      {
+        "speaker": "Haruto",
+        "jp": "へえ、タイトル{何|なん}ていうの？{俺|おれ}も{興味|きょうみ}ある！",
+        "en": "Oh, what’s the title? I’m interested too!",
+        "breakdown": [
+          {
+            "surface": "興味",
+            "reading": "きょうみ",
+            "meaning": "interest / curiosity",
+            "nuance": "Core noun (興味がある = to be interested)."
+          }
+        ]
+      },
+      {
+        "speaker": "Kenji",
+        "jp": "あとで{貸|か}してあげるよ！{一巻|いっかん}を{読|よ}んだら、きっと{止|と}まらなくなるはず！",
+        "en": "I’ll lend it to you later! Once you read volume one, you’re bound not to be able to stop!",
+        "breakdown": [
+          {
+            "surface": "読んだら",
+            "reading": "よんだら",
+            "meaning": "once you read",
+            "nuance": "〜たら conditional.",
+            "pattern": "tara"
+          },
+          {
+            "surface": "止まらなくなるはず",
+            "reading": "とまらなくなるはず",
+            "meaning": "bound not to stop",
+            "nuance": "Confident expectation with 〜はず.",
+            "pattern": "hazu"
+          }
+        ]
+      },
+      {
+        "speaker": "Haruto",
+        "jp": "ありがとう！あと{来月|らいげつ}、{好|す}きなバンドのライブイベントが{開催|かいさい}されるらしいよ！",
+        "en": "Thanks! Also apparently my favorite band is holding a live event next month!",
+        "breakdown": [
+          {
+            "surface": "開催されるらしいよ",
+            "reading": "かいさいされるらしいよ",
+            "meaning": "apparently it’s being held",
+            "nuance": "〜らしい for event news.",
+            "pattern": "rashii"
+          }
+        ]
+      },
+      {
+        "speaker": "Kenji",
+        "jp": "マジで？あの{有名|ゆうめい}な{曲|きょく}を{生|なま}の{歌|うた}で{聞|き}けるなら、{参加|さんか}するしかないじゃん！",
+        "en": "Seriously? If you can hear that famous song sung live, you’ve got no choice but to go!",
+        "breakdown": [
+          {
+            "surface": "参加するしかないじゃん",
+            "reading": "さんかするしかないじゃん",
+            "meaning": "gotta join, right!",
+            "nuance": "Casual 〜じゃん (from じゃないか).",
+            "pattern": "jan"
+          }
+        ]
+      },
+      {
+        "speaker": "Haruto",
+        "jp": "そうそう！{友人|ゆうじん}や{仲間|なかま}と{一緒|いっしょ}に{行|い}くと、{二倍|にばい}{楽|たの}しいんだよね。",
+        "en": "Yep! Going together with friends and buddies makes it twice as fun.",
+        "breakdown": [
+          {
+            "surface": "仲間",
+            "reading": "なかま",
+            "meaning": "companions / crew / buddies",
+            "nuance": "Warm everyday word for friends who share an interest."
+          }
+        ]
+      },
+      {
+        "speaker": "Kenji",
+        "jp": "チケットまだ{残|のこ}ってるかな？{今日|きょう}のうちに{調|しら}べたらいいよ！",
+        "en": "I wonder if tickets are still left? You should check before today’s over!",
+        "breakdown": [
+          {
+            "surface": "調べたらいいよ",
+            "reading": "しらべたらいいよ",
+            "meaning": "you should check",
+            "nuance": "〜たらいいよ gives casual friendly advice.",
+            "pattern": "tara"
+          }
+        ]
+      },
+      {
+        "speaker": "Haruto",
+        "jp": "うん、{帰|かえ}ったらすぐチェックする！{仕事|しごと}だけじゃなくて、{趣味|しゅみ}の{時間|じかん}があると{頑張|がんば}れるよね。",
+        "en": "Yeah, I’ll check right when I get home! Having hobby time—not just work—keeps you going.",
+        "breakdown": [
+          {
+            "surface": "帰ったら",
+            "reading": "かえったら",
+            "meaning": "once I get home",
+            "nuance": "〜たら for immediate next action.",
+            "pattern": "tara"
+          }
+        ]
+      },
+      {
+        "speaker": "Kenji",
+        "jp": "ほんとそう！{何|なに}かに{夢中|むちゅう}になってると、{毎日|まいにち}にハリが{出|で}るしね。",
+        "en": "So true! When you’re into something, everyday life gets way more spark too.",
+        "breakdown": [
+          {
+            "surface": "出るしね",
+            "reading": "でるしね",
+            "meaning": "comes out too, right",
+            "nuance": "Trailing 〜しね adds an easygoing reason.",
+            "pattern": "shi"
+          }
+        ]
+      },
+      {
+        "speaker": "Haruto",
+        "jp": "じゃあ{次|つぎ}の{休|やす}みは、{一緒|いっしょ}にゲームでもしながらのんびりしようよ！",
+        "en": "Then on our next day off, let’s chill while playing some games together!",
+        "breakdown": [
+          {
+            "surface": "一緒に",
+            "reading": "いっしょに",
+            "meaning": "together",
+            "nuance": "Core high-frequency adverb."
+          }
+        ]
+      },
+      {
+        "speaker": "Kenji",
+        "jp": "オッケー！{負|ま}けないように{練習|れんしゅう}しておくから、{覚悟|かくご}しといてね！",
+        "en": "Deal! I’ll practice so I don’t lose, so get ready!",
+        "breakdown": [
+          {
+            "surface": "練習",
+            "reading": "れんしゅう",
+            "meaning": "practice / training",
+            "nuance": "Core noun for sports, music, and languages."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "vibes-core-school-memories-podcast",
+    "mode": "vibes",
+    "category": "core",
+    "vibeTag": "Core 1000 Podcast",
+    "title": "Core 1000 Podcast #12: School, History & Future",
+    "subtitle": "5-minute reflective chat on student days, culture, growth, and plans for the future",
+    "minutes": 5,
+    "level": "N4",
+    "status": "live",
+    "context": "Yuki and Sora reminisce about high school and college days, teachers, festivals, history, and how people grow over time.",
+    "patterns": [
+      "te-iru",
+      "te-miru",
+      "koto-ni-suru",
+      "n-desu",
+      "hazu"
+    ],
+    "lines": [
+      {
+        "speaker": "Yuki",
+        "jp": "ソラって{高校|こうこう}や{大学|だいがく}のころ、どんな{学生|がくせい}だった？",
+        "en": "What kind of student were you back in high school and college, Sora?",
+        "breakdown": [
+          {
+            "surface": "高校や大学",
+            "reading": "こうこうやだいがく",
+            "meaning": "high school and college",
+            "nuance": "Core school-life nouns."
+          }
+        ]
+      },
+      {
+        "speaker": "Sora",
+        "jp": "{勉強|べんきょう}も{頑張|がんば}ったけど、{部活|ぶかつ}や{文化|ぶんか}{祭|さい}の{準備|じゅんび}が{一番|いちばん}の{思|おも}い{出|で}なんだ！",
+        "en": "I studied hard too, though preparing for club activities and the culture festival is my best memory!",
+        "breakdown": [
+          {
+            "surface": "思い出なんだ",
+            "reading": "おもいでなんだ",
+            "meaning": "it’s my memory (explaining)",
+            "nuance": "Explanatory 〜んだ sharing personal nostalgia.",
+            "pattern": "n-desu"
+          }
+        ]
+      },
+      {
+        "speaker": "Yuki",
+        "jp": "わかる！みんなで{協力|きょうりょく}して{計画|けいかく}を{立|た}てて、{完成|かんせい}したときの{達成感|たっせいかん}はすごいよね！",
+        "en": "I get that! Cooperating together to make a plan and feeling that rush when it’s finished is amazing!",
+        "breakdown": [
+          {
+            "surface": "協力",
+            "reading": "きょうりょく",
+            "meaning": "cooperation / teamwork",
+            "nuance": "Core everyday/work noun."
+          }
+        ]
+      },
+      {
+        "speaker": "Sora",
+        "jp": "うん！{今|いま}でも{記憶|きおく}にしっかり{残|のこ}ってるよ。ユキは{記憶|きおく}に{残|のこ}ってる{先生|せんせい}っている？",
+        "en": "Yeah! It’s still vividly stuck in my memory even now. Do you have a teacher who stuck in your memory, Yuki?",
+        "breakdown": [
+          {
+            "surface": "残ってる",
+            "reading": "のこってる",
+            "meaning": "remains / is still left",
+            "nuance": "Casual 〜ている of 残る.",
+            "pattern": "te-iru"
+          }
+        ]
+      },
+      {
+        "speaker": "Yuki",
+        "jp": "{歴史|れきし}の{先生|せんせい}がすごくおもしろかったの！「{間違|まちが}いを{恐|おそ}れずに{質問|しつもん}しなさい」っていつも{言|い}ってたよ。",
+        "en": "My history teacher was super fun! They always said \"ask questions without fearing mistakes.\"",
+        "breakdown": [
+          {
+            "surface": "歴史",
+            "reading": "れきし",
+            "meaning": "history",
+            "nuance": "Core school and culture noun."
+          }
+        ]
+      },
+      {
+        "speaker": "Sora",
+        "jp": "すてきな{先生|せんせい}だね！{答|こた}えを{知|し}るだけじゃなくて、{考|かんが}える{力|ちから}が{大切|たいせつ}なんだよね。",
+        "en": "What a great teacher! Not just knowing the answer—the ability to think is what matters.",
+        "breakdown": [
+          {
+            "surface": "大切なんだよね",
+            "reading": "たいせつなんだよね",
+            "meaning": "it’s what matters, you know",
+            "nuance": "Explanatory 〜んだ + よね.",
+            "pattern": "n-desu"
+          }
+        ]
+      },
+      {
+        "speaker": "Yuki",
+        "jp": "そうそう！{卒業|そつぎょう}して{大人|おとな}になってから、あの{言葉|ことば}の{意味|いみ}がもっとわかってきたよ。",
+        "en": "Exactly! After graduating and becoming an adult, I came to understand the meaning of those words even more.",
+        "breakdown": [
+          {
+            "surface": "卒業",
+            "reading": "そつぎょう",
+            "meaning": "graduation",
+            "nuance": "Core milestone noun."
+          }
+        ]
+      },
+      {
+        "speaker": "Sora",
+        "jp": "{社会|しゃかい}に{出|で}ると{責任|せきにん}も{増|ふ}えるけど、そのぶん{成長|せいちょう}できるよね。",
+        "en": "Once you enter working society, responsibilities increase too, yet you grow that much more.",
+        "breakdown": [
+          {
+            "surface": "責任",
+            "reading": "せきにん",
+            "meaning": "responsibility",
+            "nuance": "High-frequency adult/work noun."
+          }
+        ]
+      },
+      {
+        "speaker": "Yuki",
+        "jp": "{本当|ほんとう}にそうだね。{過去|かこ}の{自分|じぶん}と{現在|げんざい}の{自分|じぶん}を{比|くら}べてみると、ずいぶん{変|か}わったなって{思|おも}うよ！",
+        "en": "Really true. When I try comparing my past self and my present self, I realize how much I’ve changed!",
+        "breakdown": [
+          {
+            "surface": "比べてみると",
+            "reading": "くらべてみると",
+            "meaning": "when I try comparing",
+            "nuance": "〜てみる + と.",
+            "pattern": "te-miru"
+          }
+        ]
+      },
+      {
+        "speaker": "Sora",
+        "jp": "{時代|じだい}もすごく{速|はや}く{変|か}わってるもんね。{子供|こども}のころにはなかったものが、{今|いま}は{当|あ}たり{前|まえ}だし。",
+        "en": "The times are changing super fast too. Things that didn’t exist when we were kids are completely normal now.",
+        "breakdown": [
+          {
+            "surface": "変わってる",
+            "reading": "かわってる",
+            "meaning": "is changing / has changed",
+            "nuance": "Casual 〜ている of 変わる.",
+            "pattern": "te-iru"
+          }
+        ]
+      },
+      {
+        "speaker": "Yuki",
+        "jp": "でも、{日本|にほん}の{伝統|でんとう}や{祭|まつ}りみたいに、ずっと{続|つづ}いてる{文化|ぶんか}も{素敵|すてき}だよね。",
+        "en": "Yet culture that keeps continuing—like Japanese traditions and festivals—is wonderful too.",
+        "breakdown": [
+          {
+            "surface": "続いてる",
+            "reading": "つづいてる",
+            "meaning": "keeps continuing",
+            "nuance": "Casual 〜ている of 続く.",
+            "pattern": "te-iru"
+          }
+        ]
+      },
+      {
+        "speaker": "Sora",
+        "jp": "うん！{世界|せかい}のいろんな{国|くに}の{人々|ひとびと}が{日本|にほん}の{文化|ぶんか}を{楽|たの}しんでくれてるのを{見|み}ると{嬉|うれ}しいよね。",
+        "en": "Yeah! Seeing people from all kinds of countries around the world enjoying Japanese culture makes me happy.",
+        "breakdown": [
+          {
+            "surface": "人々",
+            "reading": "ひとびと",
+            "meaning": "people",
+            "nuance": "Common plural noun for people in general."
+          }
+        ]
+      },
+      {
+        "speaker": "Yuki",
+        "jp": "{私|わたし}も{来年|らいねん}は{外国|がいこく}の{言葉|ことば}をもう{少|すこ}し{勉強|べんきょう}することにしたんだ！",
+        "en": "Next year I decided to study a foreign language a bit more myself!",
+        "breakdown": [
+          {
+            "surface": "勉強することにした",
+            "reading": "べんきょうすることにした",
+            "meaning": "decided to study",
+            "nuance": "〜ことにする personal decision.",
+            "pattern": "koto-ni-suru"
+          }
+        ]
+      },
+      {
+        "speaker": "Sora",
+        "jp": "おお、いいね！{毎日|まいにち}{少|すこ}しずつでも{続|つづ}ければ、{一年|いちねん}{後|ご}にはきっと{話|はな}せるようになるはずだよ！",
+        "en": "Ooh, nice! If you keep it up even a little each day, a year from now you’re bound to be able to speak!",
+        "breakdown": [
+          {
+            "surface": "なるはずだよ",
+            "reading": "なるはずだよ",
+            "meaning": "is bound to become",
+            "nuance": "Encouraging 〜はずだ.",
+            "pattern": "hazu"
+          }
+        ]
+      },
+      {
+        "speaker": "Yuki",
+        "jp": "ありがとう！まずは{毎朝|まいあさ}{十分|じゅっぷん}だけ{音声|おんせい}を{聞|き}いてみることにしたよ。",
+        "en": "Thanks! First I decided to try listening to audio for just ten minutes every morning.",
+        "breakdown": [
+          {
+            "surface": "聞いてみることにした",
+            "reading": "きいてみることにした",
+            "meaning": "decided to try listening",
+            "nuance": "〜てみる + ことにする.",
+            "pattern": "koto-ni-suru"
+          }
+        ]
+      },
+      {
+        "speaker": "Sora",
+        "jp": "それ{無理|むり}がなくて{一番|いちばん}いい{開始|かいし}{方法|ほうほう}だね！{未来|みらい}の{自分|じぶん}が{喜|よろこ}ぶはず！",
+        "en": "That’s pressure-free and the best way to start! Your future self is bound to thank you!",
+        "breakdown": [
+          {
+            "surface": "喜ぶはず",
+            "reading": "よろこぶはず",
+            "meaning": "is sure to be happy",
+            "nuance": "Confident expectation with 〜はず.",
+            "pattern": "hazu"
+          }
+        ]
+      },
+      {
+        "speaker": "Yuki",
+        "jp": "{地球|ちきゅう}のいろんな{場所|ばしょ}を{旅|たび}して、{現地|げんち}の{人|ひと}と{自然|しぜん}に{話|はな}せたら{最高|さいこう}だよね。",
+        "en": "Traveling to different places on earth and chatting naturally with locals would be the best.",
+        "breakdown": [
+          {
+            "surface": "地球",
+            "reading": "ちきゅう",
+            "meaning": "Earth / the globe",
+            "nuance": "Core global/nature noun."
+          }
+        ]
+      },
+      {
+        "speaker": "Sora",
+        "jp": "うん！{今日|きょう}のポッドキャストも、いい{記念|きねん}の{回|かい}になったね！",
+        "en": "Yeah! Today’s podcast became a great milestone episode too!",
+        "breakdown": [
+          {
+            "surface": "記念",
+            "reading": "きねん",
+            "meaning": "commemoration / milestone / souvenir",
+            "nuance": "Seen constantly in travel & milestones (記念写真 etc.)."
+          }
+        ]
+      },
+      {
+        "speaker": "Yuki",
+        "jp": "{十二回|じゅうにかい}も{話|はな}せてすごく{楽|たの}しかった！{聞|き}いてくれてるみんなもありがとう！",
+        "en": "Getting to talk for twelve whole episodes was so fun! Thank you to everyone listening too!",
+        "breakdown": [
+          {
+            "surface": "聞いてくれてる",
+            "reading": "きいてくれてる",
+            "meaning": "listening for us",
+            "nuance": "Casual 〜ている of 聞いてくれる.",
+            "pattern": "te-iru"
+          }
+        ]
+      },
+      {
+        "speaker": "Sora",
+        "jp": "また{何度|なんど}でも{気楽|きらく}に{聞|き}き{返|かえ}してみてね！それじゃあ、また{次|つぎ}の{話|はなし}で！",
+        "en": "Feel free to listen back as many times as you like! Alright, see you in the next conversation!",
+        "breakdown": [
+          {
+            "surface": "聞き返してみて",
+            "reading": "ききかえしてみて",
+            "meaning": "try listening back",
+            "nuance": "〜てみる warm closing invitation.",
+            "pattern": "te-miru"
+          }
+        ]
+      }
+    ]
   }
 ]
