@@ -2348,5 +2348,498 @@
         ]
       }
     ]
+  },
+  {
+    "id": "vibes-vtuber-game-collab",
+    "mode": "vibes",
+    "category": "vtuber",
+    "vibeTag": "VTuber Collab",
+    "title": "Co-op Game Night on Stream",
+    "subtitle": "Approachable N5 stream dialogue while playing a cozy co-op game together",
+    "minutes": 2,
+    "level": "N5",
+    "status": "draft",
+    "patterns": [
+      "kara-reason",
+      "ta",
+      "te-iru",
+      "mashou"
+    ],
+    "context": "Mika and Sora team up for a lighthearted co-op cooking/puzzle game on stream.",
+    "lines": [
+      {
+        "speaker": "Mika",
+        "jp": "ソラちゃん、{今|いま}なにを{作|つく}っているの？",
+        "en": "Sora, what are you making right now?",
+        "breakdown": [
+          {
+            "surface": "作っている",
+            "reading": "つくっている",
+            "meaning": "am/are making",
+            "nuance": "Textbook 〜ている for an action happening right now.",
+            "pattern": "te-iru"
+          }
+        ]
+      },
+      {
+        "speaker": "Sora",
+        "jp": "スープを{作|つく}っているよ！{昨日|きのう}も{練習|れんしゅう}したから、{今日|きょう}は{大丈夫|だいじょうぶ}！",
+        "en": "I’m making soup! I practiced yesterday too, so today I’ve got this!",
+        "breakdown": [
+          {
+            "surface": "作っている",
+            "reading": "つくっている",
+            "meaning": "am making",
+            "nuance": "Textbook 〜ている.",
+            "pattern": "te-iru"
+          },
+          {
+            "surface": "練習したから",
+            "reading": "れんしゅうしたから",
+            "meaning": "because I practiced",
+            "nuance": "Past 〜た + から ('because').",
+            "pattern": "kara-reason"
+          }
+        ]
+      },
+      {
+        "speaker": "Mika",
+        "jp": "すごい！{時間|じかん}がないから、{一緒|いっしょ}に{急|いそ}ぎましょう！",
+        "en": "Awesome! We’re short on time, so let’s hurry together!",
+        "breakdown": [
+          {
+            "surface": "時間がないから",
+            "reading": "じかんがないから",
+            "meaning": "because there’s no time",
+            "nuance": "から states the reason right before an invitation.",
+            "pattern": "kara-reason"
+          },
+          {
+            "surface": "急ぎましょう",
+            "reading": "いそぎましょう",
+            "meaning": "let’s hurry!",
+            "nuance": "Polite-playful 〜ましょう rally call.",
+            "pattern": "mashou"
+          }
+        ]
+      },
+      {
+        "speaker": "Sora",
+        "jp": "やったー！{時間|じかん}{内|ない}に{全部|ぜんぶ}クリアしたよ！",
+        "en": "Woohoo! We cleared everything within the time limit!",
+        "breakdown": [
+          {
+            "surface": "クリアした",
+            "reading": "くりあした",
+            "meaning": "cleared (the stage/level)",
+            "nuance": "Plain past 〜た used constantly in gaming streams.",
+            "pattern": "ta"
+          }
+        ]
+      },
+      {
+        "speaker": "Mika",
+        "jp": "{最高|さいこう}！{次|つぎ}のステージも{頑張|がんば}りましょう！",
+        "en": "The best! Let’s crush the next stage too!",
+        "breakdown": [
+          {
+            "surface": "頑張りましょう",
+            "reading": "がんばりましょう",
+            "meaning": "let’s do our best!",
+            "nuance": "Warm 〜ましょう encouragement.",
+            "pattern": "mashou"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "vibes-japan-izakaya-friends",
+    "mode": "vibes",
+    "category": "japan",
+    "vibeTag": "Japan Talk",
+    "title": "Yakitori & Favorite Tokyo Neighborhoods",
+    "subtitle": "Trading neighborhood picks over highballs with local friends",
+    "minutes": 2,
+    "level": "N4",
+    "status": "draft",
+    "patterns": [
+      "da-desu",
+      "kara-reason",
+      "ba",
+      "nara",
+      "maji"
+    ],
+    "context": "Kenji and Yuki grab late-night yakitori and compare which Tokyo neighborhoods feel best to hang out in.",
+    "lines": [
+      {
+        "speaker": "Kenji",
+        "jp": "ここの{焼|や}き{鳥|とり}、{炭火|すみび}だからマジで{香|かお}りがいいんだよね！",
+        "en": "Because the yakitori here is charcoal-grilled, the aroma is seriously amazing!",
+        "breakdown": [
+          {
+            "surface": "炭火だから",
+            "reading": "すみびだから",
+            "meaning": "because it’s charcoal fire",
+            "nuance": "Noun + だから gives a crisp casual reason.",
+            "pattern": "kara-reason"
+          },
+          {
+            "surface": "マジで",
+            "reading": "まじで",
+            "meaning": "seriously / for real",
+            "nuance": "Everyday casual emphasis.",
+            "pattern": "maji"
+          }
+        ]
+      },
+      {
+        "speaker": "Yuki",
+        "jp": "ほんと、{最高|さいこう}だよ！てか、{静|しず}かに{飲|の}むならどの{街|まち}がおすすめ？",
+        "en": "Seriously, the best! Wait, if you want a quiet drink, which neighborhood do you recommend?",
+        "breakdown": [
+          {
+            "surface": "最高だよ",
+            "reading": "さいこうだよ",
+            "meaning": "it’s the best!",
+            "nuance": "Plain copula だ + よ for warm emphasis.",
+            "pattern": "da-desu"
+          },
+          {
+            "surface": "飲むなら",
+            "reading": "のむなら",
+            "meaning": "if it’s for drinking",
+            "nuance": "〜なら sets the condition/topic smoothly.",
+            "pattern": "nara"
+          }
+        ]
+      },
+      {
+        "speaker": "Kenji",
+        "jp": "うーん、{中目黒|なかめぐろ}か{吉祥寺|きちじょうじ}かな。{駅|えき}から{少|すこ}し{歩|ある}けば、いいバーがたくさんあるよ。",
+        "en": "Hmm, Nakameguro or Kichijoji maybe. If you walk a bit from the station, there are tons of great bars.",
+        "breakdown": [
+          {
+            "surface": "歩けば",
+            "reading": "あるけば",
+            "meaning": "if you walk",
+            "nuance": "Conditional 〜ば describes what you’ll find if you do X.",
+            "pattern": "ba"
+          }
+        ]
+      },
+      {
+        "speaker": "Yuki",
+        "jp": "{吉祥寺|きちじょうじ}いいよね！{昼|ひる}なら{公園|こうえん}も{気持ち|きもち}いいし。",
+        "en": "Kichijoji is great! If it’s daytime, the park feels awesome too.",
+        "breakdown": [
+          {
+            "surface": "昼なら",
+            "reading": "ひるなら",
+            "meaning": "if it’s daytime",
+            "nuance": "Noun + なら contrasts a time/scenario cleanly.",
+            "pattern": "nara"
+          }
+        ]
+      },
+      {
+        "speaker": "Kenji",
+        "jp": "{時間|じかん}があれば、{来週|らいしゅう}そっちの{方|ほう}で{飲|の}もうよ！",
+        "en": "If we have time, let’s grab drinks over that way next week!",
+        "breakdown": [
+          {
+            "surface": "時間があれば",
+            "reading": "じかんがあれば",
+            "meaning": "if there’s time",
+            "nuance": "Classic everyday 〜ば conditional.",
+            "pattern": "ba"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "vibes-watches-japan-shopping-podcast",
+    "mode": "vibes",
+    "category": "watches",
+    "vibeTag": "Watch Podcast",
+    "title": "Why Watch Collectors Fly to Japan",
+    "subtitle": "A 5-minute podcast on Japanese pre-owned standards, tax-free shopping, and Tokyo watch hubs",
+    "minutes": 5,
+    "level": "N4",
+    "status": "draft",
+    "patterns": [
+      "te-iru",
+      "mashou",
+      "rashii",
+      "hazu",
+      "kamo"
+    ],
+    "context": "Takumi and Haruto record a 5-minute podcast explaining why Tokyo has become a pilgrimage destination for watch lovers worldwide.",
+    "lines": [
+      {
+        "speaker": "Takumi",
+        "jp": "{今日|きょう}は「なんで{世界中|せかいじゅう}の{時計|とけい}{好|す}きが{日本|にほん}に{買|か}いに{来|く}るのか」について{話|はな}しましょう！",
+        "en": "Today let’s talk about why watch lovers from all over the world fly to Japan to buy watches!",
+        "breakdown": [
+          {
+            "surface": "話しましょう",
+            "reading": "はなしましょう",
+            "meaning": "let’s talk!",
+            "nuance": "Polite podcast opener using 〜ましょう.",
+            "pattern": "mashou"
+          }
+        ]
+      },
+      {
+        "speaker": "Haruto",
+        "jp": "{最近|さいきん}、{中野|なかの}や{銀座|ぎんざ}を{歩|ある}いていると、{本当|ほんとう}に{海外|かいがい}からのコレクターが{増|ふ}えているよね！",
+        "en": "Lately when you walk through Nakano or Ginza, collectors visiting from overseas have really been increasing!",
+        "breakdown": [
+          {
+            "surface": "歩いている",
+            "reading": "あるいている",
+            "meaning": "am walking",
+            "nuance": "Full 〜ている form (contracts to 歩いてる in faster speech).",
+            "pattern": "te-iru"
+          },
+          {
+            "surface": "増えている",
+            "reading": "ふえている",
+            "meaning": "has been increasing",
+            "nuance": "〜ている showing an ongoing trend.",
+            "pattern": "te-iru"
+          }
+        ]
+      },
+      {
+        "speaker": "Takumi",
+        "jp": "{円安|えんやす}もあるけど、それだけじゃないらしいよ。{一番|いちばん}の{理由|りゆう}は、{日本|にほん}の{中古|ちゅうこ}の{状態|じょうたい}の{良|よ}さなんだって。",
+        "en": "The weak yen plays a part, but apparently that’s not the only reason. They say the #1 reason is how clean Japanese pre-owned condition is.",
+        "breakdown": [
+          {
+            "surface": "円安",
+            "reading": "えんやす",
+            "meaning": "weak yen",
+            "nuance": "Opposite is 円高 (えんだか, strong yen)."
+          },
+          {
+            "surface": "じゃないらしいよ",
+            "reading": "じゃないらしいよ",
+            "meaning": "apparently it’s not just...",
+            "nuance": "〜らしい shares what you’ve heard from others.",
+            "pattern": "rashii"
+          }
+        ]
+      },
+      {
+        "speaker": "Haruto",
+        "jp": "あー、{確|たし}かに！{日本|にほん}のオーナーって、{箱|はこ}も{保証書|ほしょうしょ}も{余|あま}りコマも、めっちゃ{大事|だいじ}にとっておく{人|ひと}が{多|おお}いよね。",
+        "en": "Oh, totally! So many Japanese owners carefully keep the box, warranty papers, and extra bracelet links.",
+        "breakdown": [
+          {
+            "surface": "余りコマ",
+            "reading": "あまりこま",
+            "meaning": "spare bracelet links",
+            "nuance": "Must-know watch word when buying a pre-owned steel bracelet piece!"
+          }
+        ]
+      },
+      {
+        "speaker": "Takumi",
+        "jp": "しかも{大手|おおて}の{中古|ちゅうこ}{店|てん}は{鑑定|かんてい}がしっかりしているから、{偽物|にせもの}の{心配|しんぱい}もかなり{少|すく}ないはずなんだよね。",
+        "en": "Plus major pre-owned shops have strict authentication, so there should be way less worry about fakes too.",
+        "breakdown": [
+          {
+            "surface": "鑑定",
+            "reading": "かんてい",
+            "meaning": "authentication / appraisal",
+            "nuance": "Major Tokyo dealers authenticate every single watch."
+          },
+          {
+            "surface": "少ないはず",
+            "reading": "すくないはず",
+            "meaning": "should be low / rare",
+            "nuance": "〜はず expresses logical confidence.",
+            "pattern": "hazu"
+          }
+        ]
+      },
+      {
+        "speaker": "Haruto",
+        "jp": "あと、{旅行者|りょこうしゃ}ならパスポートを{見|み}せれば{免税|めんぜい}になるお{店|みせ}も{多|おお}いらしいよ！１０パーセントはデカいよね。",
+        "en": "Also, apparently lots of shops do tax-free for travelers if you show your passport! Ten percent off is huge.",
+        "breakdown": [
+          {
+            "surface": "免税",
+            "reading": "めんぜい",
+            "meaning": "tax-free / duty-free",
+            "nuance": "Big savings on watches in Japan (10% consumption tax)."
+          },
+          {
+            "surface": "多いらしいよ",
+            "reading": "おおいらしいよ",
+            "meaning": "apparently there are many",
+            "nuance": "〜らしい for passing along useful info.",
+            "pattern": "rashii"
+          }
+        ]
+      },
+      {
+        "speaker": "Takumi",
+        "jp": "{場所|ばしょ}で{言|い}うと、{中野|なかの}ブロードウェイは{絶対|ぜったい}{外|はず}せないよね。１つのビルに{専門|せんもん}{店|てん}がぎゅっと{集|あつ}まっているから。",
+        "en": "Location-wise, you definitely can’t skip Nakano Broadway. Specialty shops are packed right into one building.",
+        "breakdown": [
+          {
+            "surface": "集まっている",
+            "reading": "あつまっている",
+            "meaning": "are gathered together",
+            "nuance": "〜ている describing a lasting state.",
+            "pattern": "te-iru"
+          }
+        ]
+      },
+      {
+        "speaker": "Haruto",
+        "jp": "そう！{見比|みくら}べしやすいのがいいんだよね。{高級|こうきゅう}スイス{時計|とけい}からヴィンテージのキングセイコーまで、{一日|いちにち}{中|じゅう}{見|み}てられるよ。",
+        "en": "Right! Being able to compare pieces side by side is awesome. From Swiss luxury to vintage King Seiko, you can browse all day.",
+        "breakdown": [
+          {
+            "surface": "見比べしやすい",
+            "reading": "みくらべしやすい",
+            "meaning": "easy to compare side by side",
+            "nuance": "見比べる = visually compare two things."
+          }
+        ]
+      },
+      {
+        "speaker": "Takumi",
+        "jp": "もし{新品|しんぴん}や{限定|げんてい}モデルを{探|さが}しているなら、{銀座|ぎんざ}のフラッグシップを{回|まわ}るのもいいかもね。",
+        "en": "If you’re hunting for brand-new or limited models, making the rounds of Ginza’s flagships might be great too.",
+        "breakdown": [
+          {
+            "surface": "探している",
+            "reading": "さがしている",
+            "meaning": "are searching for",
+            "nuance": "Core 〜ている form.",
+            "pattern": "te-iru"
+          },
+          {
+            "surface": "いいかもね",
+            "reading": "いいかもね",
+            "meaning": "might be good, huh",
+            "nuance": "Casual 〜かもしれない suggestion.",
+            "pattern": "kamo"
+          }
+        ]
+      },
+      {
+        "speaker": "Haruto",
+        "jp": "{銀座|ぎんざ}の{和光|わこう}とかグランドセイコーのブティックは、{建物|たてもの}からしてテンション{上|あ}がるよね！",
+        "en": "Wako in Ginza and the Grand Seiko boutiques hype you up from the building alone!",
+        "breakdown": [
+          {
+            "surface": "建物からして",
+            "reading": "たてものからして",
+            "meaning": "starting from the very building itself",
+            "nuance": "Fun emphasis when even the exterior is impressive."
+          }
+        ]
+      },
+      {
+        "speaker": "Takumi",
+        "jp": "あとさ、{新宿|しんじゅく}とか{渋谷|しぶや}の{家電|かでん}{量販店|りょうはんてん}の{時計|とけい}コーナーも、{意外|いがい}と{穴場|あなば}なんだよ！",
+        "en": "Also, the watch floors at big electronics stores in Shinjuku and Shibuya are surprisingly hidden gems!",
+        "breakdown": [
+          {
+            "surface": "穴場",
+            "reading": "あなば",
+            "meaning": "hidden gem / underrated spot",
+            "nuance": "Bic Camera and Yodobashi have massive JDM Seiko/Citizen/Casio walls!"
+          }
+        ]
+      },
+      {
+        "speaker": "Haruto",
+        "jp": "あー！{日本|にほん}{限定|げんてい}のセイコーとかシチズンを{気軽|きがる}に{試着|しちゃく}できるもんね。{店員|てんいん}さんも{親切|しんせつ}だし。",
+        "en": "Oh yeah! You can casually try on Japan-exclusive Seikos and Citizens there, and the staff are super friendly.",
+        "breakdown": [
+          {
+            "surface": "気軽に",
+            "reading": "きがるに",
+            "meaning": "casually / without feeling intimidated",
+            "nuance": "Great contrast with formal luxury boutiques."
+          }
+        ]
+      },
+      {
+        "speaker": "Takumi",
+        "jp": "そういえば、{東京|とうきょう}の{独立系|どくりつけい}マイクロブランドも{最近|さいきん}すごく{増|ふ}えているらしいよ。",
+        "en": "Come to think of it, apparently independent Tokyo microbrands have been growing a ton lately too.",
+        "breakdown": [
+          {
+            "surface": "独立系",
+            "reading": "どくりつけい",
+            "meaning": "independent (brands/watchmakers)",
+            "nuance": "Used for indie watchmakers and microbrands alike."
+          }
+        ]
+      },
+      {
+        "speaker": "Haruto",
+        "jp": "{漆|うるし}とか{和紙|わし}の{文字盤|もじばん}とか、{日本|にほん}ならではの{工芸|こうげい}を{使|つか}ったモデル、{海外|かいがい}のファンにもめっちゃ{刺|さ}さるはず！",
+        "en": "Models using traditional Japanese crafts like urushi lacquer or washi paper dials are bound to hit hard with international fans!",
+        "breakdown": [
+          {
+            "surface": "刺さるはず",
+            "reading": "ささるはず",
+            "meaning": "should really resonate / hit home",
+            "nuance": "刺さる ('pierce') is trendy slang for 'really clicks with my taste' + 〜はず.",
+            "pattern": "hazu"
+          }
+        ]
+      },
+      {
+        "speaker": "Takumi",
+        "jp": "{買|か}うときは、その{場|ば}でブレスのコマ{調整|ちょうせい}もしてもらえるから、{帰|かえ}り{道|みち}からすぐ{着|つ}けて{歩|ある}けるのが{最高|さいこう}だよね。",
+        "en": "When you buy, they’ll size the bracelet right on the spot too, so being able to wear it straight out the door is the best.",
+        "breakdown": [
+          {
+            "surface": "コマ調整",
+            "reading": "こまちょうせい",
+            "meaning": "bracelet link sizing/adjustment",
+            "nuance": "Essential phrase when buying a metal bracelet watch in Japan!"
+          }
+        ]
+      },
+      {
+        "speaker": "Haruto",
+        "jp": "{旅|たび}の{思|おも}い{出|で}が{手首|てくび}にずっと{残|のこ}るっていいよね。{次|つぎ}の{日本|にほん}{旅行|りょこう}では、{運命|うんめい}の１{本|ほん}に{出会|であ}えるかも！",
+        "en": "It’s awesome having a travel memory stay right on your wrist. On your next Japan trip, you might just meet 'the one'!",
+        "breakdown": [
+          {
+            "surface": "出会えるかも",
+            "reading": "であえるかも",
+            "meaning": "might meet / encounter",
+            "nuance": "Casual 〜かもしれない ending on a hopeful note.",
+            "pattern": "kamo"
+          }
+        ]
+      },
+      {
+        "speaker": "Takumi",
+        "jp": "それじゃあ、{今日|きょう}はこのへんで！また{次|つぎ}の{時計|とけい}トークで{会|あ}いましょう！",
+        "en": "Alright, let’s wrap up here for today! Let’s meet again in the next watch talk!",
+        "breakdown": [
+          {
+            "surface": "会いましょう",
+            "reading": "あいましょう",
+            "meaning": "let’s meet!",
+            "nuance": "Warm polite podcast sign-off with 〜ましょう.",
+            "pattern": "mashou"
+          }
+        ]
+      }
+    ]
   }
 ]

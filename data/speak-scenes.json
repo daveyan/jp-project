@@ -1756,5 +1756,376 @@
         ]
       }
     ]
+  },
+  {
+    "id": "speak-japan-hotel-checkin",
+    "mode": "speak",
+    "category": "japan",
+    "vibeTag": "Japan Talk",
+    "title": "Boutique Hotel Check-In & Local Tips",
+    "subtitle": "Clean N5 polite Japanese for dropping off bags and asking staff for dinner recs",
+    "minutes": 2,
+    "level": "N5",
+    "status": "draft",
+    "patterns": [
+      "te-mo-ii",
+      "te-request",
+      "masu",
+      "da-desu"
+    ],
+    "context": "You arrive early at a friendly neighborhood hotel in Tokyo before check-in time.",
+    "turns": [
+      {
+        "speaker": "Boutique Staff",
+        "promptJp": "いらっしゃいませ！チェックインは３{時|じ}からですが、お{荷物|にもつ}はお{預|あず}かりできますよ。",
+        "promptEn": "Welcome! Check-in starts at 3 PM, but we can hold your luggage for you.",
+        "promptBreakdown": [
+          {
+            "surface": "お預かりできます",
+            "reading": "おあずかりできます",
+            "meaning": "we can hold/keep (your bags)",
+            "nuance": "Standard polite hotel phrase.",
+            "pattern": "masu"
+          }
+        ],
+        "replies": [
+          {
+            "id": "hc-1a",
+            "style": "Leave Bags & Explore",
+            "tone": "Polite",
+            "jp": "ありがとうございます！ここに{荷物|にもつ}を{置|お}いてもいいですか？",
+            "en": "Thank you! May I leave my bags here?",
+            "nuance": "Core N5 〜てもいいですか permission question.",
+            "breakdown": [
+              {
+                "surface": "置いてもいいですか",
+                "reading": "おいてもいいですか",
+                "meaning": "may I place/leave it here?",
+                "nuance": "Polite 〜てもいいですか.",
+                "pattern": "te-mo-ii"
+              }
+            ]
+          },
+          {
+            "id": "hc-1b",
+            "style": "Confirm Return Time",
+            "tone": "Polite",
+            "jp": "{助|たす}かります！{夕方|ゆうがた}５{時|じ}ごろに{戻|もど}ります。",
+            "en": "That’s a huge help! I’ll come back around 5 PM.",
+            "nuance": "助かります ('that really helps me out') sounds warm and natural.",
+            "breakdown": [
+              {
+                "surface": "戻ります",
+                "reading": "もどります",
+                "meaning": "I will return (polite)",
+                "nuance": "Clean polite 〜ます verb.",
+                "pattern": "masu"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "speaker": "Boutique Staff",
+        "promptJp": "かしこまりました！{他|ほか}に{何|なに}かお{手伝|てつだ}いできることはありますか？",
+        "promptEn": "Certainly! Is there anything else I can help you with?",
+        "promptBreakdown": [
+          {
+            "surface": "ありますか",
+            "reading": "ありますか",
+            "meaning": "is there ...? (polite)",
+            "nuance": "Polite 〜ます question.",
+            "pattern": "masu"
+          }
+        ],
+        "replies": [
+          {
+            "id": "hc-2a",
+            "style": "Ask for Dinner Rec",
+            "tone": "Sweet Spot",
+            "jp": "この{近|ちか}くでおいしいラーメン{屋|や}があったら、{教|おし}えてください！",
+            "en": "If there’s a great ramen shop nearby, please tell me!",
+            "nuance": "教えてください is your #1 polite request tool in Japan.",
+            "breakdown": [
+              {
+                "surface": "教えてください",
+                "reading": "おしえてください",
+                "meaning": "please tell me",
+                "nuance": "Core N5 〜てください request.",
+                "pattern": "te-request"
+              }
+            ]
+          },
+          {
+            "id": "hc-2b",
+            "style": "Ask About Area",
+            "tone": "Polite",
+            "jp": "{静|しず}かでいい{場所|ばしょ}ですね！{近所|きんじょ}の{地図|ちず}をください。",
+            "en": "This is a nice, quiet area! Could I have a neighborhood map, please?",
+            "nuance": "Friendly compliment with です + simple request.",
+            "breakdown": [
+              {
+                "surface": "いい場所ですね",
+                "reading": "いいばしょですね",
+                "meaning": "it’s a nice area, isn’t it",
+                "nuance": "Polite copula です + ね.",
+                "pattern": "da-desu"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "speak-watches-taxfree-buy",
+    "mode": "speak",
+    "category": "watches",
+    "vibeTag": "Watch Talk",
+    "title": "Buying a Watch Tax-Free & Sizing the Bracelet",
+    "subtitle": "Handling tax-free checkout, extra links, and bracelet adjustment smoothly in Tokyo",
+    "minutes": 3,
+    "level": "N4",
+    "status": "draft",
+    "patterns": [
+      "te-mo-ii",
+      "te-request",
+      "ageru-kureru-morau",
+      "node"
+    ],
+    "context": "You’ve found the watch you love in Nakano Broadway or Ginza and are ready to buy it and have the steel bracelet sized.",
+    "turns": [
+      {
+        "speaker": "Boutique Staff",
+        "promptJp": "こちらのモデルでよろしいでしょうか？{免税|めんぜい}のお{手続|てつづ}きもできますよ。",
+        "promptEn": "Would you like to go with this model? We can process tax-free for you as well.",
+        "promptBreakdown": [
+          {
+            "surface": "免税",
+            "reading": "めんぜい",
+            "meaning": "tax-free",
+            "nuance": "Always bring your physical passport when watch shopping in Japan!"
+          }
+        ],
+        "replies": [
+          {
+            "id": "wt-1a",
+            "style": "Go For It (Tax-Free)",
+            "tone": "Polite",
+            "jp": "はい、これに{決|き}めます！パスポートがあるので、{免税|めんぜい}でお{願|ねが}いします。",
+            "en": "Yes, I’ll go with this one! I have my passport, so tax-free please.",
+            "nuance": "〜ので keeps your polite request smooth and natural.",
+            "breakdown": [
+              {
+                "surface": "あるので",
+                "reading": "あるので",
+                "meaning": "since I have it",
+                "nuance": "Polite 〜ので reason.",
+                "pattern": "node"
+              }
+            ]
+          },
+          {
+            "id": "wt-1b",
+            "style": "Ask About Card",
+            "tone": "Polite",
+            "jp": "お{願|ねが}いします！クレジットカードで{払|はら}ってもいいですか？",
+            "en": "Yes please! Is it okay to pay by credit card?",
+            "nuance": "Core 〜てもいいですか check at checkout.",
+            "breakdown": [
+              {
+                "surface": "払ってもいいですか",
+                "reading": "はらってもいいですか",
+                "meaning": "may I pay by ...?",
+                "nuance": "Polite 〜てもいいですか.",
+                "pattern": "te-mo-ii"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "speaker": "Boutique Staff",
+        "promptJp": "ありがとうございます！ブレスのサイズ{調整|ちょうせい}も、{今|いま}ここでやりましょうか？",
+        "promptEn": "Thank you! Shall I size the metal bracelet right here for you now?",
+        "promptBreakdown": [
+          {
+            "surface": "サイズ調整",
+            "reading": "さいずちょうせい",
+            "meaning": "size adjustment",
+            "nuance": "Applies to metal bracelets and clasps."
+          }
+        ],
+        "replies": [
+          {
+            "id": "wt-2a",
+            "style": "Wear It Out",
+            "tone": "Sweet Spot",
+            "jp": "はい、すぐ{着|つ}けたいので、{調整|ちょうせい}してもらえますか？{少|すこ}しゆるめが{好|す}きです。",
+            "en": "Yes, I want to wear it right away, so could you adjust it for me? I like it a tiny bit loose.",
+            "nuance": "ゆるめ ('slightly loose') vs ピッタリ ('snug')—gold-tier watch-buying Japanese!",
+            "breakdown": [
+              {
+                "surface": "着けたいので",
+                "reading": "つけたいので",
+                "meaning": "because I want to wear it",
+                "nuance": "Polite 〜ので reason.",
+                "pattern": "node"
+              },
+              {
+                "surface": "調整してもらえますか",
+                "reading": "ちょうせいしてもらえますか",
+                "meaning": "could you adjust it for me?",
+                "nuance": "Polite 〜てもらう favor request.",
+                "pattern": "ageru-kureru-morau"
+              }
+            ]
+          },
+          {
+            "id": "wt-2b",
+            "style": "Ask for Extra Links",
+            "tone": "Polite",
+            "jp": "ぜひお{願|ねが}いします！{外|はず}したコマも{箱|はこ}に{入|い}れてください。",
+            "en": "Yes please! Please put the removed links in the box too.",
+            "nuance": "外したコマ ('removed links') ensures you keep the full set intact.",
+            "breakdown": [
+              {
+                "surface": "入れてください",
+                "reading": "いれてください",
+                "meaning": "please put them in",
+                "nuance": "Clear polite 〜てください request.",
+                "pattern": "te-request"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "speak-vtuber-merch-shop",
+    "mode": "speak",
+    "category": "vtuber",
+    "vibeTag": "VTuber Talk",
+    "title": "Merch Hunting in Akihabara",
+    "subtitle": "Checking stock for acrylic stands and blind-box goods at a Tokyo hobby shop",
+    "minutes": 3,
+    "level": "N4",
+    "status": "draft",
+    "patterns": [
+      "masu",
+      "ta",
+      "kamoshirenai",
+      "kana"
+    ],
+    "context": "You’re browsing the VTuber goods floor in Akihabara looking for an acrylic stand of your oshi.",
+    "turns": [
+      {
+        "speaker": "Boutique Staff",
+        "promptJp": "いらっしゃいませ！お{探|さが}しのグッズはありますか？",
+        "promptEn": "Welcome! Are there any goods you’re looking for?",
+        "promptBreakdown": [
+          {
+            "surface": "ありますか",
+            "reading": "ありますか",
+            "meaning": "is there ...? (polite)",
+            "nuance": "Polite 〜ます shop greeting.",
+            "pattern": "masu"
+          }
+        ],
+        "replies": [
+          {
+            "id": "vm-1a",
+            "style": "Check Stock",
+            "tone": "Polite",
+            "jp": "すみません、このアクスタの{在庫|ざいこ}ってまだありますか？",
+            "en": "Excuse me, do you still have stock of this acrylic stand?",
+            "nuance": "アクスタ (acrylic stand) + 在庫 (stock) gets straight to the point.",
+            "breakdown": [
+              {
+                "surface": "在庫",
+                "reading": "ざいこ",
+                "meaning": "stock / inventory",
+                "nuance": "Useful in every Tokyo shop from Akihabara to Ginza!"
+              }
+            ]
+          },
+          {
+            "id": "vm-1b",
+            "style": "Ask About New Drop",
+            "tone": "Sweet Spot",
+            "jp": "{先週|せんしゅう}{出|で}た{新作|しんさく}グッズを{探|さが}してます。もう{売|う}り{切|き}れかな…",
+            "en": "I’m looking for the new merch that came out last week. I wonder if it’s already sold out…",
+            "nuance": "出た ('came out') + かな softens the check naturally.",
+            "breakdown": [
+              {
+                "surface": "先週出た",
+                "reading": "せんしゅうでた",
+                "meaning": "came out last week",
+                "nuance": "Plain past 〜た modifying a noun.",
+                "pattern": "ta"
+              },
+              {
+                "surface": "売り切れかな",
+                "reading": "うりきれかな",
+                "meaning": "I wonder if it’s sold out",
+                "nuance": "Soft wondering with 〜かな.",
+                "pattern": "kana"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "speaker": "Boutique Staff",
+        "promptJp": "ちょっと{調|しら}べますね！{奥|おく}にまだ１つ{残|のこ}っているかもしれません。",
+        "promptEn": "Let me check for a second! There might still be one left in the back.",
+        "promptBreakdown": [
+          {
+            "surface": "残っているかもしれません",
+            "reading": "のこっているかもしれません",
+            "meaning": "might still be left",
+            "nuance": "Polite 〜かもしれない possibility.",
+            "pattern": "kamoshirenai"
+          }
+        ],
+        "replies": [
+          {
+            "id": "vm-2a",
+            "style": "Fingers Crossed",
+            "tone": "Polite",
+            "jp": "{本当|ほんとう}ですか！ありがとうございます、ここで{待|ま}っています！",
+            "en": "Really?! Thank you so much, I’ll wait right here!",
+            "nuance": "Simple, grateful polite Japanese.",
+            "breakdown": [
+              {
+                "surface": "待っています",
+                "reading": "まっています",
+                "meaning": "I’ll be waiting (polite)",
+                "nuance": "Polite 〜ます form.",
+                "pattern": "masu"
+              }
+            ]
+          },
+          {
+            "id": "vm-2b",
+            "style": "Grab a Blind Box Too",
+            "tone": "Sweet Spot",
+            "jp": "わー、{残|のこ}ってるといいな！ランダムの{缶|かん}バッジも１つ{買|か}ってみます！",
+            "en": "Ooh, hope it’s still there! I’ll try buying one random pin badge too!",
+            "nuance": "残ってるといいな ('hope it’s left!') sounds super genuine.",
+            "breakdown": [
+              {
+                "surface": "買ってみます",
+                "reading": "かってみます",
+                "meaning": "I’ll try buying one",
+                "nuance": "Polite 〜ます + 〜てみる.",
+                "pattern": "masu"
+              }
+            ]
+          }
+        ]
+      }
+    ]
   }
 ]
