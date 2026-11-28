@@ -18,10 +18,15 @@ SPEAKER_VOICES = {
     'Takumi': ('ja-JP-KeitaNeural', '+3Hz'),
     'Haruto': ('ja-JP-KeitaNeural', '-5Hz'),
     'Counter Regular': ('ja-JP-KeitaNeural', '-4Hz'),
+    'Person in Line': ('ja-JP-KeitaNeural', '-4Hz'),
     'Boutique Staff': ('ja-JP-NanamiNeural', '+0Hz'),
     'Watch Collector': ('ja-JP-KeitaNeural', '-2Hz'),
     'Barista': ('ja-JP-KeitaNeural', '+2Hz'),
     'Fellow Fan': ('ja-JP-NanamiNeural', '+4Hz'),
+    # Role labels that reuse existing voices (same voice+pitch keeps audio hashes unchanged)
+    'Shop Staff': ('ja-JP-NanamiNeural', '+0Hz'),
+    'Hotel Staff': ('ja-JP-NanamiNeural', '+0Hz'),
+    'Server': ('ja-JP-KeitaNeural', '+2Hz'),
     '__reply__': ('ja-JP-KeitaNeural', '+2Hz'),
     '__phrase__': ('ja-JP-NanamiNeural', '+0Hz'),
 }

@@ -12,7 +12,7 @@
       {
         "speaker": "Kenji",
         "jp": "ていうか、{今日|きょう}のお{昼|ひる}もう{決|き}めた？まだならめっちゃいい{店|みせ}あるよ。",
-        "en": "By the way, did you decide on lunch yet? If not, there’s an awesome spot nearby.",
+        "en": "By the way, did you decide on lunch yet? If not, I know a seriously good place.",
         "breakdown": [
           {
             "surface": "ていうか",
@@ -126,7 +126,7 @@
             "surface": "そろそろ行っちゃおうか",
             "reading": "そろそろいっちゃおうか",
             "meaning": "shall we head out soon?",
-            "nuance": "そろそろ (\"about time to...\") is the ultimate casual transition phrase.",
+            "nuance": "そろそろ = \"it’s about time to…\"; 行っちゃおう is casual 行ってしまおう (\"let’s just go ahead and go\").",
             "pattern": "chau"
           }
         ]
@@ -208,7 +208,7 @@
       },
       {
         "speaker": "Streamer",
-        "jp": "うわっ！{無理|むり}{無理|むり}{無理|むり}！{絶対|ぜったい}{後ろ|うしろ}にいるじゃん！",
+        "jp": "うわっ！{無理|むり}{無理|むり}{無理|むり}！{絶対|ぜったい}{後|うし}ろにいるじゃん！",
         "en": "Whoa! Nope, nope, nope! It’s totally right behind me!",
         "breakdown": [
           {
@@ -495,7 +495,7 @@
             "surface": "腕なじみ",
             "reading": "うでなじみ",
             "meaning": "how well it sits/wears on the wrist",
-            "nuance": "Pure watch-enthusiast Japanese—staff in Ginza use this word all the time!"
+            "nuance": "Enthusiast word for how naturally a watch sits on the wrist (腕なじみがいい). 装着感 and 着け心地 are the more common general terms."
           }
         ]
       },
@@ -789,7 +789,7 @@
       {
         "speaker": "Takumi",
         "jp": "そうそう！{特|とく}に{小|ちい}さめの３６ミリとか３８ミリのモデルが{多|おお}いのがうれしいんだよ。{日本人|にほんじん}の{腕|うで}にはそれくらいが{一番|いちばん}しっくりくるじゃん。",
-        "en": "Right! I especially love how many smaller 36mm and 38mm models they make. That size just sits best on slimmer wrists, doesn’t it?",
+        "en": "Right! I especially love how many smaller 36mm and 38mm models they make. That size just sits best on Japanese wrists, doesn’t it?",
         "breakdown": [
           {
             "surface": "小さめ",
@@ -1501,7 +1501,7 @@
     "subtitle": "Cozy morning stream vibes while making coffee and waking up",
     "minutes": 2,
     "level": "N4",
-    "status": "draft",
+    "status": "live",
     "patterns": [
       "kara-reason",
       "n-desu",
@@ -1624,7 +1624,7 @@
     "subtitle": "Hearing rumors about a Japan-only release and hoping for a restock",
     "minutes": 2,
     "level": "N4",
-    "status": "draft",
+    "status": "live",
     "patterns": [
       "masu",
       "noni",
@@ -1732,7 +1732,7 @@
     "subtitle": "Planning food, temple walks, and booking seats ahead with a friend",
     "minutes": 2,
     "level": "N4",
-    "status": "draft",
+    "status": "live",
     "patterns": [
       "te-iru",
       "tari",
@@ -1860,8 +1860,8 @@
       },
       {
         "speaker": "Takumi",
-        "jp": "うん！{朝|あさ}{出|で}かける{前|まえ}に{時間|じかん}を{合|あ}わせる{時間|じかん}が{好|す}きなんだ。",
-        "en": "Yeah! I love that moment setting the time before heading out in the morning.",
+        "jp": "うん！{朝|あさ}{出|で}かける{前|まえ}に、ゼンマイを{巻|ま}くのが{好|す}きなんだ。",
+        "en": "Yeah! I love winding it before I head out in the morning.",
         "breakdown": [
           {
             "surface": "出かける前に",
@@ -1999,8 +1999,8 @@
       },
       {
         "speaker": "Haruto",
-        "jp": "ありがとう！{水|みず}とか{衝撃|しょうげき}にも{気|き}をつけて、{長|なが}く{使|つか}えるようになりたいな。",
-        "en": "Thanks! I’ll watch out for water and shocks too—I want to get to where I can enjoy it for a long time.",
+        "jp": "ありがとう！{水|みず}とか{衝撃|しょうげき}にも{気|き}をつけて、{長|なが}く{使|つか}えるようにしたいな。",
+        "en": "Thanks! I’ll watch out for water and shocks too—I want to make sure I can keep using it for a long time.",
         "breakdown": [
           {
             "surface": "水とか衝撃",
@@ -2010,10 +2010,10 @@
             "pattern": "toka"
           },
           {
-            "surface": "使えるようになりたい",
-            "reading": "つかえるようになりたい",
-            "meaning": "want to become able to use",
-            "nuance": "〜ようになる expresses reaching a new state or ability.",
+            "surface": "使えるようにしたい",
+            "reading": "つかえるようにしたい",
+            "meaning": "want to make sure I can keep using it",
+            "nuance": "〜ようにする = act so that X stays possible.",
             "pattern": "you-ni"
           }
         ]
@@ -2041,29 +2041,29 @@
     "lines": [
       {
         "speaker": "Kenji",
-        "jp": "はい！{今日|きょう}は「{東京|とうきょう}を{観光|かんこう}{客|きゃく}じゃなく、{地元|じもと}みたいに{楽|たの}しむコツ」を{話|はな}していくよ！",
+        "jp": "はい！{今日|きょう}は「{東京|とうきょう}を{観光|かんこう}{客|きゃく}じゃなく、{地元|じもと}の{人|ひと}みたいに{楽|たの}しむコツ」を{話|はな}していくよ！",
         "en": "Alright! Today we’re talking about tips for enjoying Tokyo like a local instead of a tourist!",
         "breakdown": [
           {
-            "surface": "地元みたいに",
-            "reading": "じもとみたいに",
-            "meaning": "like a local / hometown",
-            "nuance": "地元 (じもと) means home turf / local area.",
+            "surface": "地元の人みたいに",
+            "reading": "じもとのひとみたいに",
+            "meaning": "like a local",
+            "nuance": "地元 (じもと) = local area / hometown; みたいに = like.",
             "pattern": "mitai"
           }
         ]
       },
       {
         "speaker": "Yuki",
-        "jp": "いいね！{毎年|まいとし}{日本|にほん}に{来|き}てる{人|ひと}って、もう{有名|ゆうめい}な{観光|かんこう}{地|ち}は{大体|だいたい}{行|い}き{終|お}わってるんだよね。",
+        "jp": "いいね！{毎年|まいとし}{日本|にほん}に{来|き}てる{人|ひと}って、もう{有名|ゆうめい}な{観光|かんこう}{地|ち}は{大体|だいたい}{行|い}っちゃってるんだよね。",
         "en": "Love it! People who visit Japan every year have pretty much already checked off the famous sightseeing spots.",
         "breakdown": [
           {
-            "surface": "行き終わってる",
-            "reading": "いきおわってる",
-            "meaning": "have already finished visiting",
-            "nuance": "Verb stem + 終わる + てる (casual 〜ている).",
-            "pattern": "teru"
+            "surface": "行っちゃってる",
+            "reading": "いっちゃってる",
+            "meaning": "have already been to",
+            "nuance": "Casual 〜てしまっている (行ってしまっている → 行っちゃってる).",
+            "pattern": "chau"
           }
         ]
       },
@@ -2096,7 +2096,7 @@
       },
       {
         "speaker": "Kenji",
-        "jp": "あと、お{店|みせ}に{入|はい}る{前|まえ}に、{地図|ちず}アプリで{写真|しゃしん}とか{口コミ|くちこみ}を{軽|かる}くチェックしとくのも{便利|べんり}だよね。",
+        "jp": "あと、お{店|みせ}に{入|はい}る{前|まえ}に、{地図|ちず}アプリで{写真|しゃしん}とか{口|くち}コミを{軽|かる}くチェックしとくのも{便利|べんり}だよね。",
         "en": "Also, before walking into a spot, quickly checking photos and reviews on a map app ahead of time is super handy.",
         "breakdown": [
           {
@@ -2158,7 +2158,7 @@
       },
       {
         "speaker": "Yuki",
-        "jp": "カウンターだと、{店員|てんいん}さんとか{隣|となり}の{お客|おきゃく}さんと{自然|しぜん}に{話|はな}せるようになるもんね！",
+        "jp": "カウンターだと、{店員|てんいん}さんとか{隣|となり}のお{客|きゃく}さんと{自然|しぜん}に{話|はな}せるようになるもんね！",
         "en": "At the counter, you naturally get to where you can chat with staff and the customer next to you!",
         "breakdown": [
           {
@@ -2221,14 +2221,14 @@
       },
       {
         "speaker": "Yuki",
-        "jp": "ていうか、{現金|げんきん}も{少|すこ}しは{持|も}っとく{方|ほう}がいいよね。{昔|むかし}ながらのラーメン{屋|や}さんはまだ{現金|げんきん}だけの{所|ところ}もあるし。",
+        "jp": "ていうか、{現金|げんきん}も{少|すこ}しは{持|も}っといた{方|ほう}がいいよね。{昔|むかし}ながらのラーメン{屋|や}さんはまだ{現金|げんきん}だけの{所|ところ}もあるし。",
         "en": "Also, it’s good to keep a little cash on hand ahead of time. Old-school ramen spots are still cash-only sometimes.",
         "breakdown": [
           {
-            "surface": "持っとく",
-            "reading": "もっとく",
+            "surface": "持っといた",
+            "reading": "もっといた",
             "meaning": "keep on hand in advance",
-            "nuance": "Casual 〜ておく (持っておく → 持っとく).",
+            "nuance": "Casual 〜ておいた (持っておいた → 持っといた); advice uses 〜た方がいい.",
             "pattern": "toku"
           }
         ]
@@ -2322,7 +2322,7 @@
       },
       {
         "speaker": "Kenji",
-        "jp": "よし、{次|つぎ}の{日本|にほん}{旅行|りょこう}は、お{気|き}に{入|い}りの{街|まち}を{一つ|ひとつ}{決|き}めて、じっくり{歩|ある}いてみよう！",
+        "jp": "よし、{次|つぎ}の{日本|にほん}{旅行|りょこう}は、お{気|き}に{入|い}りの{街|まち}を{一|ひと}つ{決|き}めて、じっくり{歩|ある}いてみよう！",
         "en": "Alright, on your next Japan trip, pick one favorite neighborhood and really take your time walking it!",
         "breakdown": [
           {
@@ -2358,7 +2358,7 @@
     "subtitle": "Approachable N5 stream dialogue while playing a cozy co-op game together",
     "minutes": 2,
     "level": "N5",
-    "status": "draft",
+    "status": "live",
     "patterns": [
       "kara-reason",
       "ta",
@@ -2462,7 +2462,7 @@
     "subtitle": "Trading neighborhood picks over highballs with local friends",
     "minutes": 2,
     "level": "N4",
-    "status": "draft",
+    "status": "live",
     "patterns": [
       "da-desu",
       "kara-reason",
@@ -2530,7 +2530,7 @@
       },
       {
         "speaker": "Yuki",
-        "jp": "{吉祥寺|きちじょうじ}いいよね！{昼|ひる}なら{公園|こうえん}も{気持ち|きもち}いいし。",
+        "jp": "{吉祥寺|きちじょうじ}いいよね！{昼|ひる}なら{公園|こうえん}も{気持|きも}ちいいし。",
         "en": "Kichijoji is great! If it’s daytime, the park feels awesome too.",
         "breakdown": [
           {
@@ -2674,7 +2674,7 @@
             "surface": "免税",
             "reading": "めんぜい",
             "meaning": "tax-free / duty-free",
-            "nuance": "Big savings on watches in Japan (10% consumption tax)."
+            "nuance": "Since Nov 2026, Japan uses a refund system: pay full price at the register, register your passport, and scan at the airport kiosk to get the 10% tax refunded."
           },
           {
             "surface": "多いらしいよ",
@@ -2701,14 +2701,14 @@
       },
       {
         "speaker": "Haruto",
-        "jp": "そう！{見比|みくら}べしやすいのがいいんだよね。{高級|こうきゅう}スイス{時計|とけい}からヴィンテージのキングセイコーまで、{一日|いちにち}{中|じゅう}{見|み}てられるよ。",
+        "jp": "そう！{見比|みくら}べやすいのがいいんだよね。{高級|こうきゅう}スイス{時計|とけい}からヴィンテージのキングセイコーまで、{一日|いちにち}{中|じゅう}{見|み}てられるよ。",
         "en": "Right! Being able to compare pieces side by side is awesome. From Swiss luxury to vintage King Seiko, you can browse all day.",
         "breakdown": [
           {
-            "surface": "見比べしやすい",
-            "reading": "みくらべしやすい",
+            "surface": "見比べやすい",
+            "reading": "みくらべやすい",
             "meaning": "easy to compare side by side",
-            "nuance": "見比べる = visually compare two things."
+            "nuance": "Verb stem + やすい = easy to do (見比べる = compare visually)."
           }
         ]
       },
@@ -2837,6 +2837,103 @@
             "meaning": "let’s meet!",
             "nuance": "Warm polite podcast sign-off with 〜ましょう.",
             "pattern": "mashou"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "vibes-japan-onsen-etiquette",
+    "mode": "vibes",
+    "category": "japan",
+    "vibeTag": "Japan Talk",
+    "title": "First Onsen Trip: Bathhouse Rules",
+    "subtitle": "Friendly N5 advice on onsen etiquette before soaking in Hakone",
+    "minutes": 2,
+    "level": "N5",
+    "status": "draft",
+    "patterns": [
+      "te-wa-ikenai",
+      "mae-ato",
+      "toki",
+      "ne-yo"
+    ],
+    "context": "Before stepping into a hot spring in Hakone, Kenji walks his friend through the essential onsen rules.",
+    "lines": [
+      {
+        "speaker": "Kenji",
+        "jp": "もうすぐ{温泉|おんせん}だね！{入|はい}る{前|まえ}に、ちょっとだけルールを{教|おし}えておくよ。",
+        "en": "Almost at the onsen! Before we go in, let me share just a few quick rules.",
+        "breakdown": [
+          {
+            "surface": "入る前に",
+            "reading": "はいるまえに",
+            "meaning": "before going in",
+            "nuance": "Plain dictionary verb + 前に = before doing X.",
+            "pattern": "mae-ato"
+          }
+        ]
+      },
+      {
+        "speaker": "Yuki",
+        "jp": "ありがとう！{最初|さいしょ}にお{湯|ゆ}に{入|はい}るとき、{何|なに}に{気|き}をつければいい？",
+        "en": "Thanks! When getting into the bath at first, what should I watch out for?",
+        "breakdown": [
+          {
+            "surface": "入るとき",
+            "reading": "はいるとき",
+            "meaning": "when entering",
+            "nuance": "Plain verb + とき = when doing X.",
+            "pattern": "toki"
+          }
+        ]
+      },
+      {
+        "speaker": "Kenji",
+        "jp": "まず、{湯船|ゆぶね}に{入|はい}る{前|まえ}に、ちゃんと{体|からだ}を{洗|あら}うんだよ。",
+        "en": "First, before stepping into the tub, you wash your body thoroughly.",
+        "breakdown": [
+          {
+            "surface": "洗うんだよ",
+            "reading": "あらうんだよ",
+            "meaning": "you wash (you know)",
+            "nuance": "Trailing よ shares helpful info casually.",
+            "pattern": "ne-yo"
+          }
+        ]
+      },
+      {
+        "speaker": "Kenji",
+        "jp": "それから、タオルはお{湯|ゆ}に{入|い}れてはいけないんだよ。{頭|あたま}の{上|うえ}に{乗|の}せておこう！",
+        "en": "And you must not put your towel into the bathwater. Put it on top of your head!",
+        "breakdown": [
+          {
+            "surface": "入れてはいけない",
+            "reading": "いれてはいけない",
+            "meaning": "must not put it in",
+            "nuance": "Textbook 〜てはいけない fits naturally when a friend explains real etiquette rules.",
+            "pattern": "te-wa-ikenai"
+          }
+        ]
+      },
+      {
+        "speaker": "Yuki",
+        "jp": "なるほど！お{風呂|ふろ}から{出|で}た{後|あと}で、{冷|つめ}たいコーヒー{牛乳|ぎゅうにゅう}を{飲|の}もうね！",
+        "en": "Got it! After we get out of the bath, let’s drink cold coffee milk!",
+        "breakdown": [
+          {
+            "surface": "出た後で",
+            "reading": "でたあとで",
+            "meaning": "after getting out",
+            "nuance": "Past 〜た + 後で = after doing X.",
+            "pattern": "mae-ato"
+          },
+          {
+            "surface": "飲もうね",
+            "reading": "のもうね",
+            "meaning": "let’s drink it, yeah!",
+            "nuance": "Warm shared agreement with ね.",
+            "pattern": "ne-yo"
           }
         ]
       }

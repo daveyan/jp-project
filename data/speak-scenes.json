@@ -443,7 +443,7 @@
             "id": "wc-1a",
             "style": "Instant Watch Buddy",
             "tone": "Sweet Spot",
-            "jp": "はい、めちゃくちゃ{好|す}きなんです！マイクロブランドから{高級|こうきゅう}{時計|とけい}まで{幅広く|はばひろく}{見|み}てます。",
+            "jp": "はい、めちゃくちゃ{好|す}きなんです！マイクロブランドから{高級|こうきゅう}{時計|とけい}まで{幅広|はばひろ}く{見|み}てます。",
             "en": "Yeah, I’m super into them! I check out everything from microbrands to luxury watches.",
             "nuance": "幅広く (\"across a wide range\") lets you share your exact taste naturally.",
             "breakdown": [
@@ -594,8 +594,7 @@
                 "surface": "ほんとですね",
                 "reading": "ほんとですね",
                 "meaning": "It really is! / Seriously!",
-                "nuance": "Instant warm agreement—keeps the human vibe alive.",
-                "pattern": "e-uso"
+                "nuance": "Instant warm agreement—keeps the human vibe alive."
               },
               {
                 "surface": "あったかい",
@@ -850,7 +849,7 @@
     "subtitle": "Trading food tips with the local standing ahead of you outside a famous shop",
     "minutes": 3,
     "level": "N4",
-    "status": "draft",
+    "status": "live",
     "patterns": [
       "adj-past",
       "ba",
@@ -860,7 +859,7 @@
     "context": "You’re standing in a short evening queue outside a beloved neighborhood ramen shop in Ikebukuro.",
     "turns": [
       {
-        "speaker": "Counter Regular",
+        "speaker": "Person in Line",
         "promptJp": "ここのラーメン、{前|まえ}に{食|た}べたときめっちゃおいしかったんですよ！{初|はじ}めてですか？",
         "promptEn": "The ramen here was crazy delicious the last time I had it! Is it your first time?",
         "promptBreakdown": [
@@ -910,7 +909,7 @@
         ]
       },
       {
-        "speaker": "Counter Regular",
+        "speaker": "Person in Line",
         "promptJp": "{初|はじ}めてなら{絶対|ぜったい}{醤油|しょうゆ}ですね！あと、{味玉|あじたま}は{忘|わす}れちゃダメですよ！",
         "promptEn": "If it’s your first time, definitely go with shoyu! Also, you must not forget the seasoned egg!",
         "promptBreakdown": [
@@ -1004,9 +1003,9 @@
             "id": "kp-1a",
             "style": "Grab One Too",
             "tone": "Casual",
-            "jp": "ほんとだ！じゃあ{俺|おれ}もそれにする{事|こと}にした！",
-            "en": "You’re right! Then I’ve decided I’m getting that one too!",
-            "nuance": "ことにした expresses a fresh decision made right on the spot.",
+            "jp": "ほんとだ！でも{今日|きょう}は{飲|の}みすぎないことにしてるから、{一本|いっぽん}だけね。",
+            "en": "You’re right! But I’ve decided not to overdo it today, so just one.",
+            "nuance": "〜ことにしている (casual 〜ことにしてる) expresses a personal rule you’ve set for yourself.",
             "breakdown": [
               {
                 "surface": "ほんとだ",
@@ -1016,10 +1015,10 @@
                 "pattern": "da-desu"
               },
               {
-                "surface": "事にした",
-                "reading": "ことにした",
-                "meaning": "decided to",
-                "nuance": "〜ことにする expresses a conscious personal decision.",
+                "surface": "ことにしてる",
+                "reading": "ことにしてる",
+                "meaning": "have decided (as a personal rule)",
+                "nuance": "〜ことにしている (casual 〜ことにしてる) = ongoing personal rule.",
                 "pattern": "koto-ni-suru"
               }
             ]
@@ -1028,8 +1027,8 @@
             "id": "kp-1b",
             "style": "Spot a Snack",
             "tone": "Casual",
-            "jp": "おっ、いいじゃん！ちょっと{待|ま}って、{唐揚|からあ}げも{買|か}っていくことにするよ！",
-            "en": "Ooh nice! Wait a sec, I’m gonna decide to grab some karaage too!",
+            "jp": "おっ、いいじゃん！ちょっと{待|ま}って、{唐揚|からあ}げも{買|か}っていこうかな！",
+            "en": "Ooh nice! Wait a sec, maybe I’ll grab some karaage to bring along too!",
             "nuance": "Natural casual friend rhythm at a konbini.",
             "breakdown": [
               {
@@ -1038,13 +1037,6 @@
                 "meaning": "hold on a sec",
                 "nuance": "Super natural pause filler while browsing shelves.",
                 "pattern": "chotto-matte"
-              },
-              {
-                "surface": "ことにする",
-                "reading": "ことにする",
-                "meaning": "decide to",
-                "nuance": "Present 〜ことにする = deciding right now.",
-                "pattern": "koto-ni-suru"
               }
             ]
           }
@@ -1111,7 +1103,7 @@
     "subtitle": "Wrapping up a fun night in Shinjuku smoothly before shuden",
     "minutes": 3,
     "level": "N4",
-    "status": "draft",
+    "status": "live",
     "patterns": [
       "mashou",
       "nakereba",
@@ -1146,7 +1138,7 @@
             "tone": "Polite",
             "jp": "えっ、ほんとですか！{明日|あした}{朝|あさ}{早|はや}いので、そろそろ{帰|かえ}らなければなりません！",
             "en": "Wait, really?! I have an early morning tomorrow, so I have to head back soon!",
-            "nuance": "Textbook polite 〜ので + 〜なければなりません—clean and natural with people you just met.",
+            "nuance": "Polite 〜ので reason + textbook 〜なければなりません. Correct but a little formal for a bar—see the breakdown for the everyday versions.",
             "breakdown": [
               {
                 "surface": "早いので",
@@ -1159,7 +1151,7 @@
                 "surface": "帰らなければなりません",
                 "reading": "かえらなければなりません",
                 "meaning": "I have to go home (polite)",
-                "nuance": "Full textbook form of casual 帰らなきゃ.",
+                "nuance": "Full textbook form of 帰らなきゃ. Correct but stiff in conversation; with new friends you’ll more often hear そろそろ帰らないと or 帰らなきゃいけないです.",
                 "pattern": "nakereba"
               }
             ]
@@ -1342,8 +1334,8 @@
             "id": "vl-2a",
             "style": "Check Schedule",
             "tone": "Sweet Spot",
-            "jp": "えっ、そうなんですか！{帰|かえ}りの{電車|でんしゃ}で{見|み}られるかな…{絶対|ぜったい}チェックします！",
-            "en": "Whoa, really?! I wonder if I can watch on the train home… I’ll definitely check it out!",
+            "jp": "えっ、そうなんですか！{明日|あした}は{仕事|しごと}だけど、アーカイブで{見|み}られるかな…{絶対|ぜったい}チェックします！",
+            "en": "Whoa, really?! I have work tomorrow, so I wonder if I can catch it on the VOD… I’ll definitely check it out!",
             "nuance": "〜かな softens wondering aloud naturally.",
             "breakdown": [
               {
@@ -1385,7 +1377,7 @@
     "subtitle": "Matching leather or sailcloth straps to your watch at a specialty shop",
     "minutes": 3,
     "level": "N4",
-    "status": "draft",
+    "status": "live",
     "patterns": [
       "adj-past",
       "te-shimau",
@@ -1479,8 +1471,8 @@
             "id": "ws-2b",
             "style": "Tempted to Buy Two",
             "tone": "Polite",
-            "jp": "どっちも{良|よ}くて、{二本|にほん}{買|か}ってしまいそうです！{交換|こうかん}もお{願|ねが}いできますか？",
-            "en": "Both are so good I feel like I’ll end up buying two! Could I ask you to swap it on too?",
+            "jp": "これもすごく{良|よ}くて、{別|べつ}の{色|いろ}も{買|か}ってしまいそうです！{交換|こうかん}もお{願|ねが}いできますか？",
+            "en": "This one is so nice too, I feel like I’ll end up buying another color as well! Could I ask you to swap it on too?",
             "nuance": "〜てしまいそうです ('looks like I’ll end up...') is warm, lighthearted shop banter.",
             "breakdown": [
               {
@@ -1509,13 +1501,13 @@
     "patterns": [
       "ga-suki",
       "mou-mada",
-      "te-wa-ikenai",
+      "masu",
       "yone"
     ],
     "context": "You sit down at a lively local izakaya in Shinbashi and chat with the friendly server.",
     "turns": [
       {
-        "speaker": "Barista",
+        "speaker": "Server",
         "promptJp": "いらっしゃいませ！お{飲|の}み{物|もの}はもうお{決|き}まりですか？",
         "promptEn": "Welcome! Have you already decided on your drink?",
         "promptBreakdown": [
@@ -1559,22 +1551,28 @@
                 "meaning": "not yet",
                 "nuance": "Polite way to say まだ ('not yet').",
                 "pattern": "mou-mada"
+              },
+              {
+                "surface": "ありますか",
+                "reading": "ありますか",
+                "meaning": "do you have ...? (polite)",
+                "nuance": "Core polite 〜ます question.",
+                "pattern": "masu"
               }
             ]
           }
         ]
       },
       {
-        "speaker": "Barista",
-        "promptJp": "かしこまりました！ちなみに、{店内|てんない}は{禁煙|きんえん}なので、タバコは{吸|す}ってはいけません。",
-        "promptEn": "Got it! By the way, it’s non-smoking inside, so you can’t smoke here.",
+        "speaker": "Server",
+        "promptJp": "かしこまりました！ちなみに、{店内|てんない}は{禁煙|きんえん}となっております。",
+        "promptEn": "Got it! By the way, the restaurant is non-smoking inside.",
         "promptBreakdown": [
           {
-            "surface": "吸ってはいけません",
-            "reading": "すってはいけません",
-            "meaning": "must not smoke",
-            "nuance": "Polite textbook 〜てはいけない for rules.",
-            "pattern": "te-wa-ikenai"
+            "surface": "禁煙",
+            "reading": "きんえん",
+            "meaning": "non-smoking",
+            "nuance": "Polite service phrasing 〜となっております = 'is designated as...'."
           }
         ],
         "replies": [
@@ -1625,7 +1623,7 @@
     "subtitle": "Natural casual hedges and suggestions while watching a big Hololive event",
     "minutes": 3,
     "level": "N3",
-    "status": "draft",
+    "status": "live",
     "patterns": [
       "mitaina",
       "n-ja-nai",
@@ -1690,7 +1688,7 @@
               {
                 "surface": "足りないんじゃない",
                 "reading": "たりないんじゃない",
-                "meaning": "won’t it not be enough?",
+                "meaning": "won’t they run short (on time)?",
                 "nuance": "Casual 〜んじゃない？ guess from 〜んです.",
                 "pattern": "n-ja-nai"
               }
@@ -1776,7 +1774,7 @@
     "context": "You arrive early at a friendly neighborhood hotel in Tokyo before check-in time.",
     "turns": [
       {
-        "speaker": "Boutique Staff",
+        "speaker": "Hotel Staff",
         "promptJp": "いらっしゃいませ！チェックインは３{時|じ}からですが、お{荷物|にもつ}はお{預|あず}かりできますよ。",
         "promptEn": "Welcome! Check-in starts at 3 PM, but we can hold your luggage for you.",
         "promptBreakdown": [
@@ -1826,7 +1824,7 @@
         ]
       },
       {
-        "speaker": "Boutique Staff",
+        "speaker": "Hotel Staff",
         "promptJp": "かしこまりました！{他|ほか}に{何|なに}かお{手伝|てつだ}いできることはありますか？",
         "promptEn": "Certainly! Is there anything else I can help you with?",
         "promptBreakdown": [
@@ -1843,7 +1841,7 @@
             "id": "hc-2a",
             "style": "Ask for Dinner Rec",
             "tone": "Sweet Spot",
-            "jp": "この{近|ちか}くでおいしいラーメン{屋|や}があったら、{教|おし}えてください！",
+            "jp": "この{近|ちか}くにおいしいラーメン{屋|や}があったら、{教|おし}えてください！",
             "en": "If there’s a great ramen shop nearby, please tell me!",
             "nuance": "教えてください is your #1 polite request tool in Japan.",
             "breakdown": [
@@ -1860,8 +1858,8 @@
             "id": "hc-2b",
             "style": "Ask About Area",
             "tone": "Polite",
-            "jp": "{静|しず}かでいい{場所|ばしょ}ですね！{近所|きんじょ}の{地図|ちず}をください。",
-            "en": "This is a nice, quiet area! Could I have a neighborhood map, please?",
+            "jp": "{静|しず}かでいい{場所|ばしょ}ですね！{近所|きんじょ}の{地図|ちず}はありますか？",
+            "en": "This is a nice, quiet area! Do you happen to have a neighborhood map?",
             "nuance": "Friendly compliment with です + simple request.",
             "breakdown": [
               {
@@ -1886,7 +1884,7 @@
     "subtitle": "Handling tax-free checkout, extra links, and bracelet adjustment smoothly in Tokyo",
     "minutes": 3,
     "level": "N4",
-    "status": "draft",
+    "status": "live",
     "patterns": [
       "te-mo-ii",
       "te-request",
@@ -1904,7 +1902,7 @@
             "surface": "免税",
             "reading": "めんぜい",
             "meaning": "tax-free",
-            "nuance": "Always bring your physical passport when watch shopping in Japan!"
+            "nuance": "Since Nov 2026, Japan uses an airport refund system: pay full price at the till, register your passport, and scan at the airport kiosk for your 10% refund."
           }
         ],
         "replies": [
@@ -1914,7 +1912,7 @@
             "tone": "Polite",
             "jp": "はい、これに{決|き}めます！パスポートがあるので、{免税|めんぜい}でお{願|ねが}いします。",
             "en": "Yes, I’ll go with this one! I have my passport, so tax-free please.",
-            "nuance": "〜ので keeps your polite request smooth and natural.",
+            "nuance": "〜ので keeps your polite request smooth; note that since Nov 2026 you pay tax-inclusive at the till and receive the refund after departure.",
             "breakdown": [
               {
                 "surface": "あるので",
@@ -2011,7 +2009,7 @@
     "subtitle": "Checking stock for acrylic stands and blind-box goods at a Tokyo hobby shop",
     "minutes": 3,
     "level": "N4",
-    "status": "draft",
+    "status": "live",
     "patterns": [
       "masu",
       "ta",
@@ -2021,7 +2019,7 @@
     "context": "You’re browsing the VTuber goods floor in Akihabara looking for an acrylic stand of your oshi.",
     "turns": [
       {
-        "speaker": "Boutique Staff",
+        "speaker": "Shop Staff",
         "promptJp": "いらっしゃいませ！お{探|さが}しのグッズはありますか？",
         "promptEn": "Welcome! Are there any goods you’re looking for?",
         "promptBreakdown": [
@@ -2077,7 +2075,7 @@
         ]
       },
       {
-        "speaker": "Boutique Staff",
+        "speaker": "Shop Staff",
         "promptJp": "ちょっと{調|しら}べますね！{奥|おく}にまだ１つ{残|のこ}っているかもしれません。",
         "promptEn": "Let me check for a second! There might still be one left in the back.",
         "promptBreakdown": [

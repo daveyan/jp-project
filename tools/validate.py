@@ -37,6 +37,7 @@ LEVEL_ORDER = {'N5': 1, 'N4': 2, 'N3': 3, 'N2': 4}
 ALLOWED_REGISTERS = {'polite', 'neutral', 'casual'}
 ALLOWED_KINDS = {'grammar', 'contraction', 'sentence-ending', 'filler', 'reaction'}
 ALLOWED_STATUSES = {'live', 'draft'}
+RUBY_BASE_ONLY_KANJI_RE = re.compile(r'^[\u3400-\u4dbf\u4e00-\u9fff々ヶ]+$')
 
 
 def parse_atoms(jp: str) -> tuple[list[dict], str]:
@@ -77,6 +78,8 @@ def check_jp_markup(text: str, where: str, errors: list[str]) -> str:
             base, reading = inner.split('|')
             if not base.strip() or not reading.strip():
                 errors.append(f'{where}: empty base or reading in "{{{inner}}}"')
+            elif not RUBY_BASE_ONLY_KANJI_RE.match(base):
+                errors.append(f'{where}: non-kanji character in ruby base "{{{inner}}}"')
 
     without_ruby = RUBY_RE.sub('', text)
     bare = KANJI_RE.findall(without_ruby)
