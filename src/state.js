@@ -10,7 +10,8 @@ const DEFAULT_STATE = {
     furi: true,
     rate: 1.0,
     voiceURI: '',
-    vibesAudioFirst: true
+    vibesAudioFirst: true,
+    theme: 'auto' // 'auto' | 'light' | 'dark'
   }
 };
 
@@ -62,6 +63,9 @@ function normalize(raw) {
     if (typeof raw.settings.voiceURI === 'string') base.settings.voiceURI = raw.settings.voiceURI;
     if (typeof raw.settings.vibesAudioFirst === 'boolean') {
       base.settings.vibesAudioFirst = raw.settings.vibesAudioFirst;
+    }
+    if (['auto', 'light', 'dark'].includes(raw.settings.theme)) {
+      base.settings.theme = raw.settings.theme;
     }
   }
 

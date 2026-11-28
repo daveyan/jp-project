@@ -5,8 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description" content="PeraPera: 2-minute real spoken Japanese scenes for Japan travel, watches, and VTuber comprehension.">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#c84b31">
+  <meta name="theme-color" content="#f6f4ef" id="theme-color-meta">
   <title>PeraPera — Vibes to Fluency</title>
+  <script>
+    try {
+      const s = JSON.parse(localStorage.getItem('perapera.state.v1') || '{}');
+      const t = s?.settings?.theme;
+      if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t;
+    } catch {}
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Shippori+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
@@ -23,7 +30,10 @@
           <span class="brand-tag">Vibes → Fluency</span>
         </span>
       </button>
-      <nav class="nav" id="nav" aria-label="Primary"></nav>
+      <div class="topbar-right">
+        <nav class="nav" id="nav" aria-label="Primary"></nav>
+        <button type="button" class="icon-btn theme-btn" id="theme-toggle" data-act="toggleTheme" aria-label="Switch theme" title="Toggle dark mode">🌙</button>
+      </div>
     </header>
 
     <main id="main" class="main"></main>

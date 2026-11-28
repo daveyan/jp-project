@@ -21,6 +21,39 @@ import { renderVault } from './views/vault.js';
 
 const mainEl = document.getElementById('main');
 const navEl = document.getElementById('nav');
+const themeToggleEl = document.getElementById('theme-toggle');
+const themeColorMeta = document.getElementById('theme-color-meta');
+
+function isDarkEffective(theme) {
+  if (theme === 'dark') return true;
+  if (theme === 'light') return false;
+  return Boolean(
+    typeof window !== 'undefined' &&
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-color-scheme: dark)').matches
+  );
+}
+
+function applyTheme() {
+  const theme = getState().settings.theme || 'auto';
+  const root = document.documentElement;
+  if (root && root.dataset) {
+    if (theme === 'dark' || theme === 'light') {
+      root.dataset.theme = theme;
+    } else {
+      delete root.dataset.theme;
+    }
+  }
+  const dark = isDarkEffective(theme);
+  if (themeToggleEl) {
+    themeToggleEl.textContent = dark ? '☀️' : '🌙';
+    themeToggleEl.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+    themeToggleEl.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
+  }
+  if (themeColorMeta) {
+    themeColorMeta.setAttribute('content', dark ? '#141311' : '#f6f4ef');
+  }
+}
 
 const FOCUS_ATTRS = ['idx', 'id', 'val', 'tokKey', 'replyId', 'view'];
 
@@ -206,6 +239,19 @@ const ACTIONS = {
   setRate: el => {
     updateSettings({ rate: Number(el.dataset.val) || 1.0 });
     render();
+  },
+  setTheme: el => {
+    const val = el.dataset.val;
+    if (!['auto', 'light', 'dark'].includes(val)) return;
+    updateSettings({ theme: val });
+    applyTheme();
+    render();
+  },
+  toggleTheme: () => {
+    const darkNow = isDarkEffective(getState().settings.theme || 'auto');
+    updateSettings({ theme: darkNow ? 'light' : 'dark' });
+    applyTheme();
+    if (ui.view === 'home' && ui.prefsOpen) render();
   },
   filterCat: el => {
     ui.categoryFilter = el.dataset.val || 'all';
@@ -529,4 +575,14 @@ onVoicesReady(() => {
   if (ui.view === 'home' && ui.prefsOpen) render();
 });
 
+if (typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
+  const mq = window.matchMedia('(prefers-color-scheme: dark)');
+  if (typeof mq.addEventListener === 'function') {
+    mq.addEventListener('change', () => {
+      if ((getState().settings.theme || 'auto') === 'auto') applyTheme();
+    });
+  }
+}
+
+applyTheme();
 router.syncFromHash();

@@ -123,6 +123,26 @@ export function renderHome(scenes, ui) {
       <div class="prefs-body">
         <div class="pref-row">
           <div>
+            <strong>Appearance</strong>
+            <p class="muted small">Match device or lock Light / Dark mode</p>
+          </div>
+          <div class="seg three" role="group" aria-label="Appearance">
+            ${[
+              ['auto', 'Auto'],
+              ['light', 'Light'],
+              ['dark', 'Dark']
+            ]
+              .map(
+                ([val, label]) => `
+              <button type="button" data-act="setTheme" data-val="${val}" aria-pressed="${(state.settings.theme || 'auto') === val}">${label}</button>
+            `
+              )
+              .join('')}
+          </div>
+        </div>
+
+        <div class="pref-row">
+          <div>
             <strong>Furigana</strong>
             <p class="muted small">Readings above kanji inside scenes</p>
           </div>
